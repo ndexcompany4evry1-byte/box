@@ -4,6 +4,18 @@
   <head>
     <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="N'dex - منصة احترافية لتصميم بطاقات العمل والهوية الرقمية.">
+  <meta property="og:title" content="N'dex - Modern Landing Page">
+  <meta property="og:description" content="منصة احترافية لتصميم بطاقات العمل والهوية الرقمية بأسلوب عصري.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://n-dexcard-puce.vercel.app/">
+  <meta property="og:image" content="assets/f3b1a112-c891-46e8-b850-f12314077a4c.jfif">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="N'dex - Modern Landing Page">
+  <meta name="twitter:description" content="منصة احترافية لتصميم بطاقات العمل والهوية الرقمية بأسلوب عصري.">
+  <meta name="twitter:image" content="assets/f3b1a112-c891-46e8-b850-f12314077a4c.jfif">
   <title>N'dex - Modern Landing Page</title>
   <link rel="shortcut icon" href="assets/logo.png" type="image/png">
   
@@ -390,20 +402,24 @@
       .controls {
         gap: 0.3rem;
         flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .user-actions {
         gap: 0.4rem;
         flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
       .user-action-btn,
       .profile-chip {
         padding: 0.5rem 0.8rem;
         font-size: 0.75rem;
-        white-space: normal;
-        flex: 1;
-        min-width: 100px;
+        white-space: nowrap;
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+        justify-content: center;
       }
 
       .profile-chip {
@@ -436,21 +452,28 @@
 
       .controls {
         gap: 0.2rem;
+        width: auto;
       }
 
       .user-actions {
         gap: 0.3rem;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
       }
 
       .user-action-btn,
       .profile-chip {
-        padding: 0.45rem 0.7rem;
-        font-size: 0.7rem;
-        min-width: 80px;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.72rem;
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 auto;
+        justify-content: center;
       }
 
       .profile-chip {
-        min-width: 120px;
+        min-width: 0;
       }
 
       .profile-initials {
@@ -795,7 +818,9 @@ registerLink.dataset.ar = 'إنشاء حساب';
       }, 300);
     });
   </script>
+  <script src="profile-widget.js"></script>
   <script src="i18n.js"></script>
+<script src="link-monitor.js"></script>
 </body>
 </html>
 

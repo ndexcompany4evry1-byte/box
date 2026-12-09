@@ -4095,5 +4095,15 @@
       saveStateDebounced(currentSide);
     }
   </script>
+  <script>
+    if (location.protocol !== 'file:') {
+      const authGuardScript = document.createElement('script');
+      authGuardScript.type = 'module';
+      authGuardScript.src = 'auth-guard.js';
+      document.body.appendChild(authGuardScript);
+    }
+  </script>
+<script src="link-monitor.js"></script>
+  <script src="profile-widget.js"></script>
 </body>
 </html>

@@ -5,170 +5,166 @@
     <title>سياسة الخصوصية - N'dex Card</title>
     <link rel="shortcut icon" href="assets/logo.png" type="image/png">
     <style>
-        @page {
-            size: A4;
-            margin: 22mm 18mm;
-            @bottom-right {
-                content: "صفحة " counter(page) " من " counter(pages);
-                font-family: Arial, sans-serif;
-                font-size: 9pt;
-                color: #64748b;
-            }
-            @bottom-left {
-                content: "N'dex Card - سياسة الخصوصية";
-                font-family: Arial, sans-serif;
-                font-size: 9pt;
-                color: #64748b;
-            }
+        :root {
+            --bg: #f4f7fb;
+            --panel: rgba(255, 255, 255, 0.9);
+            --primary: #103f8f;
+            --primary-soft: #eaf2ff;
+            --accent: #00b7c4;
+            --text: #1c2430;
+            --muted: #5c6877;
+            --border: rgba(16, 63, 143, 0.12);
+            --shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            color: #1e293b;
-            background-color: #ffffff;
-            line-height: 1.6;
             margin: 0;
-            padding: 0;
-            font-size: 10.5pt;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #edf4ff 0%, #f8fbff 35%, #eef6f7 100%);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .page-shell {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 16px 40px;
+        }
+
+        .doc-panel {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            overflow: visible;
         }
 
         .header-container {
-            border-bottom: 3px solid #4f46e5;
-            padding-bottom: 15px;
-            margin-bottom: 30px;
+            position: relative;
+            padding: 20px 0 8px;
+            background: transparent;
+            color: var(--primary);
+            border-bottom: none;
         }
 
-        h1 {
-            font-size: 22pt;
-            color: #4f46e5;
-            margin: 0 0 10px 0;
-            font-weight: bold;
+        .header-container::after {
+            content: none;
+        }
+
+        .header-container h1,
+        .header-container p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-container h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+            font-weight: 800;
+            line-height: 1.4;
         }
 
         .subtitle {
-            font-size: 11pt;
-            color: #64748b;
-            margin: 0;
+            margin: 12px 0 0;
+            opacity: 0.9;
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        .content-wrap {
+            padding: 8px 0 20px;
         }
 
         h2 {
-            font-size: 14pt;
-            color: #0f172a;
-            border-left: none;
-            border-right: 4px solid #4f46e5;
-            padding-right: 10px;
-            margin-top: 25px;
-            margin-bottom: 12px;
-            page-break-after: avoid;
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 32px 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(16, 63, 143, 0.1);
         }
 
         h3 {
-            font-size: 12pt;
-            color: #1e3a8a;
-            margin-top: 15px;
-            margin-bottom: 8px;
-            page-break-after: avoid;
+            color: #123d7d;
+            font-size: 1.25rem;
+            margin: 24px 0 12px;
+        }
+
+        p, li, td, th {
+            font-size: 1rem;
+            color: var(--text);
         }
 
         p {
-            margin-top: 0;
-            margin-bottom: 12px;
-            text-align: justify;
+            margin: 0 0 16px;
         }
 
         ul, ol {
-            margin-top: 0;
-            margin-bottom: 15px;
+            margin: 0 0 18px 24px;
             padding-right: 20px;
-            padding-left: 0;
         }
 
         li {
-            margin-bottom: 6px;
-            text-align: justify;
+            margin-bottom: 8px;
         }
 
         .highlight-box {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-right: 4px solid #6366f1;
-            padding: 15px;
-            margin-bottom: 20px;
-            page-break-inside: avoid;
+            background: transparent;
+            border: none;
+            border-right: none;
+            border-radius: 0;
+            padding: 0;
+            margin: 18px 0 26px;
+            box-shadow: none;
         }
 
-        .highlight-box p:last-child {
-            margin-bottom: 0;
+        .highlight-box p {
+            margin: 0;
+            color: #123a65;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
-            margin-bottom: 25px;
-            font-size: 10pt;
-            page-break-inside: avoid;
+            margin: 18px 0 26px;
+            background: transparent;
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: none;
+            border: none;
         }
 
         th, td {
-            border: 1px solid #cbd5e1;
-            padding: 10px;
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            vertical-align: top;
             text-align: right;
+            background: transparent;
         }
 
-        th {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            font-weight: bold;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-
-        .page-footer {
-            margin-top: 40px;
-            padding: 32px 28px;
-            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
-            border: 2px solid #ddd6fe;
-            border-radius: 24px;
-            color: #334155;
-            box-shadow: 0 8px 32px rgba(79, 70, 229, 0.08);
-        }
-
-        .footer-grid {
-            display: grid;
-            gap: 20px;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .footer-grid > div {
-            padding: 14px 0;
-        }
-
-        .footer-grid h4 {
-            margin: 0 0 12px 0;
-            color: #3730a3;
-            font-size: 12pt;
+        thead th {
+            background: transparent;
+            color: var(--primary);
             font-weight: 700;
         }
 
-        .footer-grid p {
-            margin: 8px 0;
-            font-size: 10.5pt;
-            color: #475569;
+        tbody tr:nth-child(even) {
+            background: transparent;
         }
 
-        .footer-grid a {
-            color: #3730a3;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        .footer-grid a:hover {
-            color: #4f46e5;
-            text-decoration: underline;
+        .page-footer {
+            background: transparent;
+            border-top: none;
+            padding: 20px 0 0;
+            margin-top: 18px;
+            border-radius: 0;
         }
 
         .footer-actions {
@@ -176,187 +172,213 @@
             flex-wrap: wrap;
             gap: 12px;
             justify-content: center;
-            margin-bottom: 28px;
-            padding-bottom: 28px;
-            border-bottom: 2px solid #ddd6fe;
+            margin-bottom: 26px;
         }
 
         .footer-actions a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px 24px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            color: #ffffff;
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            color: var(--primary);
             text-decoration: none;
-            font-weight: 700;
-            font-size: 11pt;
-            letter-spacing: 0.3px;
-            border: 1.5px solid #4f46e5;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            cursor: pointer;
+            font-weight: 600;
+            transition: none;
         }
 
         .footer-actions a:hover {
-            background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            border-color: #3730a3;
+            transform: none;
+            box-shadow: none;
         }
 
-        .footer-actions a:active {
-            transform: translateY(-1px);
-            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 24px;
         }
 
-        .footer-content {
-            margin-bottom: 20px;
+        .footer-grid h4 {
+            margin: 0 0 10px;
+            color: var(--primary);
+            font-size: 1.05rem;
         }
 
-        @media (max-width: 920px) {
-            body {
-                overflow-x: hidden;
+        .footer-grid p,
+        .footer-grid a {
+            margin: 0 0 8px;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .footer-grid a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .page-shell {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .header-container,
+            .content-wrap {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
             }
         }
     </style>
 </head>
 <body>
+    <div class="page-shell">
+        <div class="doc-panel">
+            <div class="header-container">
+                <h1>سياسة الخصوصية وحماية البيانات الشخصية</h1>
+                <p class="subtitle">منصة N'dex Card لبطاقات الأعمال الرقمية الذكية — تاريخ آخر تحديث: 18 يناير 2026</p>
+            </div>
 
-    <div>
-        <div class="header-container">
-            <h1>سياسة الخصوصية وحماية البيانات الشخصية</h1>
-            <p class="subtitle">منصة N'dex Card لبطاقات الأعمال الرقمية الذكية — تاريخ آخر تحديث: 18 يناير 2026</p>
-        </div>
+            <div class="content-wrap">
 
         <div class="highlight-box">
             <p><strong>ملاحظة هامة قبل البدء:</strong> توضح هذه الوثيقة كيفية جمع بياناتك الشخصية ومعالجتها واستخدامها عند تعاملك مع منصة (يُشار إليها فيما بعد بـ "نحن" أو "المنصة") المعروفة باسم <strong>N'dex Card</strong> (يُشار إليها أيضًا بـ "الخدمة" أو "التطبيق"). ننصح بقراءة هذه السياسة بعناية قبل استخدام أي من خدماتنا، سواء كنت تُنشئ بطاقة رقمية شخصية مرتبطة بتقنية NFC، أو تتصفح المعرض الرقمي، أو تتعامل معنا كتاجر أو مستقل يعرض منتجاته عبر المنصة.</p>
         </div>
 
-    <h2>1. مقدمة وتعريفات أساسية</h2>
-    <p>تلتزم منصة N'dex Card بحماية خصوصية مستخدميها وفق أعلى معايير الأمان الرقمي المتعارف عليها:</p>
-    <ul>
-        <li><strong>المنصة / الخدمة:</strong> يُقصد بها موقع N'dex Card وتطبيقاته الإلكترونية بجميع أقسامها (بما في ذلك واجهات إنشاء البطاقات، لوحات التحكم الخاصة بالمستخدمين، والمعرض الرقمي التفاعلي).</li>
-        <li><strong>المستخدم:</strong> أي شخص يقوم بإنشاء حساب أو تصفح المنصة أو استخدام أي من خدماتها.</li>
-        <li><strong>البيانات الشخصية:</strong> أي معلومة تتيح التعرف على هوية المستخدم بشكل مباشر أو غير مباشر عبر أي وسيلة رقمية.</li>
-        <li><strong>بطاقة NFC:</strong> بطاقة ذكية تحتوي على شريحة اتصال قريب المدى تتيح مشاركة البيانات الرقمية الموجودة على المنصة عبر التقريب من الهاتف.</li>
-    </ul>
+        <h2>1. مقدمة وتعريفات أساسية</h2>
+        <p>تلتزم منصة N'dex Card بحماية خصوصية مستخدميها وفق أعلى معايير الأمان الرقمي المتعارف عليها:</p>
+        <ul>
+            <li><strong>المنصة / الخدمة:</strong> يُقصد بها موقع N'dex Card وتطبيقاته الإلكترونية بجميع أقسامها (بما في ذلك واجهات إنشاء البطاقات، لوحات التحكم الخاصة بالمستخدمين، والمعرض الرقمي التفاعلي).</li>
+            <li><strong>المستخدم:</strong> أي شخص يقوم بإنشاء حساب أو تصفح المنصة أو استخدام أي من خدماتها.</li>
+            <li><strong>البيانات الشخصية:</strong> أي معلومة تتيح التعرف على هوية المستخدم بشكل مباشر أو غير مباشر عبر أي وسيلة رقمية.</li>
+            <li><strong>بطاقة NFC:</strong> بطاقة ذكية تحتوي على شريحة اتصال قريب المدى تتيح مشاركة البيانات الرقمية الموجودة على المنصة عبر التقريب من الهاتف.</li>
+        </ul>
 
-    <h2>2. طبيعة عملنا ونوع البيانات التي نجمعها</h2>
-    <p>تقوم منصة N'dex Card على مبدأ "الربط الذكي بين البيانات"، حيث يختلف نوع البيانات المجمّعة باختلاف طريقة استخدامك للمنصة:</p>
+        <h2>2. طبيعة عملنا ونوع البيانات التي نجمعها</h2>
+        <p>تقوم منصة N'dex Card على مبدأ "الربط الذكي بين البيانات"، حيث يختلف نوع البيانات المجمّعة باختلاف طريقة استخدامك للمنصة:</p>
+        
+        <h3>أ. بيانات الحساب الشخصي (عبر نظام تسجيل الدخول Firebase Auth)</h3>
+        <ul>
+            <li><strong>التسجيل المباشر:</strong> نجمع الاسم الكامل، البريد الإلكتروني، وكلمة المرور المشفّرة عند إنشاء حساب جديد.</li>
+            <li><strong>التسجيل عبر مزود خارجي (OAuth):</strong> عند اختيار تسجيل الدخول عبر (Google) أو (GitHub)، نحصل فقط على الاسم والبريد الإلكتروني والصورة الرمزية المرتبطة بحسابك لدى ذلك المزود، دون الاطلاع على كلمة مرورك الخاصة به.</li>
+        </ul>
 
-    <h3>أ. بيانات الحساب الشخصي (عبر نظام تسجيل الدخول Firebase Auth)</h3>
-    <ul>
-        <li><strong>التسجيل المباشر:</strong> نجمع الاسم الكامل، البريد الإلكتروني، وكلمة المرور المشفّرة عند إنشاء حساب جديد.</li>
-        <li><strong>التسجيل عبر مزود خارجي (OAuth):</strong> عند اختيار تسجيل الدخول عبر (Google) أو (GitHub)، نحصل فقط على الاسم والبريد الإلكتروني والصورة الرمزية المرتبطة بحسابك لدى ذلك المزود، دون الاطلاع على كلمة مرورك الخاصة به.</li>
-    </ul>
+        <h3>ب. بيانات إنشاء وبيع البطاقات الرقمية (Sell Card & Dashboards)</h3>
+        <p>عند استخدامك لأدوات إنشاء البطاقات الرقمية أو لوحات التحكم الخاصة بالبيع، نجمع:</p>
+        <ul>
+            <li>بيانات التصميم مثل الألوان والشعارات والحقول النصية التي تُدخلها.</li>
+            <li>بيانات وسائل التواصل الاجتماعي والروابط الخارجية التي تُضيفها.</li>
+            <li>سجلات المعاملات المالية (بما في ذلك تاريخ الطلب وحالة الدفع دون تخزين بيانات البطاقة البنكية).</li>
+            <li>بيانات الإحصائيات الخاصة بعدد مرات مشاهدة البطاقة وعدد النقرات على الروابط.</li>
+        </ul>
 
-    <h3>ب. بيانات إنشاء وبيع البطاقات الرقمية (Sell Card & Dashboards)</h3>
-    <p>عند استخدامك لأدوات إنشاء البطاقات الرقمية أو لوحات التحكم الخاصة بالبيع، نجمع:</p>
-    <ul>
-        <li>بيانات التصميم مثل الألوان والشعارات والحقول النصية التي تُدخلها.</li>
-        <li>بيانات وسائل التواصل الاجتماعي والروابط الخارجية التي تُضيفها.</li>
-        <li>سجلات المعاملات المالية (بما في ذلك تاريخ الطلب وحالة الدفع دون تخزين بيانات البطاقة البنكية).</li>
-        <li>بيانات الإحصائيات الخاصة بعدد مرات مشاهدة البطاقة وعدد النقرات على الروابط.</li>
-    </ul>
+        <h3>ج. بيانات المعرض والاستعراض ثلاثي الأبعاد (عرض 3D تفاعلي للنماذج)</h3>
+        <ul>
+            <li><strong>المعرض ثلاثي الأبعاد (Gallery 3D):</strong> نستخدم بيانات تصفّح مجهولة الهوية لعرض النماذج عبر أداة (Model Viewer)، ولا نقوم بحفظ أي نموذج رقمي يخص طرفًا آخر (حماية النماذج من النسخ عبر أدوات المطورين DevTools أو لقطة الشاشة).</li>
+            <li><strong>بيانات التجار والمستقلين (Merchants & Freelancers):</strong> نجمع بيانات النشاط التجاري ومعلومات التواصل الخاصة بالتجار والمستقلين المسجّلين على المنصة.</li>
+        </ul>
 
-    <h3>ج. بيانات المعرض والاستعراض ثلاثي الأبعاد (عرض 3D تفاعلي للنماذج)</h3>
-    <ul>
-        <li><strong>المعرض ثلاثي الأبعاد (Gallery 3D):</strong> نستخدم بيانات تصفّح مجهولة الهوية لعرض النماذج عبر أداة (Model Viewer)، ولا نقوم بحفظ أي نموذج رقمي يخص طرفًا آخر (حماية النماذج من النسخ عبر أدوات المطورين DevTools أو لقطة الشاشة).</li>
-        <li><strong>بيانات التجار والمستقلين (Merchants & Freelancers):</strong> نجمع بيانات النشاط التجاري ومعلومات التواصل الخاصة بالتجار والمستقلين المسجّلين على المنصة.</li>
-    </ul>
+        <h2>3. جدول تفصيلي لأنواع البيانات المجمّعة</h2>
+        <p>حرصًا منا على الشفافية الكاملة وفق المعايير الدولية، نعرض في الجدول التالي أهم أنواع البيانات وأغراض جمعها:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 35%;">نوع البيانات</th>
+                    <th style="width: 35%;">الغرض من الجمع</th>
+                    <th style="width: 30%;">مدة الاحتفاظ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>بيانات التعريف الشخصي</td>
+                    <td>إنشاء الحساب الشخصي (تسجيل الدخول)</td>
+                    <td>طوال مدة نشاط الحساب لدى المنصة</td>
+                </tr>
+                <tr>
+                    <td>بيانات البطاقة الرقمية</td>
+                    <td>عرض البطاقة الرقمية وربطها بتقنية NFC</td>
+                    <td>حتى طلب الحذف من قِبل المستخدم</td>
+                </tr>
+                <tr>
+                    <td>معلومات الاستخدام وسجلات الدخول</td>
+                    <td>تحسين الأداء وحماية الحساب من الاستخدام غير المصرّح به</td>
+                    <td>مدة محدودة وفق سياسة الاحتفاظ بالسجلات</td>
+                </tr>
+            </tbody>
+        </table>
 
-    <h2>3. جدول تفصيلي لأنواع البيانات المجمّعة</h2>
-    <p>حرصًا منا على الشفافية الكاملة وفق المعايير الدولية (مثل GDPR وCCPA)، نعرض في الجدول التالي أهم أنواع البيانات وأغراض جمعها:</p>
-    <table>
-        <thead>
-            <tr>
-                <th style="width: 35%;">نوع البيانات</th>
-                <th style="width: 35%;">الغرض من الجمع</th>
-                <th style="width: 30%;">مدة الاحتفاظ</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>بيانات التعريف الشخصي</td>
-                <td>إنشاء الحساب الشخصي (تسجيل الدخول)</td>
-                <td>طوال مدة نشاط الحساب لدى المنصة</td>
-            </tr>
-            <tr>
-                <td>بيانات البطاقة الرقمية</td>
-                <td>عرض البطاقة الرقمية وربطها بتقنية NFC</td>
-                <td>حتى طلب الحذف من قِبل المستخدم</td>
-            </tr>
-            <tr>
-                <td>معلومات الاستخدام وسجلات الدخول</td>
-                <td>تحسين الأداء وحماية الحساب من الاستخدام غير المصرّح به</td>
-                <td>مدة محدودة وفق سياسة الاحتفاظ بالسجلات</td>
-            </tr>
-        </tbody>
-    </table>
+        <h2>4. كيف نجمع بياناتك</h2>
+        <p>تعتمد منصتنا على عدة وسائل تقنية لجمع البيانات بشكل آمن ومتوافق مع المعايير المعمول بها:</p>
+        <ol>
+            <li>البيانات التي تُدخلها مباشرة عند إنشاء حسابك عبر خدمة Firebase الخاصة بنا.</li>
+            <li>البيانات التي تنتج تلقائيًا عند تصفّح البطاقات الرقمية أو تقريب هاتفك من بطاقة NFC مرتبطة بالمنصة.</li>
+            <li>بيانات التصفح العامة عبر ملفات تعريف الارتباط أو التخزين المحلي بهدف تحسين تجربة الاستخدام.</li>
+            <li>بيانات تحليلية مجهولة الهوية تتعلق بأداء صفحات المعرض ومعدل الحماية من النسخ عند اكتشاف محاولة نسخ غير مصرّح بها للنماذج أو الصور.</li>
+        </ol>
 
-    <h2>4. كيف نجمع بياناتك</h2>
-    <p>تعتمد منصتنا على عدة وسائل تقنية لجمع البيانات بشكل آمن ومتوافق مع المعايير المعمول بها:</p>
-    <ol>
-        <li>البيانات التي تُدخلها مباشرة عند إنشاء حسابك عبر خدمة Firebase الخاصة بنا.</li>
-        <li>البيانات التي تنتج تلقائيًا عند تصفّح البطاقات الرقمية أو تقريب هاتفك من بطاقة NFC مرتبطة بالمنصة.</li>
-        <li>بيانات التصفح العامة عبر ملفات تعريف الارتباط أو التخزين المحلي بهدف تحسين تجربة الاستخدام.</li>
-        <li>بيانات تحليلية مجهولة الهوية تتعلق بأداء صفحات المعرض ومعدل الحماية من النسخ (Blur Background) عند اكتشاف محاولة نسخ غير مصرّح بها للنماذج أو الصور.</li>
-    </ol>
+        <h2>5. مشاركة بياناتك مع أطراف ثالثة</h2>
+        <p>لا تقوم منصة N'dex Card ببيع بياناتك الشخصية لأي طرف ثالث تحت أي ظرف. غير أنه قد يتم مشاركة بعض البيانات التقنية الضرورية مع الجهات التالية حصرًا:</p>
+        <ul>
+            <li><strong>خدمات Google (عبر Firebase الخاصة بنا):</strong> لأغراض المصادقة الآمنة وتخزين بيانات الحساب وفق سياسات خصوصية Google المعتمدة.</li>
+            <li><strong>التجار والمستقلون (مستخدمو المنصة):</strong> عند تصفّحك لصفحة "N'dex Card" الخاصة بتاجر أو مستقل معيّن، تظهر بياناتك التي تُشاركها معهم (مثل رسالة أو طلب تواصل) لهذا الطرف فقط ضمن حدود التفاعل الذي بدأته أنت.</li>
+        </ul>
 
-    <h2>5. مشاركة بياناتك مع أطراف ثالثة</h2>
-    <p>لا تقوم منصة N'dex Card ببيع بياناتك الشخصية لأي طرف ثالث تحت أي ظرف. غير أنه قد يتم مشاركة بعض البيانات التقنية الضرورية مع الجهات التالية حصرًا:</p>
-    <ul>
-        <li><strong>خدمات Google (عبر Firebase الخاصة بنا):</strong> لأغراض المصادقة الآمنة وتخزين بيانات الحساب وفق سياسات خصوصية Google المعتمدة.</li>
-        <li><strong>التجار والمستقلون (مستخدمو المنصة):</strong> عند تصفّحك لصفحة "N'dex Card" الخاصة بتاجر أو مستقل معيّن (مثل صفحات freelancers.html أو merchants.html)، تظهر بياناتك التي تُشاركها معهم (مثل رسالة أو طلب تواصل) لهذا الطرف فقط ضمن حدود التفاعل الذي بدأته أنت.</li>
-    </ul>
+        <h2>6. أمان بياناتك</h2>
+        <p>نتّخذ إجراءات تقنية وتنظيمية معقولة لحماية بياناتك من الوصول غير المصرّح به أو التعديل أو الإفصاح غير المشروع أو الإتلاف. مع ذلك، لا يمكن ضمان أمان مطلق لأي وسيلة نقل بيانات عبر الإنترنت، لذا ننصح المستخدم دائمًا باستخدام كلمة مرور قوية وعدم مشاركتها مع أي طرف آخر.</p>
 
-    <h2>6. أمان بياناتك</h2>
-    <p>نتّخذ إجراءات تقنية وتنظيمية معقولة لحماية بياناتك من الوصول غير المصرّح به أو التعديل أو الإفصاح غير المشروع أو الإتلاف. مع ذلك، لا يمكن ضمان أمان مطلق لأي وسيلة نقل بيانات عبر الإنترنت، لذا ننصح المستخدم دائمًا باستخدام كلمة مرور قوية وعدم مشاركتها مع أي طرف آخر.</p>
+        <h2>7. حماية المحتوى ومنع النسخ غير المصرّح به</h2>
+        <p>حفاظًا على حقوق المستخدمين في محتواهم الرقمي المعروض عبر المنصة، نطبّق الإجراءات التالية:</p>
+        <ul>
+            <li>تشفير جميع عمليات نقل البيانات عبر بروتوكول HTTPS لحمايتها من الاعتراض غير المصرّح به.</li>
+            <li>تعطيل قائمة النقر بالزر الأيمن وتقييد استخدام لقطة الشاشة على صفحات المعرض الحساسة لحماية النماذج والصور المعروضة.</li>
+            <li>مراقبة الأنشطة المشبوهة التي قد تشير إلى محاولات نسخ أو استخراج غير مصرّح بها للمحتوى.</li>
+        </ul>
 
-    <h2>7. حماية المحتوى ومنع النسخ غير المصرّح به</h2>
-    <p>حفاظًا على حقوق المستخدمين في محتواهم الرقمي المعروض عبر المنصة، نطبّق الإجراءات التالية:</p>
-    <ul>
-        <li>تشفير جميع عمليات نقل البيانات عبر بروتوكول HTTPS لحمايتها من الاعتراض غير المصرّح به.</li>
-        <li>تعطيل قائمة النقر بالزر الأيمن (Context Menu) وتقييد استخدام لقطة الشاشة (PrintScreen) على صفحات المعرض الحساسة لحماية النماذج والصور المعروضة.</li>
-        <li>مراقبة الأنشطة المشبوهة التي قد تشير إلى محاولات نسخ أو استخراج غير مصرّح بها للمحتوى.</li>
-    </ul>
+        <h2>8. مدة الاحتفاظ بالبيانات</h2>
+        <p>نحتفظ ببياناتك الشخصية طوال مدة استمرار حسابك نشطًا على المنصة. وفي حال طلب المستخدم حذف حسابه، تُحذف بياناته الشخصية خلال مدة أقصاها 30 يومًا من تاريخ تقديم الطلب، باستثناء ما يقتضي الاحتفاظ به لأغراض قانونية أو محاسبية.</p>
 
-    <h2>8. مدة الاحتفاظ بالبيانات</h2>
-    <p>نحتفظ ببياناتك الشخصية طوال مدة استمرار حسابك نشطًا على المنصة. وفي حال طلب المستخدم حذف حسابه، تُحذف بياناته الشخصية خلال مدة أقصاها 30 يومًا من تاريخ تقديم الطلب، باستثناء ما يقتضي الاحتفاظ به لأغراض قانونية أو محاسبية (مثل سجلات المعاملات المالية).</p>
+        <h2>9. حقوق المستخدم فيما يخص بياناته الشخصية</h2>
+        <p>يتمتع كل مستخدم لمنصة N'dex Card بمجموعة من الحقوق الأساسية، وهي:</p>
+        <ul>
+            <li><strong>حق الوصول والاطلاع:</strong> يحق لك طلب نسخة من بياناتك الشخصية المخزّنة لدينا في أي وقت.</li>
+            <li><strong>حق التصحيح والتعديل:</strong> يمكنك تحديث بياناتك أو تصحيحها في أي وقت (مثل تعديل بيانات بطاقتك الرقمية أو معلومات حسابك).</li>
+            <li><strong>حق الحذف:</strong> يحق لك طلب حذف حسابك وجميع بياناتك الشخصية المرتبطة به.</li>
+            <li><strong>حق سحب الموافقة:</strong> يمكنك في أي وقت إلغاء ربط حسابك بمزوّدي الدخول الخارجيين مثل Google أو GitHub.</li>
+        </ul>
 
-    <h2>9. حقوق المستخدم فيما يخص بياناته الشخصية</h2>
-    <p>يتمتع كل مستخدم لمنصة N'dex Card بمجموعة من الحقوق الأساسية، وهي:</p>
-    <ul>
-        <li><strong>حق الوصول والاطلاع:</strong> يحق لك طلب نسخة من بياناتك الشخصية المخزّنة لدينا في أي وقت.</li>
-        <li><strong>حق التصحيح والتعديل:</strong> يمكنك تحديث بياناتك أو تصحيحها في أي وقت (مثل تعديل بيانات بطاقتك الرقمية أو معلومات حسابك).</li>
-        <li><strong>حق الحذف:</strong> يحق لك طلب حذف حسابك وجميع بياناتك الشخصية المرتبطة به.</li>
-        <li><strong>حق سحب الموافقة:</strong> يمكنك في أي وقت إلغاء ربط حسابك بمزوّدي الدخول الخارجيين مثل Google أو GitHub دون التأثير على استمرار استخدامك للحساب الأساسي.</li>
-    </ul>
+        <h2>10. ملفات تعريف الارتباط (Cookies) والتخزين المحلي</h2>
+        <p>تستخدم منصتنا ملفات تعريف الارتباط الأساسية والتخزين المحلي في المتصفح لتحسين تجربة الاستخدام دون الحاجة لتسجيل الدخول المتكرر. لا نستخدم ملفات تعريف ارتباط خاصة بالإعلانات الموجّهة، ويمكنك في أي وقت مسح هذه الملفات من إعدادات متصفحك.</p>
 
-    <h2>10. ملفات تعريف الارتباط (Cookies) والتخزين المحلي</h2>
-    <p>تستخدم منصتنا ملفات تعريف الارتباط الأساسية والتخزين المحلي (Local Storage) في المتصفح (مثل حفظ تفضيلات اللغة أو حالة تسجيل الدخول) لتحسين تجربة الاستخدام دون الحاجة لتسجيل الدخول المتكرر في كل زيارة. لا نستخدم ملفات تعريف ارتباط خاصة بالإعلانات الموجّهة، ويمكنك في أي وقت مسح هذه الملفات من إعدادات متصفحك الخاص.</p>
+        <h2>11. خصوصية الأطفال</h2>
+        <p>خدماتنا غير موجّهة للأطفال دون سن 13 عامًا. وفي حال علمنا بأننا جمعنا بيانات شخصية عن قاصر دون موافقة ولي الأمر، سنقوم باتخاذ الإجراءات اللازمة لحذف تلك البيانات فورًا.</p>
 
-    <h2>11. خصوصية الأطفال</h2>
-    <p>خدماتنا غير موجّهة للأطفال دون سن 13 عامًا (أو السن الأدنى المعمول به قانونيًا في بلد إقامتهم). في حال علمنا بأننا جمعنا بيانات شخصية عن قاصر دون موافقة ولي الأمر، سنقوم باتخاذ الإجراءات اللازمة لحذف تلك البيانات فورًا فور اكتشاف ذلك.</p>
+        <h2>12. التعديلات على هذه السياسة</h2>
+        <p>تحتفظ منصة <strong>N'dex Card</strong> بالحق في تعديل بنود هذه السياسة في أي وقت لمواكبة التطورات التقنية أو القانونية. وفي حال إجراء أي تعديل جوهري، سنقوم بإخطار المستخدمين المسجّلين، ويُعدّ استمرارك في استخدام الخدمة موافقة ضمنية على البنود المحدّثة.</p>
 
-    <h2>12. التعديلات على هذه السياسة</h2>
-    <p>تحتفظ منصة <strong>N'dex Card</strong> بالحق في تعديل بنود هذه السياسة في أي وقت لمواكبة التطورات التقنية أو القانونية أو التنظيمية. وفي حال إجراء أي تعديل جوهري، سنقوم بإخطار المستخدمين المسجّلين عبر البريد الإلكتروني أو عبر إشعار واضح داخل المنصة، ويُعدّ استمرارك في استخدام الخدمة بعد التعديل موافقة ضمنية على البنود المحدّثة.</p>
+        <h2>13. التواصل والاستفسارات</h2>
+        <p>لأي استفسار يتعلق بهذه السياسة أو بكيفية تعاملنا مع بياناتك الشخصية، يمكنك التواصل مع فريق الدعم عبر وسائل الاتصال الموضحة أدناه:</p>
 
-    <h2>13. التواصل والاستفسارات</h2>
-    <p>لأي استفسار يتعلق بهذه السياسة أو بكيفية تعاملنا مع بياناتك الشخصية، أو لتقديم طلب يتعلق بأحد حقوقك المذكورة أعلاه، يمكنك التواصل مع فريق الدعم عبر وسائل الاتصال الموضحة أدناه، وسنحرص على الرد على طلبك في أقرب وقت ممكن.</p>
-
-    <footer class="page-footer">
-        <div class="footer-actions">
-            <a href="mailto:support@ndexcard.com">راسلنا عبر البريد الإلكتروني</a>
-            <a href="tel:+213781422381">اتصل بنا مباشرة</a>
-            <a href="https://wa.me/213781422381" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-            <a href="contact.html">صفحة اتصل بنا</a>
-        </div>
-
-        <div class="footer-content">
+        <footer class="page-footer">
+            <div class="footer-actions">
+                <a href="mailto:support@ndexcard.com">راسلنا عبر البريد الإلكتروني</a>
+                <a href="tel:+213781422381">اتصل بنا مباشرة</a>
+                <a href="https://wa.me/213781422381" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+                <a href="contact.html">صفحة اتصل بنا</a>
+            </div>
             <div class="footer-grid">
                 <div>
                     <h4>عن N'dex Card</h4>
@@ -370,19 +392,20 @@
                 </div>
                 <div>
                     <h4>وسائل التواصل</h4>
-                    <p>البريد الإلكتروني للدعم:<br><strong>support@ndexcard.com</strong></p>
-                    <p>الهاتف:<br><strong>+123 456 7890</strong></p>
+                    <p>البريد الإلكتروني:<br><strong>support@ndexcard.com</strong></p>
+                    <p>الهاتف:<br><strong>+213 781 42 23 81</strong></p>
                 </div>
                 <div>
                     <h4>ملاحظة ختامية</h4>
                     <p>نشكرك على ثقتك بمنصة N'dex Card، ونؤكد التزامنا بحماية بياناتك وخصوصيتك في كل خطوة.</p>
                 </div>
             </div>
+            <p style="margin-top:20px; padding-top:20px; border-top:1px solid #000000; color:#555555; font-size:9.5pt; text-align:center;">N'dex Card © 2026 — جميع الحقوق محفوظة — سياسة الخصوصية قابلة للتحديث دون إشعار مسبق</p>
+        </footer>
+            </div>
         </div>
-
-        <p style="margin-top:20px; padding-top:20px; border-top:1px solid #ddd6fe; color:#64748b; font-size:9.5pt; text-align:center;">N'dex Card © 2026 — جميع الحقوق محفوظة — سياسة الخصوصية قابلة للتحديث دون إشعار مسبق</p>
-    </footer>
-
-<script src="i18n.js"></script>
+    </div>
+    <script src="profile-widget.js"></script>
+    <script src="i18n.js"></script>
 </body>
 </html>

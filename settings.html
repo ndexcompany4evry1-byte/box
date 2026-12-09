@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المحفظة والاشتراكات - Account Navigation</title>
   <link rel="shortcut icon" href="assets/logo.png" type="image/png">
-  
+
   <!-- استدعاء خط Cairo وأيقونات Google Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,8 +14,26 @@
 
   <style>
     /* =========================================================
-       1. التنسيقات العامة والقواعد الأساسية (Base Styles)
+       1. متغيرات الألوان والتنسيقات العامة (Theme & Base Styles)
        ========================================================= */
+    :root {
+      --bg-page: #0f172a;
+      --bg-surface: #111827;
+      --bg-surface-elevated: #1e293b;
+      --bg-surface-hover: #1f2937;
+      --bg-info-tint: #172554;
+      --border-subtle: #334155;
+      --border-soft: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #2563eb;
+      --accent-soft: #60a5fa;
+      --success-color: #4ade80;
+      --danger-color: #f87171;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -24,51 +42,124 @@
     }
 
     body {
-      background-color: #f8f9fa;
-      color: #1f1f1f;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       display: flex;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
     /* =========================================================
-       2. حاوية القائمة الجانبية (Sidebar Container)
+       2. شريط الجوال العلوي (Mobile Topbar)
+       ========================================================= */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .mobile-topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      z-index: 35;
+    }
+
+    .sidebar-backdrop.is-open {
+      display: block;
+    }
+
+    /* =========================================================
+       3. حاوية القائمة الجانبية (Sidebar Container)
        ========================================================= */
     .app-sidebar {
       width: 280px;
-      background-color: #ffffff;
+      background-color: var(--bg-surface);
       height: 100vh;
-      border-left: 1px solid #e0e0e0;
+      border-left: 1px solid var(--border-subtle);
       padding: 16px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
       position: sticky;
       top: 0;
       flex-shrink: 0;
+      overflow-y: auto;
+      z-index: 40;
     }
 
-    /* هيدر القائمة / شعار التطبيق */
     .sidebar-header {
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 8px 12px 20px 12px;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid var(--border-subtle);
       margin-bottom: 12px;
     }
 
     .sidebar-header img {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .sidebar-avatar {
+      position: relative;
+      width: 36px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .account-status-dot {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--bg-surface);
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .account-status-dot.is-active {
+      background: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
     }
 
     .sidebar-header h2 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
     }
 
     .sidebar-user-info {
@@ -79,7 +170,7 @@
 
     .sidebar-user-info p {
       font-size: 12px;
-      color: #5f6368;
+      color: var(--text-muted);
       margin-top: 2px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -87,12 +178,12 @@
     }
 
     /* =========================================================
-       3. ألقاب الأقسام والفواصل (Sections & Dividers)
+       4. ألقاب الأقسام والفواصل (Sections & Dividers)
        ========================================================= */
     .nav-section-title {
       font-size: 12px;
       font-weight: 700;
-      color: #5f6368;
+      color: var(--text-muted);
       padding: 12px 16px 4px 16px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -100,12 +191,12 @@
 
     .nav-divider {
       height: 1px;
-      background-color: #e0e0e0;
+      background-color: var(--border-subtle);
       margin: 8px 8px;
     }
 
     /* =========================================================
-       4. عناصر القائمة والروابط (Navigation Items)
+       5. عناصر القائمة والروابط (Navigation Items)
        ========================================================= */
     .nav-list {
       list-style: none;
@@ -120,7 +211,7 @@
       gap: 16px;
       padding: 12px 16px;
       border-radius: 28px;
-      color: #444746;
+      color: var(--text-secondary);
       text-decoration: none;
       font-size: 14.5px;
       font-weight: 500;
@@ -130,17 +221,17 @@
 
     .nav-item .material-symbols-outlined {
       font-size: 22px;
-      color: #444746;
+      color: var(--text-secondary);
       transition: color 0.2s ease, font-variation-settings 0.2s ease;
     }
 
     .nav-item:hover {
-      background-color: #f1f3f4;
-      color: #1f1f1f;
+      background-color: var(--bg-surface-hover);
+      color: var(--text-primary);
     }
 
     .nav-item:hover .material-symbols-outlined {
-      color: #1f1f1f;
+      color: var(--text-primary);
     }
 
     .nav-item:active {
@@ -148,19 +239,19 @@
     }
 
     .nav-item.active {
-      background-color: #c2e7ff;
-      color: #001d35;
+      background-color: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
       font-weight: 700;
     }
 
     .nav-item.active .material-symbols-outlined {
-      color: #001d35;
+      color: #93c5fd;
       font-variation-settings: 'FILL' 1;
     }
 
     .nav-badge {
       margin-right: auto;
-      background-color: #b3261e;
+      background-color: #dc2626;
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
@@ -169,13 +260,14 @@
     }
 
     /* =========================================================
-       5. منطقة المحتوى الرئيسي (Main Content Area)
+       6. منطقة المحتوى الرئيسي (Main Content Area)
        ========================================================= */
     .main-content {
       flex: 1;
       padding: 32px 40px;
-      background-color: #f8f9fa;
+      background-color: var(--bg-page);
       overflow-y: auto;
+      min-width: 0;
     }
 
     .page-header {
@@ -184,18 +276,18 @@
 
     .page-header h1 {
       font-size: 26px;
-      color: #1f1f1f;
+      color: var(--text-primary);
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .page-header p {
       font-size: 15px;
-      color: #5f6368;
+      color: var(--text-secondary);
     }
 
     /* =========================================================
-       6. قسم بطاقات خطط الأسعار (Pricing Cards)
+       7. قسم بطاقات خطط الأسعار (Pricing Cards)
        ========================================================= */
     .pricing-grid {
       display: grid;
@@ -205,8 +297,8 @@
     }
 
     .pricing-card {
-      background: #ffffff;
-      border: 1px solid #e0e0e0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 24px;
       display: flex;
@@ -217,19 +309,19 @@
 
     .pricing-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
     }
 
     .pricing-card.featured {
-      border: 2px solid #0b57d0;
-      box-shadow: 0 4px 12px rgba(11, 87, 208, 0.15);
+      border: 2px solid var(--accent-primary);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.22);
     }
 
     .featured-badge {
       position: absolute;
       top: -12px;
       right: 24px;
-      background: #0b57d0;
+      background: var(--accent-primary);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
@@ -240,13 +332,13 @@
     .plan-title {
       font-size: 20px;
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
       margin-bottom: 4px;
     }
 
     .plan-description {
       font-size: 13px;
-      color: #5f6368;
+      color: var(--text-secondary);
       min-height: 38px;
       margin-bottom: 16px;
     }
@@ -254,7 +346,7 @@
     .plan-price {
       font-size: 32px;
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
       margin-bottom: 20px;
       display: flex;
       align-items: baseline;
@@ -263,7 +355,7 @@
 
     .plan-price span {
       font-size: 14px;
-      color: #5f6368;
+      color: var(--text-muted);
       font-weight: 400;
     }
 
@@ -281,20 +373,20 @@
       align-items: center;
       gap: 10px;
       font-size: 14px;
-      color: #444746;
+      color: var(--text-secondary);
     }
 
     .plan-features li .material-symbols-outlined {
       font-size: 18px;
-      color: #146c2e;
+      color: var(--success-color);
     }
 
     .plan-features li.disabled {
-      color: #9aa0a6;
+      color: var(--text-muted);
     }
 
     .plan-features li.disabled .material-symbols-outlined {
-      color: #b3261e;
+      color: var(--danger-color);
     }
 
     .btn-action {
@@ -303,37 +395,37 @@
       border-radius: 24px;
       font-size: 14px;
       font-weight: 700;
-      border: 1px solid #747775;
+      border: 1px solid var(--border-subtle);
       background: transparent;
-      color: #0b57d0;
+      color: var(--accent-soft);
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       text-align: center;
       text-decoration: none;
     }
 
     .btn-action:hover {
-      background-color: #f8fafd;
-      border-color: #0b57d0;
+      background-color: var(--bg-surface-hover);
+      border-color: var(--accent-soft);
     }
 
     .pricing-card.featured .btn-action {
-      background: #0b57d0;
+      background: var(--accent-primary);
       color: #ffffff;
       border: none;
     }
 
     .pricing-card.featured .btn-action:hover {
-      background: #0842a0;
+      background: var(--accent-primary-hover);
     }
 
     /* =========================================================
-       7. جدول المقارنة والتفاصيل (Features Table)
+       8. جدول المقارنة والتفاصيل والبحث (Table, Animation & Search)
        ========================================================= */
     .section-title {
       font-size: 20px;
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
       margin-bottom: 16px;
     }
 
@@ -364,13 +456,13 @@
       margin-bottom: 6px;
       font-size: 20px;
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
     }
 
     .animation-account-info p {
       margin: 0;
       font-size: 14px;
-      color: #5f6368;
+      color: var(--text-secondary);
     }
 
     .search-bar-wrapper {
@@ -386,14 +478,14 @@
       width: 100%;
       padding: 14px 18px;
       border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 14px 30px rgba(19, 33, 70, 0.04);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
     }
 
     .search-bar .material-symbols-outlined {
       font-size: 22px;
-      color: #5f6368;
+      color: var(--text-muted);
     }
 
     .search-bar input {
@@ -401,12 +493,19 @@
       border: none;
       background: transparent;
       font-size: 15px;
-      color: #1f1f1f;
+      color: var(--text-primary);
       outline: none;
     }
 
     .search-bar input::placeholder {
-      color: #9aa0a6;
+      color: var(--text-muted);
+    }
+
+    .search-results-status {
+      min-height: 22px;
+      margin: 8px 18px 0;
+      color: var(--text-muted);
+      font-size: 13px;
     }
 
     .settings-animation .stage-container {
@@ -423,10 +522,10 @@
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--bg-surface-elevated);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
     .settings-animation .main-avatar .avatar-initial,
@@ -445,10 +544,10 @@
       font-size: 50px;
       font-weight: 700;
       font-family: 'Cairo', sans-serif;
-      color: #202124;
+      color: #0f172a;
       z-index: 2;
       opacity: 1;
-      background: #8ab4f8;
+      background: #93c5fd;
     }
 
     .settings-animation .main-avatar .avatar-photo {
@@ -458,7 +557,7 @@
       border-radius: 50%;
       opacity: 0;
       z-index: 1;
-      background: #ffffff;
+      background: var(--bg-surface);
     }
 
     .settings-animation .main-avatar.photo-visible .avatar-initial {
@@ -479,13 +578,14 @@
       position: absolute;
       width: 45px;
       height: 45px;
-      background-color: #ffffff;
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 50%;
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 1;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
@@ -499,7 +599,7 @@
     .settings-animation .icon svg {
       width: 22px;
       height: 22px;
-      fill: #5f6368;
+      fill: var(--text-secondary);
     }
 
     .settings-animation .icon-pen { animation-name: movePen; }
@@ -531,14 +631,13 @@
     }
 
     .comparison-table-wrapper {
-      background: #ffffff;
-      border: 1px solid #e0e0e0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
       overflow-x: auto;
       margin-bottom: 48px;
       padding: 12px;
       width: 100%;
-      box-sizing: border-box;
     }
 
     .comparison-table {
@@ -546,12 +645,12 @@
       border-collapse: collapse;
       text-align: right;
       table-layout: auto;
-      min-width: 0;
+      min-width: 520px;
     }
 
     .comparison-table th, .comparison-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid var(--border-soft);
       font-size: 14px;
       text-align: center;
       vertical-align: middle;
@@ -564,28 +663,28 @@
     }
 
     .comparison-table th {
-      background: #f8f9fa;
+      background: var(--bg-surface-elevated);
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
     }
 
     .comparison-table td {
-      color: #444746;
+      color: var(--text-secondary);
     }
 
     .comparison-table td .material-symbols-outlined {
       font-size: 20px;
     }
 
-    .text-green { color: #146c2e; }
-    .text-red { color: #b3261e; }
+    .text-green { color: var(--success-color); }
+    .text-red { color: var(--danger-color); }
 
     /* =========================================================
-       8. قسم الأسئلة الشائعة (FAQ)
+       9. الأقسام الداخلية والمعلومات الشخصية (FAQ & Profile)
        ========================================================= */
     .faq-container {
-      background: #ffffff;
-      border: 1px solid #e0e0e0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 24px;
       margin-bottom: 32px;
@@ -594,8 +693,297 @@
       gap: 16px;
     }
 
+    #personal-info,
+    #security {
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .profile-confidence {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border: 1px solid #1d4ed8;
+      border-radius: 12px;
+      background: rgba(30, 58, 138, 0.25);
+    }
+
+    .profile-confidence-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .profile-confidence-value {
+      color: var(--accent-soft);
+    }
+
+    .profile-confidence-level {
+      color: var(--success-color);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .profile-confidence-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      overflow: visible;
+      border-radius: 999px;
+      background: var(--bg-surface-elevated);
+    }
+
+    .profile-confidence-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent-primary);
+      transition: width 0.3s ease;
+    }
+
+    .profile-confidence-arrows {
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      width: 100px;
+      height: 96px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .profile-confidence-arrow {
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-bottom: 14px solid #10b981;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.55));
+      opacity: 0;
+    }
+
+    .profile-confidence-track.is-progressing .profile-confidence-arrow {
+      animation: riseAndFade 2s 3 ease-in-out forwards;
+    }
+
+    .profile-confidence-track.is-progressing .profile-confidence-arrow:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .profile-confidence-track.is-progressing .profile-confidence-arrow:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+
+    .profile-confidence-track.is-progressing .profile-confidence-arrow:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes riseAndFade {
+      0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.85));
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.85);
+      }
+    }
+
+    .profile-confidence-bar.is-high {
+      background: #16a34a;
+    }
+
+    .profile-confidence-bar.is-low {
+      background: #dc2626;
+    }
+
+    .profile-ip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--bg-surface);
+    }
+
+    .profile-ip-label {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .profile-ip-value {
+      color: var(--text-primary);
+      direction: ltr;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .profile-ip-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-ip-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-width: 38px;
+      min-height: 34px;
+      padding: 6px;
+    }
+
+    .profile-ip-toggle .material-symbols-outlined {
+      font-size: 20px;
+    }
+
+    .profile-ip-value.is-loading {
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .profile-location {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--bg-surface);
+    }
+
+    .profile-location-title {
+      grid-column: 1 / -1;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .profile-location-item {
+      min-width: 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-elevated);
+    }
+
+    .profile-location-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .profile-location-value {
+      display: block;
+      color: var(--text-primary);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .account-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .account-detail-card {
+      padding: 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--bg-surface);
+    }
+
+    .account-detail-card.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .account-detail-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .account-detail-value {
+      display: block;
+      color: var(--text-primary);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .account-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .account-detail-actions .btn-action {
+      width: auto;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .account-detail-actions .btn-action[aria-pressed="true"] {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .account-activity-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .account-activity-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .account-content-warning {
+      display: none;
+      margin: 16px 0;
+      padding: 12px 14px;
+      border: 1px solid #f87171;
+      border-radius: 8px;
+      background: rgba(127, 29, 29, 0.35);
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
     .faq-item {
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid var(--border-soft);
       padding-bottom: 16px;
     }
 
@@ -607,79 +995,106 @@
     .faq-question {
       font-size: 16px;
       font-weight: 700;
-      color: #1f1f1f;
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
     .faq-answer {
       font-size: 14px;
-      color: #5f6368;
+      color: var(--text-secondary);
       line-height: 1.6;
     }
 
-    body {
-      background-color: #0f172a !important;
-      color: #f8fafc !important;
-    }
-
-    .app-sidebar {
-      background-color: #111827 !important;
-      border-color: #334155 !important;
-      color: #f8fafc !important;
-    }
-
-    .sidebar-header,
-    .nav-divider,
-    .pricing-card,
-    .comparison-table-wrapper,
-    .faq-container {
-      border-color: #334155 !important;
-      background-color: #111827 !important;
-      color: #f8fafc !important;
-    }
-
-    .nav-item,
-    .nav-item .material-symbols-outlined,
-    .page-header p,
-    .plan-description,
-    .plan-features li,
-    .faq-answer,
-    .comparison-table td {
-      color: #d1d5db !important;
-    }
-
-    .nav-item:hover,
-    .nav-item.active {
-      background-color: #1f2937 !important;
-      color: #ffffff !important;
-    }
-
-     /* =========================================================
-       9. آلية العرض الداخلية (In-page Views)
+    /* =========================================================
+       10. آلية العرض الداخلية (In-page Views)
        ========================================================= */
-     .view { display: none; }
-     .view.active { display: block; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* =========================================================
+       11. التجاوب مع الشاشات الصغيرة (Responsive Breakpoints)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .app-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 85vw;
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+      }
+
+      .app-sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        padding: 20px 16px;
+      }
+
+      .page-header h1 {
+        font-size: 22px;
+      }
+
+      .profile-ip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .settings-animation .icon-image {
+        animation-name: moveImageCompact;
+      }
+
+      @keyframes moveImageCompact {
+        0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        25%, 70% { transform: translate(-145px, -50%) scale(1); opacity: 1; }
+        90%, 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      }
+    }
   </style>
 </head>
 <body>
 
+  <!-- شريط علوي للهواتف -->
+  <header class="mobile-topbar">
+    <span class="mobile-topbar-title">إعدادات الحساب</span>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="appSidebar">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
   <!-- ================= ================= =================
        القائمة الجانبية المدمجة (Sidebar Navigation)
        ================= ================= ================= -->
-  <aside class="app-sidebar" aria-label="قائمة الملاحة الرئيسية">
-    
+  <aside id="appSidebar" class="app-sidebar" aria-label="قائمة الملاحة الرئيسية">
+
     <!-- رأس القائمة -->
     <div class="sidebar-header">
-      <img id="accountAvatar" src="https://www.gstatic.com/images/branding/product/1x/avatar_square_blue_40dp.png" alt="صورة الحساب">
+      <div class="sidebar-avatar">
+        <img id="accountAvatar" src="https://www.gstatic.com/images/branding/product/1x/avatar_square_blue_40dp.png" alt="صورة الحساب">
+        <span id="accountStatusDot" class="account-status-dot" aria-label="الحساب غير نشط"></span>
+      </div>
       <div class="sidebar-user-info">
         <h2 id="accountName">حسابي</h2>
-        <p id="accountEmail">جارف تحميل المعلومات...</p>
+        <p id="accountEmail">جارٍ تحميل المعلومات...</p>
       </div>
     </div>
 
     <!-- قائمة العناصر -->
     <ul class="nav-list" role="menubar">
-      
+
       <!-- 1. الرئيسية -->
       <li role="none">
         <a href="#home" class="nav-item" role="menuitem">
@@ -688,7 +1103,7 @@
         </a>
       </li>
 
-      <!-- 2. المحفظة والاشتراكات (نشط) -->
+      <!-- 2. المحفظة والاشتراكات -->
       <li role="none">
         <a href="#payments-and-subscriptions" class="nav-item active" role="menuitem" aria-current="page">
           <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
@@ -705,14 +1120,15 @@
       </li>
 
       <!-- فاصل بين الأقسام -->
-      <div class="nav-divider"></div>
-      <div class="nav-section-title">الأمان والوصول</div>
+      <li role="separator" class="nav-divider"></li>
+      <li role="presentation" class="nav-section-title">الأمان والوصول</li>
 
-      <!-- 4. الأمان -->
+      <!-- 4. حالة الحساب -->
       <li role="none">
         <a href="#security" class="nav-item" role="menuitem">
           <span class="material-symbols-outlined" aria-hidden="true">security</span>
-          <span>الأمان</span>
+          <span>حالة الحساب</span>
+          <span id="accountWarningBadge" class="nav-badge" hidden>0</span>
         </a>
       </li>
 
@@ -725,10 +1141,10 @@
       </li>
 
       <!-- فاصل بين الأقسام -->
-      <div class="nav-divider"></div>
-      <div class="nav-section-title">الخصوصية والمشاركة</div>
+      <li role="separator" class="nav-divider"></li>
+      <li role="presentation" class="nav-section-title">الخصوصية والمشاركة</li>
 
-      <!-- 7. البيانات والخصوصية -->
+      <!-- 6. البيانات والخصوصية -->
       <li role="none">
         <a href="#data-and-privacy" class="nav-item" role="menuitem">
           <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
@@ -736,7 +1152,7 @@
         </a>
       </li>
 
-      <!-- 8. الأشخاص والمشاركة -->
+      <!-- 7. الأشخاص والمشاركة -->
       <li role="none">
         <a href="#people-and-sharing" class="nav-item" role="menuitem">
           <span class="material-symbols-outlined" aria-hidden="true">group</span>
@@ -751,7 +1167,7 @@
        منطقة العرض الرئيسية (Main View Content)
        ================= ================= ================= -->
   <main class="main-content">
-    
+
     <!-- هيدر الصفحة -->
     <div class="page-header">
       <h1>خطط الاشتراك والمدفوعات</h1>
@@ -787,8 +1203,9 @@
         <div class="search-bar-wrapper">
           <div class="search-bar">
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
-            <input type="search" placeholder="ابحث في الإعدادات..." aria-label="بحث" />
+            <input id="settingsSearch" type="search" placeholder="ابحث في الإعدادات..." aria-label="بحث في الإعدادات" autocomplete="off" />
           </div>
+          <p id="searchResultsStatus" class="search-results-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -796,125 +1213,213 @@
     <!-- 1. بطاقات خطط الأسعار -->
     <section id="payments-and-subscriptions" class="view">
       <div class="pricing-grid">
-      
-      <!-- الخطة المجانية -->
-      <div class="pricing-card">
-        <h3 class="plan-title">المجانية</h3>
-        <p class="plan-description">تنشئة تجربة أولية واستكشاف الخصائص الأساسية.</p>
-        <div class="plan-price">0$ <span>/ شهرياً</span></div>
-        <ul class="plan-features">
-          <li><span class="material-symbols-outlined">check_circle</span> وصول للخدمات الأساسية</li>
-          <li><span class="material-symbols-outlined">check_circle</span> دعم عبر البريد الإلكتروني</li>
-          <li class="disabled"><span class="material-symbols-outlined">cancel</span> معالجة سريعة للأوامر</li>
-          <li class="disabled"><span class="material-symbols-outlined">cancel</span> تحليلات وإحصائيات تقدمية</li>
-        </ul>
-        <button class="btn-action">خطتك الحالية</button>
+
+        <!-- الخطة المجانية -->
+        <div class="pricing-card">
+          <h3 class="plan-title">المجانية</h3>
+          <p class="plan-description">تنشئة تجربة أولية واستكشاف الخصائص الأساسية.</p>
+          <div class="plan-price">0$ <span>/ شهرياً</span></div>
+          <ul class="plan-features">
+            <li><span class="material-symbols-outlined">check_circle</span> وصول للخدمات الأساسية</li>
+            <li><span class="material-symbols-outlined">check_circle</span> دعم عبر البريد الإلكتروني</li>
+            <li class="disabled"><span class="material-symbols-outlined">cancel</span> معالجة سريعة للأوامر</li>
+            <li class="disabled"><span class="material-symbols-outlined">cancel</span> تحليلات وإحصائيات متقدمة</li>
+          </ul>
+          <button class="btn-action" type="button">خطتك الحالية</button>
+        </div>
+
+        <!-- الخطة الاحترافية (الموصى بها) -->
+        <div class="pricing-card featured">
+          <span class="featured-badge">الأكثر شعبية</span>
+          <h3 class="plan-title">الاحترافية (Pro)</h3>
+          <p class="plan-description">مثالية للمستقلين والمحترفين الذين يبحثون عن أداء أعلى.</p>
+          <div class="plan-price">19$ <span>/ شهرياً</span></div>
+          <ul class="plan-features">
+            <li><span class="material-symbols-outlined">check_circle</span> جميع مميزات الخطة المجانية</li>
+            <li><span class="material-symbols-outlined">check_circle</span> معالجة سريعة للأوامر</li>
+            <li><span class="material-symbols-outlined">check_circle</span> دعم فني مباشر 24/7</li>
+            <li><span class="material-symbols-outlined">check_circle</span> تحليلات وتقارير شهرية</li>
+          </ul>
+          <button class="btn-action" type="button">الترقية الآن</button>
+        </div>
+
+        <!-- خطة الأعمال -->
+        <div class="pricing-card">
+          <h3 class="plan-title">الأعمال (Enterprise)</h3>
+          <p class="plan-description">للفرق والشركات التي تحتاج سعة غير محدودة وخيارات مخصصة.</p>
+          <div class="plan-price">49$ <span>/ شهرياً</span></div>
+          <ul class="plan-features">
+            <li><span class="material-symbols-outlined">check_circle</span> كل مميزات الخطة الاحترافية</li>
+            <li><span class="material-symbols-outlined">check_circle</span> عدد غير محدود من المستخدمين</li>
+            <li><span class="material-symbols-outlined">check_circle</span> مدير حساب مخصص</li>
+            <li><span class="material-symbols-outlined">check_circle</span> ربط مخصص عبر API</li>
+          </ul>
+          <button class="btn-action" type="button">تواصل مع المبيعات</button>
+        </div>
+
       </div>
 
-      <!-- الخطة الاحترافية (الموصى بها) -->
-      <div class="pricing-card featured">
-        <span class="featured-badge">الأكثر شعبية</span>
-        <h3 class="plan-title">الاحترافية (Pro)</h3>
-        <p class="plan-description">مثالية للمستقلين والمحترفين الذين يبحثون عن أداء أعلى.</p>
-        <div class="plan-price">19$ <span>/ شهرياً</span></div>
-        <ul class="plan-features">
-          <li><span class="material-symbols-outlined">check_circle</span> جميع مميزات الخطة المجانية</li>
-          <li><span class="material-symbols-outlined">check_circle</span> معالجة سريعة للأوامر</li>
-          <li><span class="material-symbols-outlined">check_circle</span> دعم فني مباشر 24/7</li>
-          <li><span class="material-symbols-outlined">check_circle</span> تحليلات وتقارير شهرية</li>
-        </ul>
-        <button class="btn-action">الترقية الآن</button>
+      <!-- 2. جدول مقارنة الميزات -->
+      <h2 class="section-title">مقارنة شاملة بين الخطط</h2>
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>الميزة / الخاصية</th>
+              <th>المجانية</th>
+              <th>الاحترافية</th>
+              <th>الأعمال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>عدد المشاريع المتاحة</td>
+              <td>3 مشاريع</td>
+              <td>50 مشروع</td>
+              <td>غير محدود</td>
+            </tr>
+            <tr>
+              <td>سعة التخزين السحابي</td>
+              <td>5 GB</td>
+              <td>100 GB</td>
+              <td>1 TB</td>
+            </tr>
+            <tr>
+              <td>الدعم الفني</td>
+              <td>بريد إلكتروني</td>
+              <td>أولوية رد (24/7)</td>
+              <td>مدير حساب خاص</td>
+            </tr>
+            <tr>
+              <td>الوصول للـ API</td>
+              <td><span class="material-symbols-outlined text-red">cancel</span></td>
+              <td><span class="material-symbols-outlined text-green">check_circle</span></td>
+              <td><span class="material-symbols-outlined text-green">check_circle</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <!-- خطة الأعمال -->
-      <div class="pricing-card">
-        <h3 class="plan-title">الأعمال (Enterprise)</h3>
-        <p class="plan-description">للفرق والشركات التي تحتاج سعة غير محدودة وخيارات مخصصة.</p>
-        <div class="plan-price">49$ <span>/ شهرياً</span></div>
-        <ul class="plan-features">
-          <li><span class="material-symbols-outlined">check_circle</span> كل مميزات الخطة الاحترافية</li>
-          <li><span class="material-symbols-outlined">check_circle</span> عدد مستخدمين غير محدود</li>
-          <li><span class="material-symbols-outlined">check_circle</span> مدير حساب مخصص</li>
-          <li><span class="material-symbols-outlined">check_circle</span> ربط مخصص عبر API</li>
-        </ul>
-        <button class="btn-action">تواصل مع المبيعات</button>
+      <!-- 3. الأسئلة الشائعة حول الاشتراكات -->
+      <div class="faq-container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">هل يمكنني تغيير خطة اشتراكي أو إلغاؤها في أي وقت؟</div>
+            <div class="faq-answer">نعم، يمكنك ترقية حسابك، تخفيضه، أو إلغاء الاشتراك تماماً في أي وقت عبر إعدادات المحفظة والاشتراكات.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">ما هي طرق الدفع المتاحة؟</div>
+            <div class="faq-answer">نقبل بطاقات الائتمان (Visa, Mastercard)، بالإضافة إلى PayPal و Apple Pay.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">هل توجد أي رسوم خفية؟</div>
+            <div class="faq-answer">لا، الأسعار الموضحة أعلاه هي كل ما ستدفعه فقط دون أي تكاليف إضافية غير معلنة.</div>
+          </div>
+        </div>
       </div>
-
-      </div>
-
-    <!-- 2. جدول مقارنة الميزات (مضمّن داخل عرض الاشتراكات) -->
-    <h2 class="section-title">مقارنة شاملة بين الخطط</h2>
-    <div class="comparison-table-wrapper">
-      <table class="comparison-table">
-        <thead>
-          <tr>
-            <th>الميزة / الخاصية</th>
-            <th>المجانية</th>
-            <th>الاحترافية</th>
-            <th>الأعمال</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>عدد المشاريع المتاحة</td>
-            <td>3 مشاريع</td>
-            <td>50 مشروع</td>
-            <td>غير محدود</td>
-          </tr>
-          <tr>
-            <td>سعة التخزين السحابي</td>
-            <td>5 GB</td>
-            <td>100 GB</td>
-            <td>1 TB</td>
-          </tr>
-          <tr>
-            <td>الدعم الفني</td>
-            <td>بريد إلكتروني</td>
-            <td>أولوية رد (24/7)</td>
-            <td>مدير حساب خاص</td>
-          </tr>
-          <tr>
-            <td>الوصول للـ API</td>
-            <td><span class="material-symbols-outlined text-red">cancel</span></td>
-            <td><span class="material-symbols-outlined text-green">check_circle</span></td>
-            <td><span class="material-symbols-outlined text-green">check_circle</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
     </section>
 
     <!-- أقسام الهدف للقفز من القائمة -->
     <section id="personal-info" class="faq-container view" aria-label="المعلومات الشخصية">
-      <h2 class="section-title">المعلومات الشخصية</h2>
-      <p class="faq-answer">هنا يمكن للمستخدم تحديث اسمه، الصورة، ومعلومات الاتصال.</p>
+      <div class="profile-confidence" aria-label="اكتمال المعلومات الشخصية">
+        <div class="profile-confidence-header">
+          <span>موثوقية المعلومات الشخصية</span>
+          <span>
+            <span id="profileConfidenceValue" class="profile-confidence-value">0%</span>
+            <span id="profileConfidenceLevel" class="profile-confidence-level">يحتاج إلى تحسين</span>
+          </span>
+        </div>
+        <div class="profile-confidence-track" role="progressbar" aria-label="نسبة اكتمال المعلومات الشخصية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="profileConfidenceBar" class="profile-confidence-bar"></div>
+          <div class="profile-confidence-arrows" aria-hidden="true">
+            <div class="profile-confidence-arrow"></div>
+            <div class="profile-confidence-arrow"></div>
+            <div class="profile-confidence-arrow"></div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-ip">
+        <span class="profile-ip-label">عنوان IP المستخدم (مخفي)</span>
+        <div class="profile-ip-actions">
+          <span id="profileIpValue" class="profile-ip-value">غير متاح</span>
+          <button id="profileIpToggle" class="btn-action profile-ip-toggle" type="button" aria-label="إظهار عنوان IP" title="إظهار عنوان IP" aria-pressed="false">
+            <span id="profileIpToggleIcon" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+      </div>
+      <div class="profile-ip">
+        <span class="profile-ip-label">نوع الجهاز</span>
+        <span id="profileDeviceValue" class="profile-ip-value">جارٍ الكشف...</span>
+      </div>
+      <div class="profile-location" aria-label="موقعك">
+        <div class="profile-location-title">موقعك</div>
+        <div class="profile-location-item">
+          <span class="profile-location-label">الدولة</span>
+          <span id="profileCountryValue" class="profile-location-value">جارٍ الكشف...</span>
+        </div>
+        <div class="profile-location-item">
+          <span class="profile-location-label">المدينة</span>
+          <span id="profileCityValue" class="profile-location-value">جارٍ الكشف...</span>
+        </div>
+        <div class="profile-location-item">
+          <span class="profile-location-label">المنطقة</span>
+          <span id="profileRegionValue" class="profile-location-value">جارٍ الكشف...</span>
+        </div>
+        <div class="profile-location-item">
+          <span class="profile-location-label">مزوّد الشبكة</span>
+          <span id="profileIspValue" class="profile-location-value">جارٍ الكشف...</span>
+        </div>
+      </div>
+      <div class="account-details" aria-label="تفاصيل الحساب والجهاز">
+        <div class="account-detail-card">
+          <span class="account-detail-label">المتصفح</span>
+          <span id="accountBrowserValue" class="account-detail-value">جارٍ الكشف...</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">نظام التشغيل</span>
+          <span id="accountOsValue" class="account-detail-value">جارٍ الكشف...</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">اللغة والمنطقة</span>
+          <span id="accountLocaleValue" class="account-detail-value">جارٍ الكشف...</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">المنطقة الزمنية</span>
+          <span id="accountTimezoneValue" class="account-detail-value">جارٍ الكشف...</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">سرعة الاتصال</span>
+          <span id="accountConnectionValue" class="account-detail-value">جارٍ الكشف...</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">آخر تسجيل دخول</span>
+          <span id="accountLastLoginValue" class="account-detail-value">غير متاح</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">آخر تغيير لكلمة المرور</span>
+          <span id="accountPasswordChangedValue" class="account-detail-value">غير متاح</span>
+        </div>
+        <div class="account-detail-card">
+          <span class="account-detail-label">الأجهزة المسجلة</span>
+          <span id="accountDevicesValue" class="account-detail-value">الجهاز الحالي فقط</span>
+        </div>
+        <div class="account-detail-card is-wide">
+          <span class="account-detail-label">آخر الأنشطة</span>
+          <div id="accountActivityList" class="account-activity-list">
+            <div class="account-activity-item">لا يوجد سجل أنشطة محفوظ.</div>
+          </div>
+        </div>
+      </div>
+      <div class="account-detail-actions">
+        <button id="logoutAllDevices" class="btn-action" type="button">تسجيل الخروج من جميع الأجهزة</button>
+        <button id="newDeviceAlertToggle" class="btn-action" type="button" aria-pressed="false">تنبيه الجهاز الجديد: متوقف</button>
+        <button id="locationSharingToggle" class="btn-action" type="button" aria-pressed="false">مشاركة الموقع: متوقفة</button>
+      </div>
     </section>
 
-    <section id="security" class="faq-container view" aria-label="الأمان">
-      <h2 class="section-title">الأمان وتسجيل الدخول</h2>
-      <p class="faq-answer">تحكم في جلسات تسجيل الدخول والمعلومات الشخصية المرتبطة بحسابك.</p>
-      <div class="security-form-card">
-        <form id="securityProfileForm">
-          <div class="form-group">
-            <label for="profileEmail" class="form-label">البريد الإلكتروني</label>
-            <input type="email" id="profileEmail" name="profileEmail" class="form-input" readonly>
-          </div>
-          <div class="form-group">
-            <label for="profileDisplayName" class="form-label">الاسم الظاهر</label>
-            <input type="text" id="profileDisplayName" name="profileDisplayName" class="form-input" placeholder="أدخل اسم العرض" required>
-          </div>
-          <div class="form-group">
-            <label for="profilePhotoURL" class="form-label">رابط صورة الملف الشخصي</label>
-            <input type="url" id="profilePhotoURL" name="profilePhotoURL" class="form-input" placeholder="https://..." >
-          </div>
-          <div class="form-group">
-            <label for="profilePhone" class="form-label">الهاتف</label>
-            <input type="tel" id="profilePhone" name="profilePhone" class="form-input" placeholder="أدخل رقم الهاتف" >
-          </div>
-          <button type="submit" class="btn-action">حفظ التغييرات</button>
-          <p id="profileSaveMessage" class="save-message" aria-live="polite"></p>
-        </form>
-      </div>
+    <section id="security" class="faq-container view" aria-label="حالة الحساب">
+      <div id="accountContentWarning" class="account-content-warning" role="alert" aria-live="polite"></div>
     </section>
 
     <section id="signinoptions-password" class="faq-container view" aria-label="تسجيل الدخول وكلمة المرور">
@@ -930,275 +1435,462 @@
     <section id="people-and-sharing" class="faq-container view" aria-label="الأشخاص والمشاركة">
       <h2 class="section-title">الأشخاص والمشاركة</h2>
       <p class="faq-answer">إدارة جهات الاتصال وإعدادات المشاركة مع الأشخاص الآخرين.</p>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-question">هل يمكنني تغيير خطة اشتراكي أو إلغاؤها في أي وقت؟</div>
-          <div class="faq-answer">نعم، يمكنك ترقية حسابك، تخفيضه، أو إلغاء الاشتراك تماماً في أي وقت عبر إعدادات المحفظة والاشتراكات.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">ما هي طرق الدفع المتاحة؟</div>
-          <div class="faq-answer">نقبل بطاقات الأئتمان (Visa, Mastercard)، بالإضافة إلى PayPal و Apple Pay.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">هل توجد أي رسوم خفية؟</div>
-          <div class="faq-answer">لا، الأسعار الموضحة أعلاه هي كل ما ستدفعه فقط دون أي تكاليف إضافية غير معلنة.</div>
-        </div>
-      </div>
-
     </section>
-
-    
-
-    
 
   </main>
 
   <script type="module">
-    import { upsertUserProfile } from './database/db-service.js';
-
     function readStoredUser() {
-        const candidateKeys = ['authUser', 'userData', 'user', 'currentUser', 'sessionUser', 'loggedInUser'];
+      const candidateKeys = ['authUser', 'userData', 'user', 'currentUser', 'sessionUser', 'loggedInUser'];
 
-        for (const key of candidateKeys) {
-          const rawValue = localStorage.getItem(key);
-          if (!rawValue) continue;
+      for (const key of candidateKeys) {
+        const rawValue = localStorage.getItem(key);
+        if (!rawValue) continue;
 
-          try {
-            const parsed = JSON.parse(rawValue);
-            if (parsed && typeof parsed === 'object') {
-              if (parsed.user && typeof parsed.user === 'object') return parsed.user;
-              if (parsed.data && typeof parsed.data === 'object') return parsed.data;
-              if (parsed.profile && typeof parsed.profile === 'object') return parsed.profile;
-              return parsed;
-            }
-          } catch (error) {
-            if (rawValue.includes('@')) {
-              return { email: rawValue };
-            }
+        try {
+          const parsed = JSON.parse(rawValue);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.user && typeof parsed.user === 'object') return parsed.user;
+            if (parsed.data && typeof parsed.data === 'object') return parsed.data;
+            if (parsed.profile && typeof parsed.profile === 'object') return parsed.profile;
+            return parsed;
+          }
+        } catch {
+          if (rawValue.includes('@')) {
+            return { email: rawValue };
           }
         }
-
-        return null;
       }
 
-      function pickValue(user, keys) {
-        for (const key of keys) {
-          const value = user?.[key];
-          if (typeof value === 'string' && value.trim()) {
-            return value.trim();
-          }
-        }
-        return '';
-      }
+      return null;
+    }
 
-      let avatarSwapTimeout = null;
-      let cachedAnimationName = '';
-      let cachedAnimationEmail = '';
-
-      function showAnimationAccountInfo(name, email) {
-        const infoContainer = document.getElementById('settingsAnimationAccountInfo');
-        const nameEl = document.getElementById('settingsAnimationName');
-        const emailEl = document.getElementById('settingsAnimationEmail');
-
-        if (nameEl) nameEl.textContent = name || '';
-        if (emailEl) emailEl.textContent = email || '';
-        if (infoContainer) infoContainer.classList.add('visible');
-      }
-
-      function shouldShowAnimation() {
-        return true;
-      }
-
-      function markAnimationShown() {
-        // No-op to avoid suppressing animation after refresh.
-      }
-
-      function setSettingsAvatarAppearance(resolvedName, resolvedAvatar, useAnimation) {
-        const initialEl = document.getElementById('settingsAvatarInitial');
-        const photoEl = document.getElementById('settingsAvatarPhoto');
-        const avatarContainer = document.getElementById('settingsMainAvatar');
-        const settingsAnimation = document.querySelector('.settings-animation');
-
-        const initial = resolvedName ? resolvedName.trim().charAt(0).toUpperCase() : 'ح';
-        if (initialEl) {
-          initialEl.textContent = initial;
-        }
-
-        if (photoEl) {
-          photoEl.src = resolvedAvatar;
-          photoEl.alt = resolvedName || 'صورة المستخدم';
-        }
-
-        if (avatarContainer) {
-          avatarContainer.classList.remove('photo-visible');
-        }
-
-        if (avatarSwapTimeout) {
-          clearTimeout(avatarSwapTimeout);
-          avatarSwapTimeout = null;
-        }
-
-        const infoContainer = document.getElementById('settingsAnimationAccountInfo');
-        if (infoContainer) {
-          infoContainer.classList.remove('visible');
-        }
-
-        if (settingsAnimation) {
-          settingsAnimation.classList.toggle('no-animation', !useAnimation);
-        }
-
-        if (useAnimation) {
-          const icon = document.querySelector('.settings-animation .icon');
-          const showPhoto = () => {
-            if (avatarContainer) {
-              avatarContainer.classList.add('photo-visible');
-            }
-            showAnimationAccountInfo(cachedAnimationName, cachedAnimationEmail);
-            markAnimationShown();
-          };
-
-          if (icon) {
-            const onAnimationEnd = () => {
-              showPhoto();
-            };
-            icon.addEventListener('animationend', onAnimationEnd, { once: true });
-          }
-
-          avatarSwapTimeout = window.setTimeout(() => {
-            showPhoto();
-          }, 3200);
-        } else if (avatarContainer) {
-          avatarContainer.classList.add('photo-visible');
-          showAnimationAccountInfo(cachedAnimationName, cachedAnimationEmail);
+    function pickValue(user, keys) {
+      for (const key of keys) {
+        const value = user?.[key];
+        if (typeof value === 'string' && value.trim()) {
+          return value.trim();
         }
       }
+      return '';
+    }
 
-      function applyAccountInfo() {
-        const user = readStoredUser();
-        const nameEl = document.getElementById('accountName');
-        const emailEl = document.getElementById('accountEmail');
-        const avatarEl = document.getElementById('accountAvatar');
+    let previousProfilePercentage = 0;
 
-        const fallbackName = 'حسابي';
-        const fallbackEmail = 'لا توجد معلومات متاحة';
-        const fallbackAvatar = 'https://www.gstatic.com/images/branding/product/1x/avatar_square_blue_40dp.png';
+    function updateProfileConfidence(user) {
+      const fields = [
+        pickValue(user, ['email', 'emailAddress', 'mail']),
+        pickValue(user, ['displayName', 'fullName', 'name', 'username']),
+        pickValue(user, ['photoURL', 'profilePicture', 'avatar', 'image', 'picture']),
+        pickValue(user, ['phone', 'phoneNumber', 'mobile'])
+      ];
+      const percentage = Math.round((fields.filter(Boolean).length / fields.length) * 100);
+      const bar = document.getElementById('profileConfidenceBar');
+      const value = document.getElementById('profileConfidenceValue');
+      const level = document.getElementById('profileConfidenceLevel');
+      const track = bar?.parentElement;
+      const levelText = percentage === 100
+        ? 'ممتاز'
+        : percentage >= 75
+          ? 'جيد جدًا'
+          : percentage >= 50
+            ? 'جيد'
+            : 'يحتاج إلى تحسين';
 
-        if (!user) {
-          if (nameEl) nameEl.textContent = fallbackName;
-          if (emailEl) emailEl.textContent = fallbackEmail;
-          if (avatarEl) avatarEl.src = fallbackAvatar;
-          setSettingsAvatarAppearance(fallbackName, fallbackAvatar);
-          return;
+      if (bar) {
+        bar.style.width = `${percentage}%`;
+        track?.classList.remove('is-progressing');
+        if (percentage > previousProfilePercentage) {
+          void track?.offsetWidth;
+          track?.classList.add('is-progressing');
         }
+        bar.classList.toggle('is-high', percentage > 50);
+        bar.classList.toggle('is-low', percentage < 20);
+      }
+      if (value) value.textContent = `${percentage}%`;
+      if (level) level.textContent = levelText;
+      if (track) track.setAttribute('aria-valuenow', String(percentage));
+      previousProfilePercentage = percentage;
+    }
 
-        const displayName = pickValue(user, ['displayName', 'fullName', 'name', 'username']);
-        const email = pickValue(user, ['email', 'emailAddress', 'mail']);
-        const photoUrl = pickValue(user, ['photoURL', 'profilePicture', 'avatar', 'image', 'picture']);
-        const resolvedName = displayName || email || fallbackName;
-        const resolvedEmail = email || 'لا توجد معلومات إضافية';
-        const resolvedAvatar = photoUrl || fallbackAvatar;
-        const useAnimation = shouldShowAnimation();
+    let detectedProfileIp = '';
+    let profileIpRequestStarted = false;
+    let isProfileIpVisible = false;
+    let profileLocationRequestIp = '';
 
-        cachedAnimationName = resolvedName;
-        cachedAnimationEmail = resolvedEmail;
+    function displayMaskedIp(ipElement, ip) {
+      const ipv4Parts = ip.split('.');
+      ipElement.textContent = isProfileIpVisible
+        ? ip
+        : ipv4Parts.length === 4
+          ? `${ipv4Parts[0]}.${ipv4Parts[1]}.***.***`
+          : `${ip.slice(0, 4)}****`;
+      ipElement.classList.remove('is-loading');
+    }
 
-        if (nameEl) {
-          nameEl.textContent = resolvedName;
-        }
+    function setProfileLocationValues(location) {
+      const values = {
+        profileCountryValue: location?.country_name || location?.country,
+        profileCityValue: location?.city,
+        profileRegionValue: location?.region,
+        profileIspValue: location?.org || location?.asn,
+      };
 
-        if (emailEl) {
-          emailEl.textContent = resolvedEmail;
-        }
+      Object.entries(values).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value || 'غير متاح';
+      });
+    }
 
-        if (avatarEl) {
-          avatarEl.src = resolvedAvatar;
-          avatarEl.alt = resolvedName;
-        }
+    async function updateProfileLocation(ip) {
+      if (!ip || profileLocationRequestIp === ip) return;
+      profileLocationRequestIp = ip;
+      setProfileLocationValues(null);
+    }
 
-        setSettingsAvatarAppearance(resolvedName, resolvedAvatar, useAnimation);
+    async function updateProfileIp(user) {
+      const ipElement = document.getElementById('profileIpValue');
+      if (!ipElement) return;
+
+      const ip = pickValue(user, ['ip', 'ipAddress', 'clientIp', 'clientIP']);
+      if (ip) {
+        detectedProfileIp = ip;
+        displayMaskedIp(ipElement, ip);
+        updateProfileLocation(ip);
+        return;
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-          applyAccountInfo();
-          initializeSecuritySettings();
-        });
-      } else {
-        applyAccountInfo();
-        initializeSecuritySettings();
+      if (detectedProfileIp) {
+        displayMaskedIp(ipElement, detectedProfileIp);
+        updateProfileLocation(detectedProfileIp);
+        return;
       }
 
-      window.addEventListener('storage', applyAccountInfo);
+      if (profileIpRequestStarted) return;
+      profileIpRequestStarted = true;
+      ipElement.textContent = 'غير متاح حاليًا';
+      ipElement.classList.remove('is-loading');
+      setProfileLocationValues(null);
+    }
 
-      async function initializeSecuritySettings() {
-        const form = document.getElementById('securityProfileForm');
-        const emailField = document.getElementById('profileEmail');
-        const displayNameField = document.getElementById('profileDisplayName');
-        const photoURLField = document.getElementById('profilePhotoURL');
-        const phoneField = document.getElementById('profilePhone');
-        const saveMessage = document.getElementById('profileSaveMessage');
+    const profileIpToggle = document.getElementById('profileIpToggle');
+    if (profileIpToggle) {
+      profileIpToggle.addEventListener('click', () => {
+        if (!detectedProfileIp) return;
 
-        const user = readStoredUser();
-        if (!user || !user.uid) {
-          if (saveMessage) {
-            saveMessage.textContent = 'يرجى تسجيل الدخول أولاً لتحرير تفاصيل الحساب.';
-            saveMessage.style.color = '#f97316';
-          }
-          if (emailField) emailField.value = '';
-          if (displayNameField) displayNameField.value = '';
-          if (photoURLField) photoURLField.value = '';
-          if (phoneField) phoneField.value = '';
-          if (form) {
-            const submitButton = form.querySelector('button[type="submit"]');
-            if (submitButton) submitButton.disabled = true;
-          }
-          return;
-        }
+        isProfileIpVisible = !isProfileIpVisible;
+        displayMaskedIp(document.getElementById('profileIpValue'), detectedProfileIp);
+        const icon = document.getElementById('profileIpToggleIcon');
+        const actionLabel = isProfileIpVisible ? 'إخفاء عنوان IP' : 'إظهار عنوان IP';
+        if (icon) icon.textContent = isProfileIpVisible ? 'visibility_off' : 'visibility';
+        profileIpToggle.setAttribute('aria-label', actionLabel);
+        profileIpToggle.setAttribute('title', actionLabel);
+        profileIpToggle.setAttribute('aria-pressed', String(isProfileIpVisible));
+      });
+    }
 
-        if (emailField) emailField.value = user.email || '';
-        if (displayNameField) displayNameField.value = user.displayName || '';
-        if (photoURLField) photoURLField.value = user.photoURL || '';
-        if (phoneField) phoneField.value = user.phone || '';
+    function updateProfileDevice() {
+      const deviceElement = document.getElementById('profileDeviceValue');
+      if (!deviceElement) return;
 
-        if (form) {
-          form.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            if (!user.uid) return;
+      const userAgent = navigator.userAgent.toLowerCase();
+      const isTablet = /tablet|ipad|playbook|silk/.test(userAgent)
+        || (navigator.maxTouchPoints > 1 && /android/.test(userAgent) && !/mobile/.test(userAgent));
+      const isMobile = /mobile|iphone|ipod|android/.test(userAgent) && !isTablet;
+      const deviceType = isTablet ? 'جهاز لوحي' : isMobile ? 'هاتف محمول' : 'حاسوب';
 
-            const updatedProfile = {
-              uid: user.uid,
-              email: emailField?.value || user.email || null,
-              displayName: displayNameField?.value.trim() || null,
-              photoURL: photoURLField?.value.trim() || null,
-              phone: phoneField?.value.trim() || null,
-            };
+      deviceElement.textContent = deviceType;
+      deviceElement.classList.remove('is-loading');
+    }
 
-            const result = await upsertUserProfile(updatedProfile);
-            if (result.success) {
-              const authUpdate = {
-                uid: user.uid,
-                email: updatedProfile.email,
-                displayName: updatedProfile.displayName,
-                photoURL: updatedProfile.photoURL
-              };
-              localStorage.setItem('authUser', JSON.stringify(authUpdate));
-              localStorage.setItem('userData', JSON.stringify(updatedProfile));
+    function setAccountDetail(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value || 'غير متاح';
+    }
 
-              if (saveMessage) {
-                saveMessage.textContent = 'تم حفظ التغييرات بنجاح.';
-                saveMessage.style.color = '#16a34a';
-              }
-              if (window.refreshProfile) window.refreshProfile();
-            } else {
-              if (saveMessage) {
-                saveMessage.textContent = 'حدث خطأ أثناء حفظ البيانات. حاول مرة أخرى.';
-                saveMessage.style.color = '#ef4444';
-              }
-            }
+    function getBrowserName(userAgent) {
+      if (/edg\//i.test(userAgent)) return 'Microsoft Edge';
+      if (/chrome\//i.test(userAgent) && !/edg\//i.test(userAgent)) return 'Google Chrome';
+      if (/firefox\//i.test(userAgent)) return 'Mozilla Firefox';
+      if (/safari\//i.test(userAgent) && !/chrome\//i.test(userAgent)) return 'Safari';
+      return 'متصفح غير معروف';
+    }
+
+    function getOperatingSystem(userAgent) {
+      if (/windows/i.test(userAgent)) return 'Windows';
+      if (/android/i.test(userAgent)) return 'Android';
+      if (/iphone|ipad|ipod/i.test(userAgent)) return 'iOS';
+      if (/mac os/i.test(userAgent)) return 'macOS';
+      if (/linux/i.test(userAgent)) return 'Linux';
+      return 'نظام غير معروف';
+    }
+
+    function formatStoredDate(value) {
+      if (!value) return 'غير متاح';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleString('ar', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function updateAccountDetails(user) {
+      const userAgent = navigator.userAgent;
+      const connection = navigator.connection;
+      const connectionText = connection?.effectiveType
+        ? `${connection.effectiveType.toUpperCase()}${connection.downlink ? ` - ${connection.downlink} Mbps` : ''}`
+        : 'غير متاح';
+      const storedLastLogin = pickValue(user, ['lastLogin', 'lastLoginAt', 'lastSignIn', 'lastSignInAt']);
+      const storedPasswordChange = pickValue(user, ['passwordChangedAt', 'lastPasswordChange']);
+      const devices = user?.devices;
+      const activities = Array.isArray(user?.activities) ? user.activities : [];
+
+      setAccountDetail('accountBrowserValue', getBrowserName(userAgent));
+      setAccountDetail('accountOsValue', getOperatingSystem(userAgent));
+      setAccountDetail('accountLocaleValue', navigator.language || 'غير متاح');
+      setAccountDetail('accountTimezoneValue', Intl.DateTimeFormat().resolvedOptions().timeZone || 'غير متاح');
+      setAccountDetail('accountConnectionValue', connectionText);
+      setAccountDetail('accountLastLoginValue', formatStoredDate(storedLastLogin));
+      setAccountDetail('accountPasswordChangedValue', formatStoredDate(storedPasswordChange));
+      setAccountDetail('accountDevicesValue', Array.isArray(devices) ? `${devices.length} جهاز` : 'الجهاز الحالي فقط');
+
+      const activityList = document.getElementById('accountActivityList');
+      if (activityList) {
+        activityList.replaceChildren();
+        if (!activities.length) {
+          const emptyActivity = document.createElement('div');
+          emptyActivity.className = 'account-activity-item';
+          emptyActivity.textContent = 'لا يوجد سجل أنشطة محفوظ.';
+          activityList.appendChild(emptyActivity);
+        } else {
+          activities.slice(0, 8).forEach(activity => {
+            const activityItem = document.createElement('div');
+            activityItem.className = 'account-activity-item';
+            activityItem.textContent = typeof activity === 'string'
+              ? activity
+              : `${activity.action || 'نشاط'} - ${formatStoredDate(activity.createdAt || activity.date)}`;
+            activityList.appendChild(activityItem);
           });
         }
       }
+    }
+
+    function getAccountWarnings() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('accountContentWarnings') || '{}');
+        const user = readStoredUser();
+        const accountKey = user?.uid || user?.email || 'anonymous';
+        return Array.isArray(stored[accountKey]) ? stored[accountKey] : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderAccountWarning() {
+      const warnings = getAccountWarnings();
+      const notice = document.getElementById('accountContentWarning');
+      const badge = document.getElementById('accountWarningBadge');
+      if (badge) {
+        badge.textContent = String(warnings.length);
+        badge.hidden = warnings.length === 0;
+      }
+      if (!notice) return;
+      notice.textContent = warnings.length
+        ? `تنبيه الحساب: تم رصد ${warnings.length} مخالفة تتعلق بانتهاك سياسة الخصوصية بسبب إدخال كلمات غير لائقة.`
+        : '';
+      notice.style.display = warnings.length ? 'block' : 'none';
+    }
+
+    function initializeAccountActions() {
+      const logoutButton = document.getElementById('logoutAllDevices');
+      const alertButton = document.getElementById('newDeviceAlertToggle');
+      const locationButton = document.getElementById('locationSharingToggle');
+      const storageKeys = ['authUser', 'userData', 'user', 'currentUser', 'sessionUser', 'loggedInUser'];
+
+      if (logoutButton) {
+        logoutButton.addEventListener('click', () => {
+          storageKeys.forEach(key => localStorage.removeItem(key));
+          window.location.reload();
+        });
+      }
+
+      if (alertButton) {
+        const alertEnabled = localStorage.getItem('newDeviceAlertEnabled') === 'true';
+        alertButton.setAttribute('aria-pressed', String(alertEnabled));
+        alertButton.textContent = `تنبيه الجهاز الجديد: ${alertEnabled ? 'مفعّل' : 'متوقف'}`;
+        alertButton.addEventListener('click', () => {
+          const nextState = alertButton.getAttribute('aria-pressed') !== 'true';
+          localStorage.setItem('newDeviceAlertEnabled', String(nextState));
+          alertButton.setAttribute('aria-pressed', String(nextState));
+          alertButton.textContent = `تنبيه الجهاز الجديد: ${nextState ? 'مفعّل' : 'متوقف'}`;
+        });
+      }
+
+      if (locationButton) {
+        const locationEnabled = localStorage.getItem('locationSharingEnabled') === 'true';
+        locationButton.setAttribute('aria-pressed', String(locationEnabled));
+        locationButton.textContent = `مشاركة الموقع: ${locationEnabled ? 'مفعّلة' : 'متوقفة'}`;
+        locationButton.addEventListener('click', () => {
+          const nextState = locationButton.getAttribute('aria-pressed') !== 'true';
+          localStorage.setItem('locationSharingEnabled', String(nextState));
+          locationButton.setAttribute('aria-pressed', String(nextState));
+          locationButton.textContent = `مشاركة الموقع: ${nextState ? 'مفعّلة' : 'متوقفة'}`;
+        });
+      }
+    }
+
+    let avatarSwapTimeout = null;
+    let cachedAnimationName = '';
+    let cachedAnimationEmail = '';
+
+    function showAnimationAccountInfo(name, email) {
+      const infoContainer = document.getElementById('settingsAnimationAccountInfo');
+      const nameEl = document.getElementById('settingsAnimationName');
+      const emailEl = document.getElementById('settingsAnimationEmail');
+
+      if (nameEl) nameEl.textContent = name || '';
+      if (emailEl) emailEl.textContent = email || '';
+      if (infoContainer) infoContainer.classList.add('visible');
+    }
+
+    function shouldShowAnimation() {
+      return true;
+    }
+
+    function markAnimationShown() {
+      // No-op to avoid suppressing animation after refresh.
+    }
+
+    function setSettingsAvatarAppearance(resolvedName, resolvedAvatar, useAnimation) {
+      const initialEl = document.getElementById('settingsAvatarInitial');
+      const photoEl = document.getElementById('settingsAvatarPhoto');
+      const avatarContainer = document.getElementById('settingsMainAvatar');
+      const settingsAnimation = document.querySelector('.settings-animation');
+
+      const initial = resolvedName ? resolvedName.trim().charAt(0).toUpperCase() : 'ح';
+      if (initialEl) {
+        initialEl.textContent = initial;
+      }
+
+      if (photoEl) {
+        photoEl.src = resolvedAvatar;
+        photoEl.alt = resolvedName || 'صورة المستخدم';
+      }
+
+      if (avatarContainer) {
+        avatarContainer.classList.remove('photo-visible');
+      }
+
+      if (avatarSwapTimeout) {
+        clearTimeout(avatarSwapTimeout);
+        avatarSwapTimeout = null;
+      }
+
+      const infoContainer = document.getElementById('settingsAnimationAccountInfo');
+      if (infoContainer) {
+        infoContainer.classList.remove('visible');
+      }
+
+      if (settingsAnimation) {
+        settingsAnimation.classList.toggle('no-animation', !useAnimation);
+      }
+
+      if (useAnimation) {
+        const icon = document.querySelector('.settings-animation .icon');
+        const showPhoto = () => {
+          if (avatarContainer) {
+            avatarContainer.classList.add('photo-visible');
+          }
+          showAnimationAccountInfo(cachedAnimationName, cachedAnimationEmail);
+          markAnimationShown();
+        };
+
+        if (icon) {
+          const onAnimationEnd = () => {
+            showPhoto();
+          };
+          icon.addEventListener('animationend', onAnimationEnd, { once: true });
+        }
+
+        avatarSwapTimeout = window.setTimeout(() => {
+          showPhoto();
+        }, 3200);
+      } else if (avatarContainer) {
+        avatarContainer.classList.add('photo-visible');
+        showAnimationAccountInfo(cachedAnimationName, cachedAnimationEmail);
+      }
+    }
+
+    function applyAccountInfo() {
+      const user = readStoredUser();
+      const nameEl = document.getElementById('accountName');
+      const emailEl = document.getElementById('accountEmail');
+      const avatarEl = document.getElementById('accountAvatar');
+      const statusDot = document.getElementById('accountStatusDot');
+
+      const fallbackName = 'حسابي';
+      const fallbackEmail = 'لا توجد معلومات متاحة';
+      const fallbackAvatar = 'https://www.gstatic.com/images/branding/product/1x/avatar_square_blue_40dp.png';
+
+      updateProfileConfidence(user);
+      updateProfileIp(user);
+      updateProfileDevice();
+      updateAccountDetails(user);
+
+      if (!user) {
+        if (statusDot) {
+          statusDot.classList.remove('is-active');
+          statusDot.setAttribute('aria-label', 'الحساب غير نشط');
+        }
+        cachedAnimationName = fallbackName;
+        cachedAnimationEmail = fallbackEmail;
+        if (nameEl) nameEl.textContent = fallbackName;
+        if (emailEl) emailEl.textContent = fallbackEmail;
+        if (avatarEl) avatarEl.src = fallbackAvatar;
+        setSettingsAvatarAppearance(fallbackName, fallbackAvatar, shouldShowAnimation());
+        return;
+      }
+
+      const displayName = pickValue(user, ['displayName', 'fullName', 'name', 'username']);
+      const email = pickValue(user, ['email', 'emailAddress', 'mail']);
+      const photoUrl = pickValue(user, ['photoURL', 'profilePicture', 'avatar', 'image', 'picture']);
+      const resolvedName = displayName || email || fallbackName;
+      const resolvedEmail = email || 'لا توجد معلومات إضافية';
+      const resolvedAvatar = photoUrl || fallbackAvatar;
+      const useAnimation = shouldShowAnimation();
+
+      if (statusDot) {
+        statusDot.classList.add('is-active');
+        statusDot.setAttribute('aria-label', 'الحساب نشط');
+      }
+
+      cachedAnimationName = resolvedName;
+      cachedAnimationEmail = resolvedEmail;
+
+      if (nameEl) nameEl.textContent = resolvedName;
+      if (emailEl) emailEl.textContent = resolvedEmail;
+      if (avatarEl) {
+        avatarEl.src = resolvedAvatar;
+        avatarEl.alt = resolvedName;
+      }
+
+      setSettingsAvatarAppearance(resolvedName, resolvedAvatar, useAnimation);
+    }
+
+    function bootAccountModule() {
+      applyAccountInfo();
+      renderAccountWarning();
+      initializeAccountActions();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootAccountModule);
+    } else {
+      bootAccountModule();
+    }
+
+    window.addEventListener('storage', applyAccountInfo);
+    window.addEventListener('storage', renderAccountWarning);
+    window.addEventListener('accountcontentwarning', renderAccountWarning);
   </script>
 
   <script>
@@ -1207,16 +1899,31 @@
       const views = Array.from(document.querySelectorAll('.view'));
       const headerTitle = document.querySelector('.page-header h1');
       const headerDesc = document.querySelector('.page-header p');
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 
       const titles = {
         'payments-and-subscriptions': ['خطط الاشتراك والمدفوعات', 'اختر الخطة المناسبة لاحتياجاتك واستفد من جميع الميزات المتقدمة.'],
         'personal-info': ['المعلومات الشخصية', 'هنا يمكن للمستخدم تحديث اسمه، الصورة، ومعلومات الاتصال.'],
-        'security': ['الأمان', ''],
+        'security': ['حالة الحساب', 'تحكم في حالة حسابك وتفاصيل تسجيل الدخول والمعلومات المرتبطة به.'],
         'signinoptions-password': ['تسجيل الدخول وكلمة المرور', 'إدارة بيانات الدخول وإجراءات استعادة الوصول بشكل آمن.'],
         'data-and-privacy': ['البيانات والخصوصية', 'تحكم في إعدادات الخصوصية والبيانات ومشاركة المعلومات.'],
         'people-and-sharing': ['الأشخاص والمشاركة', 'إدارة جهات الاتصال وإعدادات المشاركة مع الأشخاص الآخرين.'],
         'home': ['الصفحة الرئيسية', 'إدارة المعلومات الأساسية والوصول السريع إلى إعدادات الحساب.']
       };
+
+      function toggleMobileMenu(forceOpen) {
+        const shouldOpen = typeof forceOpen === 'boolean'
+          ? forceOpen
+          : !sidebar?.classList.contains('is-open');
+        sidebar?.classList.toggle('is-open', shouldOpen);
+        backdrop?.classList.toggle('is-open', shouldOpen);
+        mobileMenuBtn?.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn?.addEventListener('click', () => toggleMobileMenu());
+      backdrop?.addEventListener('click', () => toggleMobileMenu(false));
 
       function setActiveLink(id) {
         navLinks.forEach(a => {
@@ -1243,8 +1950,7 @@
           if (headerDesc) headerDesc.textContent = descText;
           const pageHeader = document.querySelector('.page-header');
           if (pageHeader) {
-            if (!titleText.trim() && !descText.trim()) pageHeader.style.display = 'none';
-            else pageHeader.style.display = '';
+            pageHeader.style.display = (!titleText.trim() && !descText.trim()) ? 'none' : '';
           }
         }
 
@@ -1256,6 +1962,49 @@
 
         const main = document.querySelector('.main-content');
         if (main) main.scrollTop = 0;
+        toggleMobileMenu(false);
+      }
+
+      function normalizeSearchText(value) {
+        return value
+          .toLocaleLowerCase('ar')
+          .replace(/[\u064B-\u065F\u0670]/g, '')
+          .trim();
+      }
+
+      function getViewTitles(view) {
+        const navLink = navLinks.find(link => link.getAttribute('href') === `#${view.id}`);
+        const headings = Array.from(view.querySelectorAll('h1, h2, h3, h4'));
+        const titleParts = [navLink?.textContent || '', ...headings.map(heading => heading.textContent)];
+        return normalizeSearchText(titleParts.join(' '));
+      }
+
+      function filterSettings(query) {
+        const normalizedQuery = normalizeSearchText(query);
+        const status = document.getElementById('searchResultsStatus');
+
+        if (!normalizedQuery) {
+          const currentId = (location.hash || '').replace('#', '') || 'home';
+          views.forEach(view => view.classList.remove('search-match'));
+          showView(currentId);
+          if (status) status.textContent = '';
+          return;
+        }
+
+        const matches = views.filter(view => getViewTitles(view).includes(normalizedQuery));
+
+        views.forEach(view => {
+          view.classList.toggle('active', matches.includes(view));
+          view.classList.toggle('search-match', matches.includes(view));
+        });
+
+        if (status) {
+          status.textContent = matches.length
+            ? `تم العثور على ${matches.length} نتيجة.`
+            : 'لا توجد نتائج مطابقة.';
+        }
+
+        setActiveLink(matches.length ? matches[0].id : '');
       }
 
       window.addEventListener('hashchange', () => {
@@ -1271,6 +2020,23 @@
         });
       });
 
+      const searchInput = document.getElementById('settingsSearch');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => filterSettings(searchInput.value));
+        searchInput.addEventListener('keydown', event => {
+          if (event.key !== 'Enter') return;
+
+          const query = normalizeSearchText(searchInput.value);
+          const match = views.find(view => getViewTitles(view).includes(query));
+          if (query && match) {
+            searchInput.value = '';
+            showView(match.id);
+            const status = document.getElementById('searchResultsStatus');
+            if (status) status.textContent = '';
+          }
+        });
+      }
+
       document.addEventListener('DOMContentLoaded', () => {
         let initial = (location.hash && location.hash.replace('#', '').trim()) || 'home';
         if (!document.getElementById(initial)) {
@@ -1281,5 +2047,15 @@
       });
     })();
   </script>
+  <script>
+    if (location.protocol !== 'file:') {
+      const authGuardScript = document.createElement('script');
+      authGuardScript.type = 'module';
+      authGuardScript.src = 'auth-guard.js';
+      document.body.appendChild(authGuardScript);
+    }
+  </script>
+  <script src="link-monitor.js"></script>
+  <script src="profile-widget.js"></script>
 </body>
 </html>

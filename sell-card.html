@@ -87,6 +87,13 @@
       transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
     }
 
+    .logo-container img {
+      width: min(200px, 58vw);
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
     .hero-text h1 {
       font-size: 1.5rem;
       font-weight: bold;
@@ -169,7 +176,7 @@
 
     .static-image {
       width: 100%;
-      height: 16rem;
+      height: 13rem;
       object-fit: cover;
       transition: opacity 0.3s;
     }
@@ -262,6 +269,14 @@
     }
 
     @media (max-width: 520px) {
+      .logo-container img {
+        width: min(160px, 60vw);
+      }
+
+      .static-image {
+        height: 11rem;
+      }
+
       footer {
         justify-content: center;
         text-align: center;
@@ -310,7 +325,9 @@
   <!-- Navbar -->
   <nav>
     <div class="nav-links">
-      <a href="home.html">الرئيسية</a>
+      <a href="editor.html" aria-label="الرئيسية" title="الرئيسية">
+        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+      </a>
     </div>
   </nav>
 
@@ -503,8 +520,16 @@
     window.addEventListener('scroll', updateFooterVisibility);
     updateFooterVisibility();
   </script>
-  <script type="module" src="auth-guard.js"></script>
+  <script>
+    if (location.protocol !== 'file:') {
+      const authGuardScript = document.createElement('script');
+      authGuardScript.type = 'module';
+      authGuardScript.src = 'auth-guard.js';
+      document.body.appendChild(authGuardScript);
+    }
+  </script>
   <script src="profile-widget.js"></script>
   <script src="i18n.js"></script>
+<script src="link-monitor.js"></script>
 </body>
 </html>

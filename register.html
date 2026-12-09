@@ -424,7 +424,6 @@
             GithubAuthProvider,
             onAuthStateChanged
         } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
-        import { ensureUserProfile } from './database/db-service.js';
 
         const firebaseConfig = {
             apiKey: "AIzaSyCiwkEOGzJwplGbdGd35oVk-54fMz0T838",
@@ -462,12 +461,6 @@
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 console.log('المستخدم مسجل الدخول:', user.email);
-                await ensureUserProfile({
-                    uid: user.uid,
-                    email: user.email,
-                    displayName: user.displayName,
-                    photoURL: user.photoURL
-                });
                 window.location.href = 'index.html';
             }
         });
@@ -534,5 +527,6 @@
         });
     </script>
 <script src="i18n.js"></script>
+<script src="link-monitor.js"></script>
 </body>
 </html>

@@ -472,7 +472,6 @@
             browserLocalPersistence,
             browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
-        import { ensureUserProfile } from './database/db-service.js';
 
         const firebaseConfig = {
             apiKey: "AIzaSyCiwkEOGzJwplGbdGd35oVk-54fMz0T838",
@@ -494,6 +493,23 @@
         const googleSignInBtn = document.getElementById('googleSignIn');
         const githubSignInBtn = document.getElementById('githubSignIn');
 
+        function getRedirectTarget() {
+            const params = new URLSearchParams(window.location.search);
+            const redirect = params.get('redirect');
+            if (!redirect) return 'index.html';
+            try {
+                const decoded = decodeURIComponent(redirect);
+                return decoded.startsWith('/') ? decoded : 'index.html';
+            } catch {
+                return 'index.html';
+            }
+        }
+
+        function goAfterLogin() {
+            const target = getRedirectTarget();
+            window.location.replace(target);
+        }
+
         const feedbackMessage = document.createElement('div');
         feedbackMessage.style.marginBottom = '16px';
         feedbackMessage.style.fontSize = '13px';
@@ -510,13 +526,7 @@
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 console.log('المستخدم سجل الدخول سابقاً:', user.email);
-                await ensureUserProfile({
-                    uid: user.uid,
-                    email: user.email,
-                    displayName: user.displayName,
-                    photoURL: user.photoURL
-                });
-                window.location.href = 'index.html';
+                goAfterLogin();
             }
         });
 
@@ -533,7 +543,7 @@
                 .then(() => signInWithEmailAndPassword(auth, email, password))
                 .then(() => {
                     showFeedback('تم تسجيل الدخول بنجاح! جاري التحويل...', false);
-                    setTimeout(() => window.location.href = 'index.html', 900);
+                    setTimeout(goAfterLogin, 900);
                 })
                 .catch((error) => {
                     const code = error.code || '';
@@ -552,7 +562,7 @@
             signInWithPopup(auth, googleProvider)
                 .then((result) => {
                     showFeedback('تم تسجيل الدخول باستكمال Google بنجاح! جاري التحويل...', false);
-                    setTimeout(() => window.location.href = 'index.html', 900);
+                    setTimeout(goAfterLogin, 900);
                 })
                 .catch((error) => {
                     const message = error.message || 'فشل تسجيل الدخول عبر Google';
@@ -565,7 +575,7 @@
             signInWithPopup(auth, githubProvider)
                 .then((result) => {
                     showFeedback('تم تسجيل الدخول باستكمال GitHub بنجاح! جاري التحويل...', false);
-                    setTimeout(() => window.location.href = 'index.html', 900);
+                    setTimeout(goAfterLogin, 900);
                 })
                 .catch((error) => {
                     const message = error.message || 'فشل تسجيل الدخول عبر GitHub';
@@ -646,6 +656,7 @@
         })();
     </script>
 <script src="i18n.js"></script>
+<script src="link-monitor.js"></script>
 </body>
 </html>
 
