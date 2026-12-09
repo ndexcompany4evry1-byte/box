@@ -146,8 +146,6 @@
         <p>© 2026 الشركة الرائدة للمؤسسات. جميع الحقوق محفوظة.</p>
     </footer>
 
-    <script src="support-config.js"></script>
-
     <!-- سكربت تفاعلي -->
     <script>
         function copyNumber() {
@@ -160,21 +158,26 @@
             e.preventDefault();
 
             const submitBtn = document.getElementById('submitBtn');
-            const { botToken, chatId } = window.supportConfig;
-
             const name = document.getElementById('userName').value;
-            const authUser = JSON.parse(localStorage.getItem('authUser') || 'null');
-            const email = authUser && authUser.email ? authUser.email : '';
             const type = document.getElementById('requestType').value;
             const message = document.getElementById('messageText').value;
-            const cooldownDuration = 48 * 60 * 60 * 1000;
-            const cooldownKey = `supportLastSent:${email}`;
+            let session;
+            try {
+                const { getAuthSession } = await import('../firebase-session.js');
+                session = await getAuthSession();
+            } catch {
+                console.error('Could not verify Firebase session');
+                alert('تعذر التحقق من تسجيل الدخول. حاول مرة أخرى.');
+                return;
+            }
 
-            if (!email) {
+            if (!session) {
                 alert('يرجى تسجيل الدخول أولاً لإرسال الطلب.');
                 return;
             }
 
+            const cooldownDuration = 48 * 60 * 60 * 1000;
+            const cooldownKey = `supportLastSent:${session.email}`;
             const lastSentAt = Number(localStorage.getItem(cooldownKey) || 0);
             const remainingTime = cooldownDuration - (Date.now() - lastSentAt);
             if (remainingTime > 0) {
@@ -185,31 +188,21 @@
             submitBtn.disabled = true;
             submitBtn.innerText = 'جاري الإرسال...';
 
-            // تنسيق الرسالة لتصل بشكل جميل ومنظم في تيليجرام
-            const text = `🚨 *طلب جديد / شكوى جديدة*\n\n` +
-                         `👤 *الاسم:* ${name}\n` +
-                         `📧 *Gmail:* ${email}\n` +
-                         `📌 *نوع الطلب:* ${type}\n` +
-                         `💬 *التفاصيل:* \n${message}`;
-
-            const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
-
             try {
-                const response = await fetch(url, {
+                const response = await fetch('/api/support', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${session.idToken}`
                     },
                     body: JSON.stringify({
-                        chat_id: chatId,
-                        text: text,
-                        parse_mode: 'Markdown'
+                        name,
+                        type,
+                        message
                     })
                 });
 
-                const data = await response.json();
-
-                if (data.ok) {
+                if (response.ok) {
                     localStorage.setItem(cooldownKey, String(Date.now()));
                     document.querySelector('header').style.display = 'none';
                     document.querySelector('main').style.display = 'none';
