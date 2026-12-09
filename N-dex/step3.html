@@ -324,24 +324,27 @@
       }
     }
 
-    const IMGBB_API_KEY = 'ecf6b48b3850127a305275a41759af3c';
-
     async function uploadCardToImgBB(imageDataUrl) {
-      if (!IMGBB_API_KEY) throw new Error('ImgBB API key is missing');
-      const formData = new FormData();
-      formData.append('image', imageDataUrl.split(',')[1] || imageDataUrl);
+      const { getAuthSession } = await import('../firebase-session.js');
+      const session = await getAuthSession();
+      if (!session) throw new Error('يرجى تسجيل الدخول قبل رفع البطاقة.');
+
       let response;
       try {
-        response = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`, {
+        response = await fetch('/api/upload-image', {
           method: 'POST',
-          body: formData
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${session.idToken}`,
+          },
+          body: JSON.stringify({ image: imageDataUrl.split(',')[1] || imageDataUrl })
         });
-      } catch (error) {
-        throw new Error('تعذر الاتصال بخدمة ImgBB. تحقق من الإنترنت أو افتح الصفحة عبر خادم محلي.');
+      } catch {
+        throw new Error('تعذر الاتصال بخادم رفع الصور. تحقق من الإنترنت أو افتح الصفحة عبر خادم محلي.');
       }
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success || !result.data?.url) {
-        throw new Error(result.error?.message || result.status_txt || 'ImgBB upload failed');
+        throw new Error(result.error || 'ImgBB upload failed');
       }
       return result.data.url;
     }
