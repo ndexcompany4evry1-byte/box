@@ -418,6 +418,111 @@
         transform: translateY(-40px) scale(0.8);
         opacity: 0;
       }
+
+      @media (max-width: 767px) {
+        #dashboard {
+          padding-top: 7rem;
+          padding-bottom: 4rem;
+        }
+
+        #dashboard > div {
+          width: 100%;
+          max-width: 32rem;
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        #dashboard .mb-12 {
+          margin-bottom: 2rem;
+        }
+
+        #dashboard .mb-12 > button {
+          width: 100%;
+          justify-content: center;
+        }
+
+        #dashboard h2 {
+          font-size: 2.5rem;
+        }
+
+        #dashboard h2 span {
+          font-size: 3rem;
+        }
+
+        #dashboard .glass-morphism {
+          min-height: 0;
+          padding: 1.25rem;
+          border-radius: 1.25rem;
+        }
+
+        #dashboard .glass-morphism h3 {
+          font-size: 1.5rem;
+        }
+
+        #dashboard .glass-morphism > div > div:first-child p {
+          line-height: 1.7;
+        }
+
+        #dashboard .glass-morphism > div > div:first-child > div:last-child {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        #dashboard .glass-morphism > div > div:first-child > div:last-child .btn-primary {
+          flex: 1;
+          min-width: 0;
+          text-align: center;
+        }
+
+        #dashboard .glass-morphism > div {
+          min-width: 0;
+        }
+
+        #dashboard-project-list {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        #dashboard-project-list > div {
+          min-width: 0;
+          padding: 1.25rem;
+          padding-top: 1.25rem;
+          border-radius: 1.25rem;
+        }
+
+        #dashboard-project-list > div > div.absolute {
+          position: relative;
+          top: auto;
+          left: auto;
+          width: 11rem;
+          height: 11rem;
+          margin-bottom: 1rem;
+          margin-left: auto;
+          margin-right: auto;
+          transform: none;
+          rotate: none;
+        }
+
+        #dashboard-project-list > div > div.absolute img {
+          width: 11rem;
+          height: 11rem;
+          aspect-ratio: 1;
+          border-radius: 1rem;
+        }
+
+        #dashboard-project-list > div > div > div:first-child {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        #dashboard-project-list > div > div > div:first-child span {
+          align-self: flex-start;
+        }
+
+        #project-form-panel {
+          padding: 1rem;
+          border-radius: 1.25rem;
+        }
+      }
     </style>
   <base target="_self">
 </head>
@@ -449,6 +554,10 @@
 
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#0A0A0A] hidden flex-col items-center justify-center gap-8 text-center p-12 translate-y-full transition-transform duration-500">
+      <a href="../home.html" class="text-sm uppercase tracking-widest font-medium text-white hover:text-zinc-400 transition-colors">الرئيسية</a>
+      <a href="step1.html" class="text-sm uppercase tracking-widest font-medium text-white hover:text-zinc-400 transition-colors">التصاميم</a>
+      <a href="#manufacturing" class="text-sm uppercase tracking-widest font-medium text-white hover:text-zinc-400 transition-colors">لماذا نحن؟</a>
+      <button onclick="showDashboard(); document.getElementById('menu-close').click()" class="text-sm uppercase tracking-widest font-medium text-white hover:text-zinc-400 transition-colors">لوحة التحكم</button>
       <button id="menu-close" class="mt-8 text-zinc-500 uppercase tracking-widest text-[10px]">إغلاق القائمة</button>
     </div>
 
@@ -813,7 +922,7 @@
           loadProjects();
       });
 
-      function showDashboard() {
+      async function showDashboard() {
           const homeSections = ['home', 'collections', 'manufacturing', 'navbar', 'footer'];
           homeSections.forEach(id => {
               const el = document.getElementById(id);
@@ -832,12 +941,37 @@
                   dashboard.style.transition = 'opacity 0.6s ease';
               }, 100);
           }
-          renderProjectCards();
+            await loadProjects();
           window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       const PROJECTS_STORAGE_KEY = 'smartplate-projects';
       let projects = [];
+
+        async function saveProjectToDatabase(project) {
+          let authUser;
+          try {
+            authUser = JSON.parse(localStorage.getItem('authUser') || 'null');
+          } catch (error) {
+            authUser = null;
+          }
+
+          if (!authUser || !authUser.uid || !authUser.email) {
+            return { success: false, error: new Error('لم يتم العثور على المستخدم الحالي') };
+          }
+
+          try {
+            const { saveUserProject } = await import('../database/db-service.js');
+            return await saveUserProject(authUser.uid, project, authUser.email);
+          } catch (error) {
+            console.error('Project database save error:', error);
+            return { success: false, error };
+          }
+        }
+
+        function showProjectSaveError() {
+          alert('حدث خطأ في إنشاء المشروع. لم يتم حفظ المشروع، يرجى المحاولة مرة أخرى.');
+        }
 
       function getProjectBadge(status) {
           const statusMap = {
@@ -863,7 +997,7 @@
           );
       }
 
-      function loadProjects() {
+      async function loadProjects() {
           const saved = localStorage.getItem(PROJECTS_STORAGE_KEY);
           if (saved) {
               try {
@@ -884,6 +1018,28 @@
           if (saved && projects.length === 0) {
               localStorage.removeItem(PROJECTS_STORAGE_KEY);
           }
+
+            try {
+              const authUser = JSON.parse(localStorage.getItem('authUser') || 'null');
+              if (authUser?.email) {
+                const { fetchLatestCardImage } = await import('../database/db-service.js');
+                projects = await Promise.all(projects.map(async project => {
+                  const projectId = project.id ?? project.project_id;
+                  try {
+                    const imageResult = await fetchLatestCardImage(projectId, project.name);
+                    return {
+                      ...project,
+                      imageUrl: imageResult.success ? imageResult.data?.image_url || null : null
+                    };
+                  } catch (error) {
+                    console.warn(`Failed to load image for project ${projectId}:`, error);
+                    return { ...project, imageUrl: null };
+                  }
+                }));
+              }
+            } catch (error) {
+              console.warn('Failed to load project images:', error);
+            }
 
           renderProjectCards();
       }
@@ -914,7 +1070,8 @@
                   </div>`;
           } else {
               list.innerHTML = projects.map(project => `
-                  <div class="glass-morphism p-6 rounded-3xl border border-white/10">
+                  <div class="glass-morphism relative p-6 pt-28 rounded-3xl border border-white/10">
+                  ${project.imageUrl ? `<div class="absolute -top-8 left-1/2 z-10 h-44 w-44 -translate-x-1/2 rotate-2 overflow-visible"><img src="${project.imageUrl}" alt="صورة ${project.name}" class="block h-44 w-44 rounded-2xl border border-white/20 bg-black/30 object-cover shadow-2xl transition duration-500 hover:rotate-0 hover:scale-105" loading="lazy" onerror="this.closest('div').remove()"></div>` : ''}
                       <div class="flex flex-col gap-3">
                           <div class="flex items-center justify-between gap-4">
                               <div>
@@ -930,7 +1087,7 @@
                                   <button type="button" onclick="removeProject(${project.id})" class="text-red-400 hover:text-white text-sm">حذف</button>
                               </div>
                               <div class="flex justify-end">
-                                  <a href="step1.html?projectId=${encodeURIComponent(project.id)}&projectName=${encodeURIComponent(project.name)}" class="btn-primary text-xs px-4 py-2">فتح المشروع</a>
+                                  <a href="step3.html?projectId=${encodeURIComponent(project.id)}&projectName=${encodeURIComponent(project.name)}&from=dashboard" class="btn-primary text-xs px-4 py-2">فتح المشروع</a>
                               </div>
                           </div>
                       </div>
@@ -942,7 +1099,7 @@
           }
       }
 
-      function addProject(event) {
+        async function addProject(event) {
           event.preventDefault();
           const nameInput = document.getElementById('project-name-input');
           const typeInput = document.getElementById('project-type-input');
@@ -963,8 +1120,14 @@
               type,
               desc,
               status: 'جديد',
-              createdAt: new Date().toLocaleDateString('ar-EG')
+              createdAt: new Date().toISOString()
           };
+
+            const saveResult = await saveProjectToDatabase(newProject);
+            if (!saveResult.success) {
+              showProjectSaveError();
+              return;
+            }
 
           projects.unshift(newProject);
           saveProjects();
@@ -974,8 +1137,33 @@
           window.location.href = 'step1.html';
       }
 
-      function removeProject(id) {
-          projects = projects.filter(project => project.id !== id);
+        async function removeProject(id) {
+          let authUser;
+          try {
+            authUser = JSON.parse(localStorage.getItem('authUser') || 'null');
+          } catch (error) {
+            authUser = null;
+          }
+
+          if (!authUser || !authUser.email) {
+            alert('تعذر حذف المشروع. يرجى تسجيل الدخول مرة أخرى.');
+            return;
+          }
+
+          try {
+            const { deleteUserProject } = await import('../database/db-service.js');
+            const deleteResult = await deleteUserProject(authUser.email, id);
+            if (!deleteResult.success) {
+              alert('تعذر حذف المشروع من قاعدة البيانات. يرجى المحاولة مرة أخرى.');
+              return;
+            }
+          } catch (error) {
+            console.error('Project database delete error:', error);
+            alert('تعذر حذف المشروع من قاعدة البيانات. يرجى المحاولة مرة أخرى.');
+            return;
+          }
+
+          projects = projects.filter(project => String(project.id) !== String(id));
           saveProjects();
           renderProjectCards();
       }
@@ -1128,5 +1316,7 @@
           };
       }
     </script>
+  <script src="../link-monitor.js"></script>
+    <script src="../profile-widget.js"></script>
   </body>
 </html>

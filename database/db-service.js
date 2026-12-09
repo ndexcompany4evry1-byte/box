@@ -45,82 +45,6 @@ export async function saveContact(rawData) {
   return publishToDatabase('contacts', rawData);
 }
 
-export async function ensureUserProfile(rawUser) {
-  if (!rawUser || !rawUser.uid) {
-    return { success: false, error: new Error('Missing required user uid') };
-  }
-
-  const { data: existing, error: fetchError } = await supabase.from('users').select('*').eq('uid', rawUser.uid).maybeSingle();
-  if (fetchError) {
-    console.error('Supabase fetch user error:', fetchError);
-    return { success: false, error: fetchError };
-  }
-
-  if (existing) {
-    return { success: true, data: existing };
-  }
-
-  const record = {
-    uid: rawUser.uid,
-    email: rawUser.email ?? null,
-    displayName: rawUser.displayName ?? null,
-    photoURL: rawUser.photoURL ?? null,
-    phone: rawUser.phone ?? null,
-    provider: rawUser.provider ?? null,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  };
-
-  const { data, error } = await supabase.from('users').insert([record]);
-  if (error) {
-    console.error('Supabase insert user error:', error);
-    return { success: false, error };
-  }
-
-  return { success: true, data };
-}
-
-export async function recordLoginEvent(rawUser, details = {}) {
-  if (!rawUser || !rawUser.uid) {
-    return { success: false, error: new Error('Missing required user uid') };
-  }
-
-  const userInfo = {
-    uid: rawUser.uid,
-    email: rawUser.email ?? null,
-    ip: details.ip ?? null,
-    user_agent: details.userAgent ?? null,
-    provider: details.provider ?? null,
-    login_at: new Date().toISOString(),
-  };
-
-  const { data: updateData, error: updateError } = await supabase.from('users').upsert([
-    {
-      uid: rawUser.uid,
-      last_login_at: userInfo.login_at,
-      last_login_ip: userInfo.ip,
-      last_user_agent: userInfo.user_agent,
-      provider: userInfo.provider,
-      email: rawUser.email ?? null,
-      displayName: rawUser.displayName ?? null,
-      photoURL: rawUser.photoURL ?? null,
-      updated_at: new Date().toISOString(),
-    }
-  ], { onConflict: 'uid' });
-
-  if (updateError) {
-    console.error('Supabase update login info error:', updateError);
-  }
-
-  const { data, error } = await supabase.from('user_logins').insert([userInfo]);
-  if (error) {
-    console.error('Supabase insert login event error:', error);
-    return { success: false, error };
-  }
-
-  return { success: true, data, updateData };
-}
-
 export async function fetchUserProjects(uid) {
   if (!uid) {
     return { success: false, data: [], error: new Error('Missing uid') };
@@ -135,19 +59,21 @@ export async function fetchUserProjects(uid) {
   return { success: true, data };
 }
 
-export async function saveUserProjects(uid, projectItems) {
-  if (!uid) {
-    return { success: false, error: new Error('Missing uid') };
+export async function saveUserProjects(uid, projectItems, email) {
+  if (!uid || typeof email !== 'string' || !email.trim()) {
+    return { success: false, error: new Error('Missing uid or email') };
   }
+
+  const normalizedEmail = email.trim();
 
   const records = (Array.isArray(projectItems) ? projectItems : []).map((project) => {
     const projectId = project.id ? String(project.id) : String(Date.now());
     return {
-      uid,
+      email: normalizedEmail,
       project_id: projectId,
       name: project.name ?? null,
       type: project.type ?? null,
-      desc: project.desc ?? null,
+      desc: project.desc ?? project.description ?? null, // يدعم الحالتين لضمان عدم حدوث خطأ
       status: project.status ?? 'جديد',
       created_at: project.createdAt ? new Date(project.createdAt).toISOString() : new Date().toISOString(),
       updated_at: new Date().toISOString(),
@@ -164,43 +90,150 @@ export async function saveUserProjects(uid, projectItems) {
   return { success: true, data };
 }
 
-export async function upsertUserProfile(rawUser) {
-  if (!rawUser || !rawUser.uid) {
-    return { success: false, error: new Error('Missing required user uid') };
+export async function saveUserProject(uid, project, email) {
+  if (!uid || !project || typeof email !== 'string' || !email.trim()) {
+    return { success: false, error: new Error('Missing uid, project, or email') };
   }
 
-  const record = {
-    uid: rawUser.uid,
-    email: rawUser.email ?? null,
-    displayName: rawUser.displayName ?? null,
-    photoURL: rawUser.photoURL ?? null,
-    phone: rawUser.phone ?? null,
-    updated_at: new Date().toISOString(),
-  };
+  const result = await saveUserProjects(uid, [project], email);
+  return result;
+}
 
-  const { data, error } = await supabase.from('users').upsert(record, { onConflict: 'uid' });
+export async function deleteUserProject(email, projectId) {
+  if (typeof email !== 'string' || !email.trim() || projectId === undefined || projectId === null) {
+    return { success: false, error: new Error('Missing email or project id') };
+  }
+
+  const normalizedEmail = email.trim();
+  const normalizedProjectId = String(projectId);
+
+  const { error: imageError } = await supabase
+    .from('card_images')
+    .delete()
+    .eq('email', normalizedEmail)
+    .eq('project_id', normalizedProjectId);
+
+  if (imageError) {
+    console.error('Supabase delete project card images error:', imageError);
+    return { success: false, error: imageError };
+  }
+
+  const { data, error } = await supabase
+    .from('user_projects')
+    .delete()
+    .eq('email', normalizedEmail)
+    .eq('project_id', normalizedProjectId);
+
   if (error) {
-    console.error('Supabase upsert user error:', error);
+    console.error('Supabase delete user project error:', error);
     return { success: false, error };
   }
 
   return { success: true, data };
 }
 
-export async function fetchUserProfile(uid) {
-  if (!uid) {
-    return { success: false, data: null, error: new Error('Missing uid') };
+export async function updateUserProjectImage(email, projectId, imageUrl) {
+  if (typeof email !== 'string' || !email.trim() || projectId === undefined || projectId === null || !imageUrl) {
+    return { success: false, error: new Error('Missing email, project id, or image URL') };
   }
 
-  const { data, error } = await supabase.from('users').select('*').eq('uid', uid).maybeSingle();
+  const { data, error } = await supabase
+    .from('user_projects')
+    .update({ image_url: imageUrl })
+    .eq('email', email.trim())
+    .eq('project_id', String(projectId));
+
   if (error) {
-    console.error('Supabase fetch user profile error:', error);
-    return { success: false, data: null, error };
+    console.error('Supabase update project image error:', error);
+    return { success: false, error };
   }
 
   return { success: true, data };
 }
 
-// Example usage:
-// import { saveContact } from './database/db-service.js';
-// await saveContact({ name: 'Ali', email: 'ali@example.com', phone: '+966...', message: 'Hello' });
+export async function saveCardImageRecord({ email, projectId, imageUrl, projectName = null, metadata = {} }) {
+  if (typeof email !== 'string' || !email.trim() || projectId === undefined || projectId === null || !imageUrl) {
+    return { success: false, error: new Error('Missing email, project id, or image URL') };
+  }
+
+  const { data, error } = await supabase.from('card_images').insert([{
+    email: email.trim(),
+    project_id: String(projectId),
+    project_name: projectName,
+    image_url: imageUrl,
+    image_type: 'card',
+    source: 'imgbb',
+    metadata,
+  }]);
+
+  if (error) {
+    console.error('Supabase save card image error:', error);
+    return { success: false, error };
+  }
+
+  return { success: true, data };
+}
+
+export async function fetchLatestCardImages(email) {
+  if (typeof email !== 'string' || !email.trim()) {
+    return { success: false, data: [], error: new Error('Missing email') };
+  }
+
+  const { data, error } = await supabase
+    .from('card_images')
+    .select('project_id, image_url, created_at')
+    .eq('email', email.trim())
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Supabase fetch card images error:', error);
+    return { success: false, data: [], error };
+  }
+
+  const latestByProject = new Map();
+  (data || []).forEach((image) => {
+    if (!latestByProject.has(String(image.project_id))) {
+      latestByProject.set(String(image.project_id), image);
+    }
+  });
+  return { success: true, data: Array.from(latestByProject.values()) };
+}
+
+export async function fetchLatestCardImage(projectId, projectName = null) {
+  if (projectId === undefined || projectId === null) {
+    return { success: false, data: null, error: new Error('Missing project id') };
+  }
+
+  const { data: idData, error: idError } = await supabase
+    .from('card_images')
+    .select('project_id, project_name, image_url, created_at')
+    .eq('project_id', String(projectId))
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (idError) {
+    console.error('Supabase fetch project card image error:', idError);
+    return { success: false, data: null, error: idError };
+  }
+  if (idData) return { success: true, data: idData };
+
+  if (projectName) {
+    const { data: nameData, error: nameError } = await supabase
+      .from('card_images')
+      .select('project_id, project_name, image_url, created_at')
+      .ilike('project_name', String(projectName).trim())
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (nameError) {
+      console.error('Supabase fetch project card image by name error:', nameError);
+      return { success: false, data: null, error: nameError };
+    }
+    return { success: true, data: nameData };
+  }
+
+  return { success: true, data: null };
+}
+

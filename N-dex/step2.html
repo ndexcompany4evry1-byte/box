@@ -1,10 +1,9 @@
-ï»؟<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>أکآھأکآµأ™â€¦أ™إ أ™â€¦ أکآ§أ™â€‍أکآµأ™آپأکآ­أکآ© أکآ§أ™â€‍أکآ±أ™â€ڑأ™â€¦أ™إ أکآ© | SmartPlate Pro</title>
-  <link rel="shortcut icon" href="..\assets/logo.png" type="image/png">
+  <title>تصميم الصفحة الرقمية | SmartPlate Pro</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -41,8 +41,7 @@
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <!-- QR code generator -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,82 +158,17 @@
       background: rgba(59,130,246,0.15) !important;
       border-color: #3B82F6 !important;
     }
+    .layer-dragging {
+      opacity: 0.45;
+    }
+    .layer-drop-target {
+      border-color: #60A5FA !important;
+      background: rgba(59,130,246,0.2) !important;
+    }
     
     /* Smooth Transitions */
     .transition-all { transition: all 0.2s ease; }
 
-    /* Social burst overlay */
-    #social-burst-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: auto;
-    }
-    #social-burst-overlay .burst-backdrop {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(15,23,42,0.35), rgba(15,23,42,0.85));
-      backdrop-filter: blur(12px);
-      pointer-events: none;
-    }
-    .burst-icon {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: auto;
-      min-width: 48px;
-      transform: translate(-50%, -50%) scale(0);
-      opacity: 0;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      background: transparent;
-      padding: 0;
-      color: #fff;
-      cursor: pointer;
-      pointer-events: all;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      z-index: 10000;
-    }
-    .burst-icon.enter {
-      animation: burstIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      pointer-events: none;
-    }
-    .burst-icon.enter.ready {
-      pointer-events: all;
-    }
-    .burst-icon.exit {
-      animation: burstOut 0.25s ease forwards;
-    }
-    .burst-icon:hover {
-      transform: translate(var(--tx), var(--ty)) scale(1.15);
-    }
-    .burst-icon .icon-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-    }
-    .burst-icon .icon-label {
-      font-size: 10px;
-      color: #fff;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-      white-space: nowrap;
-    }
-    @keyframes burstIn {
-      0% { transform: translate(-50%, -50%) scale(0) rotate(calc(var(--angle) * -1)); opacity: 0; }
-      60% { opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(0); opacity: 1; }
-    }
-    @keyframes burstOut {
-      0% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
-      100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-    }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -304,16 +238,25 @@
         <!-- Mode Toggles -->
         <button id="btn-mode-design" class="btn-active flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border transition-all">
           <i data-lucide="layout" class="w-3 h-3"></i>
-          <span>أکآھأکآµأ™â€¦أ™إ أ™â€¦</span>
+          <span>تصميم</span>
         </button>
         <button id="btn-mode-settings" class="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-surface-border transition-all">
           <i data-lucide="eye" class="w-3 h-3"></i>
-          <span>أ™â€¦أکآ¹أکآ§أ™إ أ™â€ أکآ© أ™â€¦أکآ¨أکآ§أکآ´أکآ±أکآ©</span>
+          <span>معاينة مباشرة</span>
         </button>
+        <button id="btn-export-json" class="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-surface-border hover:bg-white/5 transition-colors" title="تصدير التصميم بصيغة JSON">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>تصدير JSON</span>
+        </button>
+        <button id="btn-import-json" class="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-surface-border hover:bg-white/5 transition-colors" title="استيراد تصميم JSON">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>استيراد JSON</span>
+        </button>
+        <input id="json-import-file" type="file" accept="application/json,.json" class="hidden">
       </div>
       
       <div class="flex items-center gap-3">
-        <span class="text-sm font-semibold">أکآھأکآµأ™â€¦أ™إ أ™â€¦ أکآ§أ™â€‍أکآµأ™آپأکآ­أکآ© أکآ§أ™â€‍أکآ±أ™â€ڑأ™â€¦أ™إ أکآ©</span>
+        <span class="text-sm font-semibold">تصميم الصفحة الرقمية</span>
       </div>
     </div>
   </div>
@@ -326,9 +269,9 @@
       <div class="p-3 border-b-0.5 border-surface-border flex items-center justify-between">
         <div class="flex items-center gap-1.5 px-1">
           <i data-lucide="sliders" class="w-3 h-3 text-secondary"></i>
-          <span class="text-[10px] uppercase tracking-wide text-muted font-semibold">أکآ®أکآµأکآ§أکآ¦أکآµ أکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ±</span>
+          <span class="text-[10px] uppercase tracking-wide text-muted font-semibold">خصائص العنصر</span>
         </div>
-        <button id="btn-toggle-right-panel" class="flex items-center justify-center w-5 h-5 rounded hover:bg-white/10 transition-colors" title="أکآ¥أکآ®أ™آپأکآ§أکآ،/أکآ¥أکآ¸أ™â€،أکآ§أکآ±">
+        <button id="btn-toggle-right-panel" class="flex items-center justify-center w-5 h-5 rounded hover:bg-white/10 transition-colors" title="إخفاء/إظهار">
           <i data-lucide="chevron-left" class="w-3 h-3"></i>
         </button>
       </div>
@@ -337,7 +280,7 @@
         <!-- Placeholder when nothing selected -->
         <div id="properties-placeholder" class="flex flex-col items-center justify-center h-full text-center text-muted">
           <i data-lucide="sliders" class="w-8 h-8 mb-2 opacity-50"></i>
-          <span class="text-sm">أکآ§أکآ®أکآھأکآ± أکآ¹أ™â€ أکآµأکآ±أکآ§أ™â€¹ أ™â€‍أ™â€‍أکآھأکآ¹أکآ¯أ™إ أ™â€‍</span>
+          <span class="text-sm">اختر عنصراً للتعديل</span>
         </div>
         
         <!-- Properties Form (hidden by default) -->
@@ -347,7 +290,7 @@
           <div class="collapsible">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="move" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ§أ™â€‍أ™â€¦أ™ث†أکآ¶أکآ¹ أ™ث†أکآ§أ™â€‍أکآ­أکآ¬أ™â€¦</span>
+              <span>الموضع والحجم</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform" id="chevron-pos"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-pos">
@@ -361,11 +304,11 @@
                   <input type="number" id="prop-y" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
                 </div>
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أکآ§أ™â€‍أکآ¹أکآ±أکآ¶</label>
+                  <label class="text-[10px] text-muted block mb-1">العرض</label>
                   <input type="number" id="prop-width" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
                 </div>
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أکآ§أ™â€‍أکآ§أکآ±أکآھأ™آپأکآ§أکآ¹</label>
+                  <label class="text-[10px] text-muted block mb-1">الارتفاع</label>
                   <input type="number" id="prop-height" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
                 </div>
               </div>
@@ -376,28 +319,28 @@
           <div class="collapsible">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="palette" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ§أ™â€‍أکآ£أ™â€‍أ™ث†أکآ§أ™â€ </span>
+              <span>الألوان</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform" id="chevron-color"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-color">
                   <div id="color-controls">
                 <div class="flex items-center gap-2">
                   <div id="bg-swatch" class="w-4 h-4 rounded border" style="background: #ffffff;"></div>
-                  <span class="text-[10px] text-muted flex-1">أکآ§أ™â€‍أکآ®أ™â€‍أ™آپأ™إ أکآ©</span>
+                  <span class="text-[10px] text-muted flex-1">الخلفية</span>
                   <input type="color" id="prop-bg" class="w-8 h-6 border-0 rounded cursor-pointer" value="#ffffff">
                 </div>
                 <div class="flex items-center gap-2 justify-between">
-                  <label class="text-[10px] text-muted">أکآ®أ™â€‍أ™آپأ™إ أکآ© أکآ´أ™آپأکآ§أ™آپأکآ©</label>
+                  <label class="text-[10px] text-muted">خلفية شفافة</label>
                   <input type="checkbox" id="prop-bg-transparent" class="h-4 w-4 rounded border bg-white/5">
                 </div>
                 <div class="flex items-center gap-2">
                   <div id="text-swatch" class="w-4 h-4 rounded border" style="background: #000000;"></div>
-                  <span class="text-[10px] text-muted flex-1">أکآ§أ™â€‍أ™â€ أکآµ</span>
+                  <span class="text-[10px] text-muted flex-1">النص</span>
                   <input type="color" id="prop-text" class="w-8 h-6 border-0 rounded cursor-pointer" value="#000000">
                 </div>
               </div>
               <div>
-                <label class="text-[10px] text-muted block mb-1">أ™â€ أکآµأ™آپ أکآ§أ™â€‍أ™â€ڑأکآ·أکآ±</label>
+                <label class="text-[10px] text-muted block mb-1">نصف القطر</label>
                 <input type="number" id="prop-radius" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" value="0">
               </div>
             </div>
@@ -407,15 +350,15 @@
           <div class="collapsible">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ§أ™â€‍أکآ±أکآ¤أ™إ أکآ©</span>
+              <span>الرؤية</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform" id="chevron-vis"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-vis">
-              <span class="text-[10px] text-muted block mb-1">أکآ¥أکآ¸أ™â€،أکآ§أکآ± أ™آپأ™إ :</span>
+              <span class="text-[10px] text-muted block mb-1">إظهار في:</span>
               <div class="flex gap-1.5">
                 <button class="toggle-btn active flex-1 flex items-center justify-center gap-1 py-1.5 text-xs border rounded-full transition-all" data-target="mobile" data-lucide="smartphone">
                   <i data-lucide="smartphone" class="w-3 h-3"></i>
-                  <span>أ™â€،أکآ§أکآھأ™آپ</span>
+                  <span>هاتف</span>
                 </button>
               </div>
             </div>
@@ -425,16 +368,16 @@
           <div class="collapsible" id="section-text">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="text" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ§أ™â€‍أ™â€ أکآµ</span>
+              <span>النص</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform" id="chevron-text"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-text">
               <div>
-                <label class="text-[10px] text-muted block mb-1">أکآ§أ™â€‍أ™â€¦أکآ­أکآھأ™ث†أ™â€°</label>
+                <label class="text-[10px] text-muted block mb-1">المحتوى</label>
                 <input type="text" id="prop-content" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
               </div>
               <div>
-                <label class="text-[10px] text-muted block mb-1">أکآ­أکآ¬أ™â€¦ أکآ§أ™â€‍أکآ®أکآ·</label>
+                <label class="text-[10px] text-muted block mb-1">حجم الخط</label>
                 <input type="number" id="prop-fontsize" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" value="14">
               </div>
             </div>
@@ -443,56 +386,64 @@
           <div class="collapsible" id="section-list">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="list" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ§أ™â€‍أ™â€ڑأکآ§أکآ¦أ™â€¦أکآ©</span>
+              <span>القائمة</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform" id="chevron-list"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-list">
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أکآ¹أکآ¯أکآ¯ أکآµأ™آپأ™ث†أ™آپ أکآ§أ™â€‍أ™â€ڑأکآ§أکآ¦أ™â€¦أکآ©</label>
+                  <label class="text-[10px] text-muted block mb-1">عدد صفوف القائمة</label>
                   <input type="number" id="prop-list-rows" min="1" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" value="3">
                 </div>
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أکآ§أ™â€‍أکآµأ™آپ أکآ§أ™â€‍أ™â€¦أکآ­أکآ¯أکآ¯</label>
+                  <label class="text-[10px] text-muted block mb-1">الصف المحدد</label>
                   <input type="number" id="prop-list-row" min="1" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" value="1">
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أ™â€ أ™ث†أکآ¹ أکآ§أ™â€‍أکآµأ™آپ</label>
+                  <label class="text-[10px] text-muted block mb-1">نوع الصف</label>
                   <select id="prop-list-row-type" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
-                    <option value="text">أ™â€ أکآµ</option>
-                    <option value="button">أکآ²أکآ±</option>
-                    <option value="image">أکآµأ™ث†أکآ±أکآ©</option>
-                    <option value="heading">أکآ¹أ™â€ أ™ث†أکآ§أ™â€ </option>
+                    <option value="text">نص</option>
+                    <option value="button">زر</option>
+                    <option value="image">صورة</option>
+                    <option value="heading">عنوان</option>
                   </select>
                 </div>
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أ™â€¦أکآ­أکآھأ™ث†أ™â€° أکآ§أ™â€‍أکآµأ™آپ</label>
-                  <input type="text" id="prop-list-row-content" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="أ™â€ أکآµ أکآ§أ™â€‍أکآµأ™آپ أکآ£أ™ث† أکآ¹أ™â€ أ™ث†أکآ§أ™â€  أکآ§أ™â€‍أکآ²أکآ±">
+                  <label class="text-[10px] text-muted block mb-1">محتوى الصف</label>
+                  <input type="text" id="prop-list-row-content" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="نص الصف أو عنوان الزر">
                 </div>
               </div>
               <div id="prop-list-row-image-fields" class="space-y-2 hidden">
+                <!-- List Row Image Upload -->
+                <div class="flex gap-2">
+                  <button id="btn-upload-list-row-image" class="flex-1 text-xs py-1.5 px-2 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-md hover:bg-blue-500/30 transition-colors flex items-center justify-center gap-1" type="button">
+                    <i data-lucide="upload" class="w-3 h-3"></i>
+                    رفع صورة
+                  </button>
+                </div>
+                <input type="file" id="prop-list-row-src-file" class="hidden" accept="image/*">
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أکآ±أکآ§أکآ¨أکآ· أکآ§أ™â€‍أکآµأ™ث†أکآ±أکآ©</label>
+                  <label class="text-[10px] text-muted block mb-1">رابط الصورة</label>
                   <input type="text" id="prop-list-row-src" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="https://example.com/image.jpg">
                 </div>
               </div>
               <div id="prop-list-row-button-fields" class="space-y-2 hidden">
                 <div>
-                  <label class="text-[10px] text-muted block mb-1">أکآ±أکآ§أکآ¨أکآ· أکآ§أ™â€‍أکآ²أکآ±</label>
+                  <label class="text-[10px] text-muted block mb-1">رابط الزر</label>
                   <input type="text" id="prop-list-row-href" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="https://example.com">
                 </div>
               </div>
               <div>
-                <label class="text-[10px] text-muted block mb-1">أ™â€ أکآµ أکآ§أ™â€‍أکآµأ™آپأ™ث†أ™آپ (أکآ³أکآ·أکآ± أ™â€‍أ™ئ’أ™â€‍ أکآµأ™آپ)</label>
-                <textarea id="prop-list" rows="4" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="أکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ± أکآ§أ™â€‍أکآ£أ™ث†أ™â€‍\nأکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ± أکآ§أ™â€‍أکآ«أکآ§أ™â€ أ™إ "></textarea>
+                <label class="text-[10px] text-muted block mb-1">نص الصفوف (سطر لكل صف)</label>
+                <textarea id="prop-list" rows="4" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="العنصر الأول\nالعنصر الثاني"></textarea>
               </div>
               <div>
-                <label class="text-[10px] text-muted block mb-1">أ™â€ أ™ث†أکآ¹ أکآ§أ™â€‍أکآھأکآ¹أکآ¯أکآ§أکآ¯</label>
+                <label class="text-[10px] text-muted block mb-1">نوع التعداد</label>
                 <select id="prop-list-style" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
-                  <option value="disc">أ™â€ أ™â€ڑأکآ·أکآ©</option>
-                  <option value="decimal">أ™â€¦أکآ±أ™â€ڑأ™â€کأ™â€¦</option>
+                  <option value="disc">نقطة</option>
+                  <option value="decimal">مرقّم</option>
                 </select>
               </div>
             </div>
@@ -502,12 +453,31 @@
           <div class="collapsible" id="section-image">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="image" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ±أکآ§أکآ¨أکآ· أکآ§أ™â€‍أکآµأ™ث†أکآ±أکآ©</span>
+              <span>رابط الصورة</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-image">
+              <!-- Image Preview -->
+              <div id="image-preview-container" class="hidden space-y-2">
+                <div id="image-preview-box" class="w-full h-24 bg-white/5 border border-surface-border rounded-md overflow-hidden flex items-center justify-center">
+                  <img id="image-preview-img" src="" alt="معاينة" style="max-width:100%;max-height:100%;object-fit:contain;">
+                </div>
+                <button id="btn-remove-image" class="w-full text-xs py-1.5 px-2 bg-red-500/20 text-red-400 border border-red-500/30 rounded-md hover:bg-red-500/30 transition-colors" type="button">
+                  <i data-lucide="trash-2" class="w-3 h-3 inline mr-1"></i>
+                  حذف الصورة
+                </button>
+              </div>
+              <!-- Upload Button -->
+              <div class="flex gap-2">
+                <button id="btn-upload-image" class="flex-1 text-xs py-1.5 px-2 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-md hover:bg-blue-500/30 transition-colors flex items-center justify-center gap-1" type="button">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  رفع صورة
+                </button>
+              </div>
+              <input type="file" id="prop-src-file" class="hidden" accept="image/*">
+              <!-- URL Input -->
               <div>
-                <label class="text-[10px] text-muted block mb-1">أکآ¹أ™â€ أ™ث†أکآ§أ™â€  URL أ™â€‍أ™â€‍أکآµأ™ث†أکآ±أکآ©</label>
+                <label class="text-[10px] text-muted block mb-1">عنوان URL للصورة</label>
                 <input type="text" id="prop-src" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="https://example.com/image.jpg">
               </div>
             </div>
@@ -516,12 +486,12 @@
           <div class="collapsible hidden" id="section-link">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="link" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ±أکآ§أکآ¨أکآ·</span>
+              <span>رابط</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-link">
               <div>
-                <label class="text-[10px] text-muted block mb-1">أکآ¹أ™â€ أ™ث†أکآ§أ™â€  URL أ™â€‍أ™â€‍أکآ±أکآ§أکآ¨أکآ·</label>
+                <label class="text-[10px] text-muted block mb-1">عنوان URL للرابط</label>
                 <input type="text" id="prop-href" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="https://example.com">
               </div>
             </div>
@@ -530,14 +500,14 @@
           <div class="collapsible hidden" id="section-social">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="share-2" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أ™â€¦أکآ´أکآ§أکآ±أ™ئ’أکآ© أکآ§أکآ¬أکآھأ™â€¦أکآ§أکآ¹أ™إ أکآ©</span>
+              <span>مشاركة اجتماعية</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-social">
               <div>
-                <label class="text-[10px] text-muted block mb-1">أ™â€¦أ™â€ أکآµأکآ©</label>
+                <label class="text-[10px] text-muted block mb-1">منصة</label>
                 <select id="prop-platform" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
-                  <option value="generic">أکآ¹أکآ§أ™â€¦</option>
+                  <option value="generic">عام</option>
                   <option value="facebook">Facebook</option>
                   <option value="instagram">Instagram</option>
                   <option value="whatsapp">WhatsApp</option>
@@ -549,22 +519,26 @@
                   <option value="tiktok">TikTok</option>
                 </select>
               </div>
+              <div id="social-href-field" class="hidden">
+                <label class="text-[10px] text-muted block mb-1">رابط المنصة</label>
+                <input type="url" id="prop-social-href" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="https://example.com/profile">
+              </div>
             </div>
           </div>
 
           <div class="collapsible hidden" id="section-contact">
             <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
               <i data-lucide="phone" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أ™â€¦أکآ¹أ™â€‍أ™ث†أ™â€¦أکآ§أکآھ أکآ§أ™â€‍أکآ§أکآھأکآµأکآ§أ™â€‍</span>
+              <span>معلومات الاتصال</span>
               <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform"></i>
             </div>
             <div class="collapsible-content space-y-2 pb-2" id="content-contact">
               <div>
-                <label class="text-[10px] text-muted block mb-1">أکآ±أ™â€ڑأ™â€¦ أکآ§أ™â€‍أ™â€،أکآ§أکآھأ™آپ</label>
+                <label class="text-[10px] text-muted block mb-1">رقم الهاتف</label>
                 <input type="text" id="prop-phone" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="+123456789">
               </div>
               <div>
-                <label class="text-[10px] text-muted block mb-1">أکآ±أ™â€¦أکآ² أکآ§أ™â€‍أکآ£أ™إ أ™â€ڑأ™ث†أ™â€ أکآ©</label>
+                <label class="text-[10px] text-muted block mb-1">رمز الأيقونة</label>
                 <select id="prop-icon" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500">
                   <option value="phone">phone</option>
                   <option value="mail">mail</option>
@@ -578,35 +552,11 @@
               </div>
             </div>
           </div>
-
-          <div class="collapsible hidden" id="section-qr">
-            <div class="collapsible-header flex items-center gap-1.5 text-xs font-semibold mb-2">
-              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-secondary"></i>
-              <span>أکآ¨أ™إ أکآ§أ™â€ أکآ§أکآھ أکآ±أ™â€¦أکآ² QR</span>
-              <i data-lucide="chevron-down" class="w-3 h-3 mr-auto transition-transform"></i>
-            </div>
-            <div class="collapsible-content space-y-2 pb-2" id="content-qr">
-              <div>
-                <label class="text-[10px] text-muted block mb-1">أ™â€ أکآµ / أکآ±أکآ§أکآ¨أکآ·</label>
-                <input type="text" id="prop-data" class="prop-input w-full text-right text-xs px-2 py-1.5 border rounded-md bg-white/5 focus:border-blue-500" placeholder="https://example.com">
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-[10px] text-muted block mb-1">أ™â€‍أ™ث†أ™â€  أ™â€ أ™â€ڑأکآ§أکآ· QR</label>
-                  <input type="color" id="prop-qr-dark" class="prop-input w-full h-9 border rounded-md cursor-pointer" value="#000000">
-                </div>
-                <div>
-                  <label class="text-[10px] text-muted block mb-1">أ™â€‍أ™ث†أ™â€  أکآ®أ™â€‍أ™آپأ™إ أکآ© QR</label>
-                  <input type="color" id="prop-qr-light" class="prop-input w-full h-9 border rounded-md cursor-pointer" value="#ffffff">
-                </div>
-              </div>
-            </div>
-          </div>
           
           <!-- Delete Button -->
           <button id="btn-delete-prop" class="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-medium border rounded-md text-red-500 hover:bg-red-500/10 transition-all">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            <span>أکآ­أکآ°أ™آپ أکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ±</span>
+            <span>حذف العنصر</span>
           </button>
         </div>
       </div>
@@ -638,11 +588,11 @@
           </button>
           <button id="btn-clear" class="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-surface-border hover:bg-white/5 transition-colors mr-2">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>أ™â€¦أکآ³أکآ­ أکآ§أ™â€‍أ™ئ’أ™â€‍</span>
+            <span>مسح الكل</span>
           </button>
-          <button id="btn-reset-template" class="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-surface-border hover:bg-white/5 transition-colors" title="أکآ§أکآ³أکآھأکآ¹أکآ§أکآ¯أکآ© أکآ§أ™â€‍أ™â€ڑأکآ§أ™â€‍أکآ¨ أکآ§أ™â€‍أکآ§أ™آپأکآھأکآ±أکآ§أکآ¶أ™إ ">
+          <button id="btn-reset-template" class="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border border-surface-border hover:bg-white/5 transition-colors" title="استعادة القالب الافتراضي">
             <i data-lucide="layout-template" class="w-3.5 h-3.5"></i>
-            <span>أ™â€ڑأکآ§أ™â€‍أکآ¨</span>
+            <span>قالب</span>
           </button>
         </div>
       </div>
@@ -669,7 +619,7 @@
       <div class="p-3 border-b-0.5 border-surface-border">
         <div class="flex items-center gap-1.5 mb-2 px-1">
           <i data-lucide="wrench" class="w-3 h-3 text-secondary"></i>
-          <span class="text-[10px] uppercase tracking-wide text-muted font-semibold">أ™â€‍أ™ث†أکآ­ أکآ§أ™â€‍أکآ£أکآ¯أ™ث†أکآ§أکآھ</span>
+          <span class="text-[10px] uppercase tracking-wide text-muted font-semibold">لوح الأدوات</span>
         </div>
         
         <!-- Tool Items -->
@@ -677,7 +627,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="text">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أ™â€ أکآµ</div>
+              <div class="text-[12px] font-semibold">نص</div>
               <div class="text-[10px] text-muted">text</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #DBEAFE;">
@@ -687,7 +637,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="image">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآµأ™ث†أکآ±أکآ©</div>
+              <div class="text-[12px] font-semibold">صورة</div>
               <div class="text-[10px] text-muted">image</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #DCFCE7;">
@@ -697,7 +647,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="link">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآ±أکآ§أکآ¨أکآ·</div>
+              <div class="text-[12px] font-semibold">رابط</div>
               <div class="text-[10px] text-muted">link</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #FEF9C3;">
@@ -707,7 +657,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="social">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآ£أ™إ أ™â€ڑأ™ث†أ™â€ أکآ© أکآ§أکآ¬أکآھأ™â€¦أکآ§أکآ¹أ™إ أکآ©</div>
+              <div class="text-[12px] font-semibold">أيقونة اجتماعية</div>
               <div class="text-[10px] text-muted">social</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #EDE9FE;">
@@ -717,27 +667,17 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="contact">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآ²أکآ± أکآ§أکآھأکآµأکآ§أ™â€‍</div>
+              <div class="text-[12px] font-semibold">زر اتصال</div>
               <div class="text-[10px] text-muted">contact</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #FEE2E2;">
               <i data-lucide="phone" class="w-4 h-4" style="color: #DC2626;"></i>
             </div>
           </div>
-          <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="qr">
-            <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
-            <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآ±أ™â€¦أکآ² QR</div>
-              <div class="text-[10px] text-muted">qr</div>
-            </div>
-            <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #DBEAFE;">
-              <i data-lucide="qr-code" class="w-4 h-4" style="color: #1D4ED8;"></i>
-            </div>
-          </div>
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="button">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآ²أکآ±</div>
+              <div class="text-[12px] font-semibold">زر</div>
               <div class="text-[10px] text-muted">button</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #FEE2E2;">
@@ -747,7 +687,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="list">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أ™â€ڑأکآ§أکآ¦أ™â€¦أکآ©</div>
+              <div class="text-[12px] font-semibold">قائمة</div>
               <div class="text-[10px] text-muted">list</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #FEE2E2;">
@@ -757,7 +697,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="heading">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أکآ¹أ™â€ أ™ث†أکآ§أ™â€ </div>
+              <div class="text-[12px] font-semibold">عنوان</div>
               <div class="text-[10px] text-muted">heading</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #EDE9FE;">
@@ -767,7 +707,7 @@
           <div class="tool-item flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-move transition-all" draggable="true" data-type="divider">
             <i data-lucide="grip-vertical" class="w-3 h-3 text-muted ml-auto"></i>
             <div class="flex-1 text-right">
-              <div class="text-[12px] font-semibold">أ™آپأکآ§أکآµأ™â€‍</div>
+              <div class="text-[12px] font-semibold">فاصل</div>
               <div class="text-[10px] text-muted">divider</div>
             </div>
             <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background: #F1F5F9;">
@@ -781,10 +721,10 @@
       <div class="flex-1 p-3 overflow-hidden flex flex-col">
         <div class="flex items-center gap-1.5 mb-2 px-1">
           <i data-lucide="layout-list" class="w-3 h-3 text-secondary"></i>
-          <span class="text-[10px] uppercase tracking-wide text-muted font-semibold">أکآ§أ™â€‍أکآ¹أ™â€ أکآ§أکآµأکآ± أکآ§أ™â€‍أ™â€¦أکآ¶أکآ§أ™آپأکآ©</span>
+          <span class="text-[10px] uppercase tracking-wide text-muted font-semibold">الطبقات</span>
         </div>
         <div id="added-elements" class="flex-1 overflow-y-auto space-y-1 pr-1">
-          <div class="text-center text-[11px] text-muted py-4">أ™â€‍أکآ§ أکآھأ™ث†أکآ¬أکآ¯ أکآ¹أ™â€ أکآ§أکآµأکآ± أکآ­أکآ§أ™â€‍أ™إ أکآ§أ™â€¹ أ¢â‚¬â€‌ أکآ§أکآ³أکآ­أکآ¨ أ™â€¦أ™â€  أکآ§أ™â€‍أکآ£أکآ¯أ™ث†أکآ§أکآھ أ™â€‍أکآ¥أکآ¶أکآ§أ™آپأکآ© أکآ¹أ™â€ أکآ§أکآµأکآ±</div>
+          <div class="text-center text-[11px] text-muted py-4">لا توجد عناصر حالياً — اسحب من الأدوات لإضافة عناصر</div>
         </div>
       </div>
     </div>
@@ -805,6 +745,8 @@
       resizing: null,
       dragOffset: { x: 0, y: 0 },
       phoneFocus: false,
+      toolboxDragging: null,
+      suppressToolClick: false,
       history: [],
       historyIndex: -1,
       rightPanelHidden: false
@@ -815,51 +757,6 @@
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
-    function createQrDataUri(width, height, data = '', dark = '#000000', light = '#ffffff') {
-      if (!data || !data.trim()) {
-        const displayText = 'QR';
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${light}"/><rect x="10" y="10" width="20" height="20" fill="${dark}"/><rect x="${width-30}" y="10" width="20" height="20" fill="${dark}"/><rect x="10" y="${height-30}" width="20" height="20" fill="${dark}"/><rect x="${width-70}" y="${height-70}" width="50" height="50" fill="${dark}"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="8" fill="${dark}">${displayText}</text></svg>`;
-        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-      }
-      if (typeof QRCode !== 'undefined') {
-        try {
-          const container = document.createElement('div');
-          new QRCode(container, {
-            text: data.trim(),
-            width: Math.round(width),
-            height: Math.round(height),
-            colorDark: dark,
-            colorLight: light,
-            correctLevel: QRCode.CorrectLevel.M
-          });
-          // أکآ¹أ™â€ أکآµأکآ± canvas أ™إ أ™آڈأکآ±أکآ³أ™â€¦ أکآ¨أکآ´أ™ئ’أ™â€‍ أ™â€¦أکآھأکآ²أکآ§أ™â€¦أ™â€  أ™â€¦أ™â€  أ™â€ڑأ™آگأکآ¨أ™â€‍ أکآ§أ™â€‍أ™â€¦أ™ئ’أکآھأکآ¨أکآ©أکإ’ أکآ¨أکآ¹أ™ئ’أکآ³ img أکآ§أ™â€‍أکآ°أ™إ  أ™â€ڑأکآ¯
-          // أ™إ أکآ­أکآھأکآ§أکآ¬ أکآ¥أ™â€‍أ™â€° أکآ¯أ™ث†أکآ±أکآ© onload أکآ؛أ™إ أکآ± أ™â€¦أکآھأکآ²أکآ§أ™â€¦أ™â€ أکآ© أ™â€‍أکآھأکآ¹أ™إ أ™إ أ™â€  أکآ®أکآ§أکآµأ™إ أکآ© src أ¢â‚¬â€‌ أ™â€‍أکآ°أ™â€‍أ™ئ’ أ™â€ أکآھأکآ­أ™â€ڑأ™â€ڑ
-          // أ™â€¦أ™â€ أ™â€، أکآ£أ™ث†أ™â€‍أکآ§أ™â€¹ أ™â€‍أکآ¶أ™â€¦أکآ§أ™â€  أکآ§أ™â€‍أکآ­أکآµأ™ث†أ™â€‍ أکآ¹أ™â€‍أ™â€° أکآ§أ™â€‍أکآµأ™ث†أکآ±أکآ© أکآ§أ™â€‍أکآµأکآ­أ™إ أکآ­أکآ© أ™آپأ™ث†أکآ±أکآ§أ™â€¹
-          const generatedCanvas = container.querySelector('canvas');
-          if (generatedCanvas) {
-            const generatedSrc = generatedCanvas.toDataURL('image/png');
-            container.innerHTML = '';
-            return generatedSrc;
-          }
-          const img = container.querySelector('img');
-          if (img && img.src) {
-            const generatedSrc = img.src;
-            container.innerHTML = '';
-            return generatedSrc;
-          }
-          const generatedSvg = container.querySelector('svg');
-          if (generatedSvg) {
-            const svgString = new XMLSerializer().serializeToString(generatedSvg);
-            container.innerHTML = '';
-            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svgString)}`;
-          }
-          container.innerHTML = '';
-        } catch (error) {
-          console.warn('QR generation with QRCode library failed:', error);
-        }
-      }
-      return `https://api.qrserver.com/v1/create-qr-code/?size=${Math.round(width)}x${Math.round(height)}&data=${encodeURIComponent(data.trim())}&color=${dark.replace('#','')}&bgcolor=${light.replace('#','')}`;
-    }
     function isValidUrl(value) {
       try {
         const url = new URL(value);
@@ -885,23 +782,33 @@
       return icons[(platform || '').toLowerCase()] || 'share-2';
     }
 
+    function getSocialBrandSvg(platform) {
+      const normalizedPlatform = (platform || '').toLowerCase() === 'twitter' ? 'x' : (platform || '').toLowerCase();
+      const brand = burstPlatforms.find(item => item.platform === normalizedPlatform);
+      return brand
+        ? brand.svg
+          .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
+          .replace(/fill="white"/g, 'fill="black"')
+          .replace(/stroke="white"/g, 'stroke="black"')
+        : `<i data-lucide="${getSocialIcon(platform)}" class="w-5 h-5" style="color:#000000"></i>`;
+    }
+
     // Default element configs
     const elementDefaults = {
-      text: { width: 160, height: 36, content: 'أ™â€ أکآµ أکآ¬أکآ¯أ™إ أکآ¯', fontSize: 14 },
+      text: { width: 160, height: 36, content: 'نص جديد', fontSize: 14 },
       image: { width: 80, height: 80, src: createPlaceholderDataUri(80, 80, 'IMG') },
-      link: { width: 160, height: 32, content: 'أکآ±أکآ§أکآ¨أکآ·', href: 'https://example.com' },
+      link: { width: 160, height: 32, content: 'رابط', href: 'https://example.com' },
       list: {
         width: 260,
         height: 160,
-        content: 'أکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ± أکآ§أ™â€‍أکآ£أ™ث†أ™â€‍\nأکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ± أکآ§أ™â€‍أکآ«أکآ§أ™â€ أ™إ \nأکآ§أ™â€‍أکآ¹أ™â€ أکآµأکآ± أکآ§أ™â€‍أکآ«أکآ§أ™â€‍أکآ«',
+        content: 'العنصر الأول\nالعنصر الثاني\nالعنصر الثالث',
         listStyle: 'disc',
         specialRow: null
       },
       social: { width: 40, height: 40, platform: 'generic', icon: 'share-2' },
-      contact: { width: 60, height: 60, content: 'أکآ§أکآھأکآµأ™â€‍', phone: '+123456789', src: '', icon: 'phone' },
-      qr: { width: 80, height: 80, data: 'https://example.com' },
-      button: { width: 120, height: 40, content: 'أکآ§أکآ¶أکآ؛أکآ· أ™â€،أ™â€ أکآ§', href: '#' },
-      heading: { width: 200, height: 44, content: 'أکآ§أ™â€‍أکآ¹أ™â€ أ™ث†أکآ§أ™â€  أکآ§أ™â€‍أکآ±أکآ¦أ™إ أکآ³أ™إ ', fontSize: 24 },
+      contact: { width: 60, height: 60, content: 'اتصل', phone: '+123456789', src: '', icon: 'phone' },
+      button: { width: 120, height: 40, content: 'اضغط هنا', href: '#' },
+      heading: { width: 200, height: 44, content: 'العنوان الرئيسي', fontSize: 24 },
       divider: { width: 260, height: 2 }
     };
 
@@ -916,82 +823,79 @@
       { platform: 'tiktok', label: 'TikTok', color: '#010101', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14a5 5 0 1 0 5-5V7h3"/></svg>' }
     ];
     function openSocialBurst(event, el) {
-      // Capture rect BEFORE closeSocialBurst (currentTarget becomes null after event ends)
+      // Simple menu without animation instead of burst animation
       const sourceEl = event.currentTarget || event.target.closest('.canvas-element');
       const rect = sourceEl ? sourceEl.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width: 0, height: 0 };
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
+      
+      // Create simple menu
+      const menu = document.createElement('div');
+      menu.id = 'social-share-menu';
+      menu.style.cssText = `
+        position: fixed;
+        top: ${rect.top + rect.height + 10}px;
+        left: ${rect.left}px;
+        background: rgba(15,23,42,0.95);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 8px;
+        padding: 8px;
+        z-index: 9999;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        backdrop-filter: blur(12px);
+        min-width: 200px;
+      `;
 
-      closeSocialBurst();
-
-      const overlay = document.createElement('div');
-      overlay.id = 'social-burst-overlay';
-      // Close when clicking anything that isn't a burst-icon
-      overlay.addEventListener('click', (e) => {
-        if (!e.target.closest('.burst-icon')) {
-          closeSocialBurst();
-        }
-      });
-
-      const backdrop = document.createElement('div');
-      backdrop.className = 'burst-backdrop';
-      overlay.appendChild(backdrop);
-
-      // Append to DOM FIRST so rAF sees it in the render tree
-      document.body.appendChild(overlay);
-
-      const radius = 88;
-      burstPlatforms.forEach((item, index) => {
-        const angle = index * (360 / burstPlatforms.length) - 90;
-        const rad = angle * (Math.PI / 180);
-        const tx = Math.cos(rad) * radius;
-        const ty = Math.sin(rad) * radius;
-        const delay = index * 40;
-
-        const button = document.createElement('button');
-        button.className = 'burst-icon';
-        button.dataset.platform = item.platform;
-        button.style.left = `${centerX}px`;
-        button.style.top = `${centerY}px`;
-        button.style.setProperty('--angle', `${angle}deg`);
-        button.style.setProperty('--tx', `${tx}px`);
-        button.style.setProperty('--ty', `${ty}px`);
-        button.style.setProperty('--delay', `${delay}ms`);
-        button.style.animationDelay = `${delay}ms`;
-        button.innerHTML = `
-          <div class="icon-circle" style="background:${item.color};${item.platform === 'snapchat' ? 'border:2px solid #000;' : ''}${item.platform === 'tiktok' ? 'box-shadow: 0 0 24px rgba(0,255,255,0.16);' : ''}">
-            ${item.svg}
-          </div>
-          <span class="icon-label">${item.label}</span>
+      burstPlatforms.forEach(item => {
+        const btn = document.createElement('button');
+        btn.style.cssText = `
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          width: 100%;
+          padding: 10px 12px;
+          background: none;
+          border: none;
+          color: #F1F5F9;
+          cursor: pointer;
+          font-size: 13px;
+          border-radius: 6px;
+          transition: background-color 0.2s ease;
+          text-align: right;
+          direction: rtl;
         `;
-
-        button.addEventListener('click', (clickEvent) => {
-          clickEvent.stopPropagation();
-          closeSocialBurst();
+        btn.onmouseover = () => btn.style.background = 'rgba(255,255,255,0.1)';
+        btn.onmouseout = () => btn.style.background = 'none';
+        
+        btn.innerHTML = `
+          <span>${item.label}</span>
+          <div style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;">${item.svg}</div>
+        `;
+        
+        btn.addEventListener('click', () => {
           shareTo(item.platform, window.location.href);
+          menu.remove();
         });
-
-        overlay.appendChild(button);
-        // Double rAF ensures the browser has painted the initial state before animating
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          button.classList.add('enter');
-          const totalDuration = 400 + delay;
-          setTimeout(() => button.classList.add('ready'), totalDuration);
-        }));
+        
+        menu.appendChild(btn);
       });
+
+      document.body.appendChild(menu);
+
+      // Close menu when clicking outside
+      const closeMenu = (e) => {
+        if (!e.target.closest('#social-share-menu')) {
+          menu.remove();
+          document.removeEventListener('click', closeMenu);
+        }
+      };
+      setTimeout(() => document.addEventListener('click', closeMenu), 0);
     }
 
     function closeSocialBurst() {
+      // Close both old burst overlay and new menu
       const overlay = document.getElementById('social-burst-overlay');
-      if (!overlay) return;
-      const icons = Array.from(overlay.querySelectorAll('.burst-icon'));
-      icons.forEach(icon => {
-        icon.classList.remove('enter');
-        icon.classList.add('exit');
-      });
-      setTimeout(() => {
-        overlay.remove();
-      }, 260);
+      const menu = document.getElementById('social-share-menu');
+      if (overlay) overlay.remove();
+      if (menu) menu.remove();
     }
 
     function shareTo(platform, profileUrl) {
@@ -1013,9 +917,9 @@
           break;
         case 'instagram':
           navigator.clipboard.writeText(profileUrl).then(() => {
-            showToast('أکآھأ™â€¦ أ™â€ أکآ³أکآ® أکآ§أ™â€‍أکآ±أکآ§أکآ¨أکآ· أ¢â‚¬â€‌ أکآ§أ™آپأکآھأکآ­ Instagram أ™ث†أکآ´أکآ§أکآ±أ™ئ’أ™â€،');
+            showToast('تم نسخ الرابط — افتح Instagram وشاركه');
           }).catch(() => {
-            showToast('أکآھأ™â€¦ أ™â€ أکآ³أکآ® أکآ§أ™â€‍أکآ±أکآ§أکآ¨أکآ· أکآ¥أ™â€‍أ™â€° أکآ§أ™â€‍أکآ­أکآ§أ™آپأکآ¸أکآ©');
+            showToast('تم نسخ الرابط إلى الحافظة');
           });
           break;
         case 'snapchat':
@@ -1023,9 +927,9 @@
           break;
         case 'tiktok':
           navigator.clipboard.writeText(profileUrl).then(() => {
-            showToast('أکآھأ™â€¦ أ™â€ أکآ³أکآ® أکآ§أ™â€‍أکآ±أکآ§أکآ¨أکآ· أ¢â‚¬â€‌ أکآ§أ™آپأکآھأکآ­ TikTok أ™ث†أکآ´أکآ§أکآ±أ™ئ’أ™â€،');
+            showToast('تم نسخ الرابط — افتح TikTok وشاركه');
           }).catch(() => {
-            showToast('أکآھأ™â€¦ أ™â€ أکآ³أکآ® أکآ§أ™â€‍أکآ±أکآ§أکآ¨أکآ· أکآ¥أ™â€‍أ™â€° أکآ§أ™â€‍أکآ­أکآ§أ™آپأکآ¸أکآ©');
+            showToast('تم نسخ الرابط إلى الحافظة');
           });
           break;
         default:
@@ -1067,6 +971,9 @@
       btnToggleRightPanel: document.getElementById('btn-toggle-right-panel'),
       btnClear: document.getElementById('btn-clear'),
       btnResetTemplate: document.getElementById('btn-reset-template'),
+      btnExportJson: document.getElementById('btn-export-json'),
+      btnImportJson: document.getElementById('btn-import-json'),
+      jsonImportFile: document.getElementById('json-import-file'),
       btnModeDesign: document.getElementById('btn-mode-design'),
       btnModeSettings: document.getElementById('btn-mode-settings'),
       btnZoomIn: document.getElementById('btn-zoom-in'),
@@ -1093,9 +1000,8 @@
       propFontsize: document.getElementById('prop-fontsize'),
       propSrc: document.getElementById('prop-src'),
       propHref: document.getElementById('prop-href'),
+      propSocialHref: document.getElementById('prop-social-href'),
       propData: document.getElementById('prop-data'),
-      propQrDark: document.getElementById('prop-qr-dark'),
-      propQrLight: document.getElementById('prop-qr-light'),
       propPhone: document.getElementById('prop-phone'),
       propPlatform: document.getElementById('prop-platform'),
       propIcon: document.getElementById('prop-icon'),
@@ -1117,10 +1023,18 @@
       sectionImage: document.getElementById('section-image'),
       sectionLink: document.getElementById('section-link'),
       sectionSocial: document.getElementById('section-social'),
+      socialHrefField: document.getElementById('social-href-field'),
       sectionContact: document.getElementById('section-contact'),
-      sectionQr: document.getElementById('section-qr'),
       toggleBtns: document.querySelectorAll('.toggle-btn'),
-      collapsibleHeaders: document.querySelectorAll('.collapsible-header')
+      collapsibleHeaders: document.querySelectorAll('.collapsible-header'),
+      // Image upload elements
+      btnUploadImage: document.getElementById('btn-upload-image'),
+      propSrcFile: document.getElementById('prop-src-file'),
+      imagePreviewContainer: document.getElementById('image-preview-container'),
+      imagePreviewImg: document.getElementById('image-preview-img'),
+      btnRemoveImage: document.getElementById('btn-remove-image'),
+      btnUploadListRowImage: document.getElementById('btn-upload-list-row-image'),
+      propListRowSrcFile: document.getElementById('prop-list-row-src-file')
     };
 
     // ===== INITIALIZATION =====
@@ -1135,6 +1049,7 @@
       initModeToggles();
       initZoomControls();
       initKeyboardShortcuts();
+      initJsonTransfer();
     });
 
     // ===== COLLAPSIBLE SECTIONS =====
@@ -1157,16 +1072,54 @@
     function initToolbox() {
       // Drag from toolbox
       dom.toolbox.querySelectorAll('.tool-item').forEach(item => {
+        item.draggable = false;
         item.addEventListener('dragstart', (e) => {
           e.dataTransfer.setData('type', item.dataset.type);
+          e.dataTransfer.setData('text/plain', item.dataset.type);
           e.dataTransfer.effectAllowed = 'copy';
+        });
+
+        item.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          state.toolboxDragging = { type: item.dataset.type, pointerId: e.pointerId };
+          state.suppressToolClick = false;
+          try { item.setPointerCapture?.(e.pointerId); } catch (error) {}
+          document.body.classList.add('toolbox-dragging');
         });
         
         // Also support click to add
         item.addEventListener('click', () => {
+          if (state.suppressToolClick) {
+            state.suppressToolClick = false;
+            return;
+          }
           const rect = dom.canvas.getBoundingClientRect();
           createElement(item.dataset.type, rect.width / 2 - 40, 20, dom.canvas);
         });
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        if (!state.toolboxDragging) return;
+        const rect = dom.canvas.getBoundingClientRect();
+        const overCanvas = e.clientX >= rect.left && e.clientX <= rect.right
+          && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        dom.canvas.classList.toggle('drag-over', overCanvas);
+        if (overCanvas) state.suppressToolClick = true;
+      });
+
+      document.addEventListener('pointerup', (e) => {
+        if (!state.toolboxDragging) return;
+        const { type } = state.toolboxDragging;
+        const rect = dom.canvas.getBoundingClientRect();
+        const overCanvas = e.clientX >= rect.left && e.clientX <= rect.right
+          && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        if (overCanvas) {
+          createElement(type, e.clientX - rect.left - 40, e.clientY - rect.top - 18, dom.canvas);
+        }
+        state.toolboxDragging = null;
+        dom.canvas.classList.remove('drag-over');
+        document.body.classList.remove('toolbox-dragging');
       });
 
       // Canvas drop zone
@@ -1202,7 +1155,7 @@
 
       const W = 260; // canvas width
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 1. Cover / banner image أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 1. Cover / banner image ──────────────────────────────
       createElement('image', 0, 0, dom.canvas, {
         width: W, height: 90,
         src: createPlaceholderDataUri(W, 90, ''),
@@ -1210,7 +1163,7 @@
         borderRadius: 0
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 2. Avatar circle أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 2. Avatar circle ─────────────────────────────────────
       createElement('image', W/2 - 36, 54, dom.canvas, {
         width: 72, height: 72,
         src: createAvatarDataUri(),
@@ -1218,33 +1171,33 @@
         backgroundColor: '#F1F5F9'
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 3. Full name أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 3. Full name ─────────────────────────────────────────
       createElement('heading', W/2 - 100, 134, dom.canvas, {
         width: 200, height: 32,
-        content: 'أکآ£أکآ­أ™â€¦أکآ¯ أکآ¨أ™â€  أ™â€¦أکآ­أ™â€¦أکآ¯',
+        content: 'أحمد بن محمد',
         fontSize: 20,
         backgroundColor: 'transparent',
         textColor: '#0F172A',
         borderRadius: 0
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 4. Job title أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 4. Job title ─────────────────────────────────────────
       createElement('text', W/2 - 90, 168, dom.canvas, {
         width: 180, height: 22,
-        content: 'أ™â€¦أکآµأ™â€¦أ™â€¦ أکآ¬أکآ±أکآ§أ™آپأ™إ أ™ئ’ | أ™â€¦أکآ·أ™ث†أکآ± أ™ث†أکآ§أکآ¬أ™â€،أکآ§أکآھ',
+        content: 'مصمم جرافيك | مطور واجهات',
         fontSize: 11,
         backgroundColor: 'transparent',
         textColor: '#64748B',
         borderRadius: 0
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 5. Divider أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 5. Divider ───────────────────────────────────────────
       createElement('divider', 20, 198, dom.canvas, {
         width: W - 40, height: 1,
         backgroundColor: '#E2E8F0'
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 6. Phone contact button أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 6. Phone contact button ──────────────────────────────
       createElement('contact', W/2 - 100, 210, dom.canvas, {
         width: 200, height: 44,
         content: '+213 550 000 000',
@@ -1256,7 +1209,7 @@
         borderRadius: 12
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 7. Email contact button أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 7. Email contact button ──────────────────────────────
       createElement('contact', W/2 - 100, 262, dom.canvas, {
         width: 200, height: 44,
         content: 'example@email.com',
@@ -1268,10 +1221,10 @@
         borderRadius: 12
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 8. Website link button أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 8. Website link button ───────────────────────────────
       createElement('button', W/2 - 100, 314, dom.canvas, {
         width: 200, height: 44,
-        content: 'أ°إ¸إ’آگ  أکآ²أ™إ أکآ§أکآ±أکآ© أ™â€¦أ™ث†أ™â€ڑأکآ¹أ™إ ',
+        content: '🌐  زيارة موقعي',
         href: 'https://example.com',
         fontSize: 13,
         backgroundColor: '#0F172A',
@@ -1279,7 +1232,7 @@
         borderRadius: 12
       }, false);
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 9. Social icons row أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 9. Social icons row ─────────────────────────────────
       const socialPlatforms = ['whatsapp', 'instagram', 'linkedin', 'telegram'];
       const iconSize = 40;
       const rowW = socialPlatforms.length * iconSize + (socialPlatforms.length - 1) * 10;
@@ -1295,17 +1248,10 @@
         }, false);
       });
 
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 10. QR code أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
-      createElement('qr', W/2 - 40, 420, dom.canvas, {
-        width: 80, height: 80,
-        data: 'https://example.com',
-        borderRadius: 8
-      }, false);
-
-      // أ¢â€‌â‚¬أ¢â€‌â‚¬ 11. Footer label أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
+      // ── 10. Footer label ─────────────────────────────────────
       createElement('text', W/2 - 70, 508, dom.canvas, {
         width: 140, height: 20,
-        content: 'أکآ§أ™â€¦أکآ³أکآ­ أکآ§أ™â€‍أکآ±أ™â€¦أکآ² أ™â€‍أکآ­أ™آپأکآ¸ أکآ¬أ™â€،أکآ© أکآ§أ™â€‍أکآ§أکآھأکآµأکآ§أ™â€‍',
+        content: 'امسح الرمز لحفظ جهة الاتصال',
         fontSize: 10,
         backgroundColor: 'transparent',
         textColor: '#94A3B8',
@@ -1375,6 +1321,12 @@
       div.className = 'canvas-element absolute cursor-move transition-shadow';
       div.dataset.id = el.id;
       div.dataset.type = el.type;
+      div.style.touchAction = 'none';
+      
+      // Determine padding based on element type
+      // Images and contact elements should have no padding to fill container
+      const paddingValue = ['image', 'contact', 'divider'].includes(el.type) ? '0' : '4px 8px';
+      
       div.style.cssText = `
         left: ${el.x}px;
         top: ${el.y}px;
@@ -1388,9 +1340,10 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 4px 8px;
+        padding: ${paddingValue};
         box-sizing: border-box;
         user-select: none;
+        touch-action: none;
         border: 1px solid transparent;
       `;
       
@@ -1400,7 +1353,7 @@
           div.textContent = el.content;
           break;
         case 'link':
-          div.innerHTML = `<a href="${el.href || '#'}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:inherit;text-decoration:none;">${el.content || 'أکآ±أکآ§أکآ¨أکآ·'}</a>`;
+          div.innerHTML = `<a href="${el.href || '#'}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:inherit;text-decoration:none;">${el.content || 'رابط'}</a>`;
           div.style.cursor = 'pointer';
           break;
         case 'contact':
@@ -1413,7 +1366,7 @@
             div.style.color = el.textColor || '#000000';
             const content = `<div class="flex items-center justify-center gap-2" style="width:100%;height:100%;">
                 <i data-lucide="${el.icon || 'phone'}" class="w-5 h-5"></i>
-                <span style="font-size:${el.fontSize}px;">${el.content || 'أکآ§أکآھأکآµأ™â€‍'}</span>
+                <span style="font-size:${el.fontSize}px;">${el.content || 'اتصل'}</span>
               </div>`;
             if (state.currentMode === 'preview' && el.phone) {
               div.innerHTML = `<a href="${phoneHref}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:inherit;text-decoration:none;">${content}</a>`;
@@ -1433,7 +1386,7 @@
           }
           break;
         case 'social':
-          const socialIcon = `<i data-lucide="${getSocialIcon(el.platform)}" class="w-5 h-5"></i>`;
+          const socialIcon = getSocialBrandSvg(el.platform);
           if (state.currentMode === 'preview' && el.href) {
             div.innerHTML = `<a href="${el.href}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:inherit;text-decoration:none;">${socialIcon}</a>`;
           } else {
@@ -1441,7 +1394,7 @@
           }
           div.style.cursor = state.currentMode === 'preview' ? 'pointer' : 'move';
           div.addEventListener('click', (e) => {
-            if (state.currentMode === 'preview') {
+            if (state.currentMode === 'preview' && (!el.platform || el.platform === 'generic')) {
               e.preventDefault();
               e.stopPropagation();
               openSocialBurst(e, el);
@@ -1449,27 +1402,15 @@
           });
           setTimeout(() => lucide.createIcons(), 0);
           break;
-        case 'qr':
-          const qrSrc = createQrDataUri(Math.round(el.width), Math.round(el.height), el.data, el.textColor || '#000000', el.backgroundColor === 'transparent' ? '#ffffff' : el.backgroundColor || '#ffffff');
-          const qrBg = el.backgroundColor === 'transparent' ? '#ffffff' : (el.backgroundColor || '#ffffff');
-          // أ™â€،أکآ§أ™â€¦أکآ´ أکآ£أکآ¨أ™إ أکآ¶ (Quiet Zone) أکآ­أ™ث†أ™â€‍ أکآ§أ™â€‍أ™â€ أ™â€ڑأکآ´ أ™إ أکآ¬أکآ¹أ™â€‍ أکآ§أ™â€‍أ™ئ’أ™ث†أکآ¯ أ™إ أکآ¨أکآ¯أ™ث† أکآ£أ™â€ أ™إ أ™â€ڑأکآ§أ™â€¹ أ™ث†أ™â€¦أکآ±أ™إ أکآ­أکآ§أ™â€¹ أ™â€‍أ™â€‍أ™â€ڑأکآ±أکآ§أکآ،أکآ© أکآ¨أکآ¯أ™â€‍ أکآ£أ™â€  أ™إ أ™â€‍أکآ§أ™â€¦أکآ³ أکآ­أ™ث†أکآ§أ™آپ أکآ§أ™â€‍أکآ¥أکآ·أکآ§أکآ± أ™â€¦أکآ¨أکآ§أکآ´أکآ±أکآ©
-          const qrQuietZone = Math.max(4, Math.round(Math.min(el.width, el.height) * 0.12));
-          const qrInner = `<div style="width:100%;height:100%;overflow:hidden;border-radius:${el.borderRadius}px;background:${qrBg};display:flex;align-items:center;justify-content:center;"><img src="${qrSrc}" alt="QR code" style="width:100%;height:100%;object-fit:contain;box-sizing:border-box;padding:${qrQuietZone}px;display:block;"></div>`;
-          if (state.currentMode === 'preview' && isValidUrl(el.data)) {
-            div.innerHTML = `<a href="${el.data}" target="_blank" rel="noopener noreferrer" style="display:flex;width:100%;height:100%;">${qrInner}</a>`;
-          } else {
-            div.innerHTML = qrInner;
-          }
-          break;
         case 'button':
           const btnHref = el.href || '#';
-          div.innerHTML = `<a href="${btnHref}" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:inherit;text-decoration:none;font-weight:600;border-radius:inherit;">${el.content || 'أکآ§أکآ¶أکآ؛أکآ· أ™â€،أ™â€ أکآ§'}</a>`;
+          div.innerHTML = `<a href="${btnHref}" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:inherit;text-decoration:none;font-weight:600;border-radius:inherit;">${el.content || 'اضغط هنا'}</a>`;
           div.style.cursor = 'pointer';
           div.style.background = el.backgroundColor || '#3B82F6';
           div.style.color = el.textColor || '#ffffff';
           break;
         case 'heading':
-          div.textContent = el.content || 'أکآ§أ™â€‍أکآ¹أ™â€ أ™ث†أکآ§أ™â€ ';
+          div.textContent = el.content || 'العنوان';
           div.style.fontSize = `${el.fontSize || 24}px`;
           div.style.fontWeight = 'bold';
           break;
@@ -1483,17 +1424,17 @@
           div.style.justifyContent = 'flex-start';
           div.style.padding = '8px';
           const rowItems = rows.map((text, rowIndex) => {
-            const displayText = text || `أکآµأ™آپ ${rowIndex + 1}`;
-            const label = el.listStyle === 'decimal' ? `<div style="min-width:24px;font-weight:700;color:${el.textColor};">${rowIndex + 1}</div>` : `<div style="min-width:24px;font-weight:700;color:${el.textColor};">أ¢â‚¬آ¢</div>`;
+            const displayText = text || `صف ${rowIndex + 1}`;
+            const label = el.listStyle === 'decimal' ? `<div style="min-width:24px;font-weight:700;color:${el.textColor};">${rowIndex + 1}</div>` : `<div style="min-width:24px;font-weight:700;color:${el.textColor};">•</div>`;
             let innerHtml = `<span style="display:block;width:100%;text-align:right;word-break:break-word;">${displayText}</span>`;
             if (special && special.index === rowIndex) {
               if (special.type === 'image') {
                 const src = special.src || createPlaceholderDataUri(el.width - 32, 72, 'IMG');
-                innerHtml = `<img src="${src}" alt="${special.content || 'أکآµأ™ث†أکآ±أکآ©'}" style="width:100%;height:72px;object-fit:cover;border-radius:12px;border:1px solid rgba(15,23,42,0.08);">`;
+                innerHtml = `<img src="${src}" alt="${special.content || 'صورة'}" style="width:100%;height:72px;object-fit:cover;border-radius:12px;border:1px solid rgba(15,23,42,0.08);">`;
               } else if (special.type === 'button') {
-                innerHtml = `<a href="${state.currentMode === 'preview' ? (special.href || '#') : '#'}" style="display:inline-flex;width:100%;justify-content:center;padding:10px 12px;border-radius:999px;background:#2563EB;color:#FFFFFF;text-decoration:none;font-weight:600;">${special.content || 'أکآ²أکآ±'}</a>`;
+                innerHtml = `<a href="${state.currentMode === 'preview' ? (special.href || '#') : '#'}" style="display:inline-flex;width:100%;justify-content:center;padding:10px 12px;border-radius:999px;background:#2563EB;color:#FFFFFF;text-decoration:none;font-weight:600;">${special.content || 'زر'}</a>`;
               } else if (special.type === 'heading') {
-                innerHtml = `<div style="width:100%;text-align:right;font-weight:700;font-size:16px;color:${el.textColor};">${special.content || 'أکآ¹أ™â€ أ™ث†أکآ§أ™â€ '}</div>`;
+                innerHtml = `<div style="width:100%;text-align:right;font-weight:700;font-size:16px;color:${el.textColor};">${special.content || 'عنوان'}</div>`;
               }
             }
             return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(15,23,42,0.08);min-height:56px;">${label}<div style="flex:1;min-width:0;">${innerHtml}</div></div>`;
@@ -1518,7 +1459,7 @@
         delBtn = document.createElement('button');
         delBtn.className = 'element-delete absolute -top-2 -left-2 w-4 h-4 rounded-full flex items-center justify-center text-xs';
         delBtn.style.cssText = 'background:#FEE2E2;color:#DC2626;border:1px solid #FCA5A5;';
-        delBtn.innerHTML = 'أƒâ€”';
+        delBtn.innerHTML = '×';
         delBtn.onclick = (e) => { e.stopPropagation(); deleteElement(el.id); };
         div.appendChild(delBtn);
         
@@ -1530,12 +1471,19 @@
       }
       
       // Selection & drag events
-      div.addEventListener('mousedown', (e) => {
+      div.addEventListener('pointerdown', (e) => {
         if (state.currentMode !== 'design') return;
         if (e.target === delBtn || e.target === resizeHandle) return;
+        e.preventDefault();
         e.stopPropagation();
+        try { div.setPointerCapture?.(e.pointerId); } catch (error) {}
         selectElement(el.id);
         startDrag(e, el, div, canvas);
+      });
+
+      div.querySelectorAll('img, a').forEach((child) => {
+        child.setAttribute('draggable', 'false');
+        child.addEventListener('dragstart', (e) => e.preventDefault());
       });
       
       // Prevent preview clicks from navigating while in design mode
@@ -1559,8 +1507,9 @@
       state.dragOffset.x = e.clientX - rect.left - el.x;
       state.dragOffset.y = e.clientY - rect.top - el.y;
       
-      document.addEventListener('mousemove', onDrag);
-      document.addEventListener('mouseup', stopDrag);
+      document.addEventListener('pointermove', onDrag);
+      document.addEventListener('pointerup', stopDrag);
+      document.addEventListener('pointercancel', stopDrag);
     }
 
     function onDrag(e) {
@@ -1588,8 +1537,9 @@
 
     function stopDrag() {
       state.dragging = null;
-      document.removeEventListener('mousemove', onDrag);
-      document.removeEventListener('mouseup', stopDrag);
+      document.removeEventListener('pointermove', onDrag);
+      document.removeEventListener('pointerup', stopDrag);
+      document.removeEventListener('pointercancel', stopDrag);
       saveSnapshot();
     }
 
@@ -1608,17 +1558,8 @@
       const deltaX = e.clientX - startX;
       const deltaY = e.clientY - startY;
       
-      if (el.type === 'qr') {
-        // أکآ±أ™â€¦أکآ² QR أ™إ أکآ¬أکآ¨ أکآ£أ™â€  أ™إ أکآ¨أ™â€ڑأ™â€° أ™â€¦أکآ±أکآ¨أکآ¹أکآ§أ™â€¹ أکآھأ™â€¦أکآ§أ™â€¦أکآ§أ™â€¹أکإ’ أ™ث†أکآ¥أ™â€‍أکآ§ أ™آپأکآ¥أ™â€  object-fit:cover
-        // أکآ³أ™إ أ™â€ڑأکآµأ™â€ک أکآ§أ™â€‍أ™â€¦أکآ±أکآ¨أکآ¹أکآ§أکآھ أکآ§أ™â€‍أکآ²أکآ§أ™ث†أ™إ أکآ© (أ™â€ أ™â€ڑأکآ§أکآ· أکآ§أ™â€‍أکآھأ™â€¦أ™ث†أکآ¶أکآ¹) أ™ث†أ™إ أکآµأکآ¨أکآ­ أکآ§أ™â€‍أ™ئ’أ™ث†أکآ¯ أکآ؛أ™إ أکآ± أ™â€ڑأکآ§أکآ¨أ™â€‍ أ™â€‍أ™â€‍أ™â€¦أکآ³أکآ­
-        const delta = Math.max(deltaX, deltaY);
-        const size = Math.max(30, startW + delta);
-        el.width = size;
-        el.height = size;
-      } else {
-        el.width = Math.max(30, startW + deltaX);
-        el.height = Math.max(30, startH + deltaY);
-      }
+      el.width = Math.max(30, startW + deltaX);
+      el.height = Math.max(30, startH + deltaY);
       
       elDiv.style.width = `${el.width}px`;
       elDiv.style.height = `${el.height}px`;
@@ -1631,12 +1572,6 @@
     }
 
     function stopResize() {
-      if (state.resizing && state.resizing.el.type === 'qr') {
-        // أکآ¥أکآ¹أکآ§أکآ¯أکآ© أکآھأ™ث†أ™â€‍أ™إ أکآ¯ أکآµأ™ث†أکآ±أکآ© QR أکآ¨أکآ§أ™â€‍أکآ£أکآ¨أکآ¹أکآ§أکآ¯ أکآ§أ™â€‍أ™â€ أ™â€،أکآ§أکآ¦أ™إ أکآ© أکآ§أ™â€‍أ™آپأکآ¹أ™â€‍أ™إ أکآ© أکآ¨أکآ¯أ™â€‍ أکآھأ™â€¦أکآ¯أ™إ أکآ¯ أکآ§أ™â€‍أکآµأ™ث†أکآ±أکآ© أکآ§أ™â€‍أ™â€ڑأکآ¯أ™إ أ™â€¦أکآ© أکآ¨أ™ث†أکآ§أکآ³أکآ·أکآ© CSS أ™آپأ™â€ڑأکآ·
-        const { el, canvas } = state.resizing;
-        renderElement(el, canvas);
-        selectElement(el.id);
-      }
       state.resizing = null;
       document.removeEventListener('mousemove', onResize);
       document.removeEventListener('mouseup', stopResize);
@@ -1652,6 +1587,16 @@
       document.querySelectorAll('.added-element.active').forEach(el => {
         el.classList.remove('active');
       });
+      
+      // In preview mode, prevent selecting non-interactive elements
+      if (state.currentMode === 'preview' && id !== null) {
+        const el = state.elements?.find(e => e.id === id);
+        const interactiveTypes = ['link', 'button', 'contact', 'social'];
+        if (el && !interactiveTypes.includes(el.type)) {
+          state.selectedElement = null;
+          return;
+        }
+      }
       
       state.selectedElement = state.elements?.find(e => e.id === id) || null;
       
@@ -1691,9 +1636,7 @@
       dom.propContent.value = el.content || '';
       dom.propList.value = el.content || '';
       dom.propListStyle.value = el.listStyle || 'disc';
-      dom.propData.value = el.data || '';
-      dom.propQrDark.value = el.textColor || '#000000';
-      dom.propQrLight.value = el.backgroundColor === 'transparent' ? '#ffffff' : el.backgroundColor;
+      if (dom.propData) dom.propData.value = el.data || '';
       const listRows = (el.content || '').split('\n');
       const rowCount = Math.max(el.rowCount || listRows.length, 1);
       dom.propListRows.value = rowCount;
@@ -1710,9 +1653,10 @@
       dom.propFontsize.value = el.fontSize || 14;
       dom.propSrc.value = el.src || '';
       dom.propHref.value = el.href || '';
-      dom.propData.value = el.data || '';
+      if (dom.propData) dom.propData.value = el.data || '';
       dom.propPhone.value = el.phone || '';
       dom.propPlatform.value = el.platform || 'generic';
+      dom.propSocialHref.value = el.href || '';
       dom.propIcon.value = el.icon || 'phone';
       
       // Toggle visibility buttons
@@ -1728,18 +1672,22 @@
       const linkTypes = ['link', 'button'];
       const socialTypes = ['social'];
       const contactTypes = ['contact'];
-      const qrTypes = ['qr'];
       
       dom.sectionText.style.display = textTypes.includes(el.type) ? 'block' : 'none';
       dom.sectionList.style.display = listTypes.includes(el.type) ? 'block' : 'none';
       dom.sectionImage.style.display = imageTypes.includes(el.type) ? 'block' : 'none';
       dom.sectionLink.style.display = linkTypes.includes(el.type) ? 'block' : 'none';
       dom.sectionSocial.style.display = socialTypes.includes(el.type) ? 'block' : 'none';
+      dom.socialHrefField.classList.toggle('hidden', el.type !== 'social' || el.platform === 'generic');
       dom.sectionContact.style.display = contactTypes.includes(el.type) ? 'block' : 'none';
-      dom.sectionQr.style.display = qrTypes.includes(el.type) ? 'block' : 'none';
-      dom.colorControls.style.display = ['image', 'divider', 'qr'].includes(el.type) ? 'none' : 'block';
+      dom.colorControls.style.display = ['image', 'divider'].includes(el.type) ? 'none' : 'block';
       if (el.type === 'list') {
         updateListRowFieldVisibility(dom.propListRowType.value);
+      }
+      
+      // Update image preview for image elements
+      if (imageTypes.includes(el.type)) {
+        populateImagePreview(el);
       }
     }
 
@@ -1753,30 +1701,75 @@
         dom.listRowButtonFields.classList.toggle('hidden', !showButton);
       }
       if (dom.propListRowContent) {
-        dom.propListRowContent.placeholder = type === 'image' ? 'أ™ث†أکآµأ™آپ أکآ§أ™â€‍أکآµأ™ث†أکآ±أکآ©' : type === 'button' ? 'أ™â€ أکآµ أکآ§أ™â€‍أکآ²أکآ±' : type === 'heading' ? 'أکآ¹أ™â€ أ™ث†أکآ§أ™â€  أکآ§أ™â€‍أکآµأ™آپ' : 'أ™â€ أکآµ أکآ§أ™â€‍أکآµأ™آپ';
+        dom.propListRowContent.placeholder = type === 'image' ? 'وصف الصورة' : type === 'button' ? 'نص الزر' : type === 'heading' ? 'عنوان الصف' : 'نص الصف';
       }
     }
 
     // ===== ADDED ELEMENTS LIST =====
     function updateAddedElementsList() {
       if (state.elements.length === 0) {
-        dom.addedElements.innerHTML = '<div class="text-center text-[11px] text-muted py-4">أ™â€‍أکآ§ أکآھأ™ث†أکآ¬أکآ¯ أکآ¹أ™â€ أکآ§أکآµأکآ± أکآ­أکآ§أ™â€‍أ™إ أکآ§أ™â€¹ أ¢â‚¬â€‌ أکآ§أکآ³أکآ­أکآ¨ أ™â€¦أ™â€  أکآ§أ™â€‍أکآ£أکآ¯أ™ث†أکآ§أکآھ أ™â€‍أکآ¥أکآ¶أکآ§أ™آپأکآ© أکآ¹أ™â€ أکآ§أکآµأکآ±</div>';
+        dom.addedElements.innerHTML = '<div class="text-center text-[11px] text-muted py-4">لا توجد طبقات — اسحب من الأدوات لإضافة طبقة</div>';
         return;
       }
       
-      dom.addedElements.innerHTML = state.elements.map(el => `
-        <div id="list-${el.id}" class="added-element flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-pointer hover:bg-white/10 transition-all" data-id="${el.id}">
+      const layers = [...state.elements].reverse();
+      dom.addedElements.innerHTML = layers.map((el, layerIndex) => `
+        <div id="list-${el.id}" class="added-element flex items-center gap-2 p-2 border rounded-lg bg-white/5 cursor-grab hover:bg-white/10 transition-all" data-id="${el.id}" draggable="true" title="اسحب لإعادة ترتيب الطبقة">
+          <i data-lucide="grip-vertical" class="w-3 h-3 text-muted shrink-0"></i>
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-surface-border">${el.type}</span>
           <span class="text-[11px] flex-1 truncate">${el.content || el.type}</span>
+          <span class="text-[9px] text-muted">${layers.length - layerIndex}</span>
           <i data-lucide="eye" class="w-3 h-3 text-secondary"></i>
-          <button class="delete-added hidden hover:text-red-400" data-id="${el.id}" style="margin-right:auto;">أƒâ€”</button>
+          <button class="delete-added hidden hover:text-red-400" data-id="${el.id}" style="margin-right:auto;">×</button>
         </div>
       `).join('');
       
       // Add event listeners
       dom.addedElements.querySelectorAll('.added-element').forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+          state.layerDragging = item.dataset.id;
+          item.classList.add('layer-dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', item.dataset.id);
+        });
+        item.addEventListener('dragend', () => {
+          state.layerDragging = null;
+          item.classList.remove('layer-dragging');
+          dom.addedElements.querySelectorAll('.layer-drop-target').forEach(layer => layer.classList.remove('layer-drop-target'));
+        });
+        item.addEventListener('dragover', (e) => {
+          if (state.layerDragging && state.layerDragging !== item.dataset.id) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            item.classList.add('layer-drop-target');
+          }
+        });
+        item.addEventListener('dragleave', () => item.classList.remove('layer-drop-target'));
+        item.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const sourceId = e.dataTransfer.getData('text/plain') || state.layerDragging;
+          const targetId = item.dataset.id;
+          if (!sourceId || sourceId === targetId) return;
+          const orderedIds = [...dom.addedElements.querySelectorAll('.added-element')].map(layer => layer.dataset.id);
+          const sourceIndex = orderedIds.indexOf(sourceId);
+          const targetIndex = orderedIds.indexOf(targetId);
+          if (sourceIndex < 0 || targetIndex < 0) return;
+          orderedIds.splice(sourceIndex, 1);
+          orderedIds.splice(orderedIds.indexOf(targetId), 0, sourceId);
+          const elementsById = new Map(state.elements.map(element => [String(element.id), element]));
+          state.elements = orderedIds.reverse().map(id => elementsById.get(id)).filter(Boolean);
+          state.layerDragging = null;
+          refreshAllElements();
+          saveSnapshot();
+        });
         item.addEventListener('click', (e) => {
           if (e.target.classList.contains('delete-added')) return;
+          // In preview mode, only allow selecting interactive elements
+          if (state.currentMode === 'preview') {
+            const el = state.elements.find(elem => elem.id == item.dataset.id);
+            const interactiveTypes = ['link', 'button', 'contact', 'social'];
+            if (!interactiveTypes.includes(el?.type)) return;
+          }
           selectElement(item.dataset.id);
         });
         
@@ -1863,9 +1856,8 @@
         dom.propFontsize,
         dom.propSrc,
         dom.propHref,
+        dom.propSocialHref,
         dom.propData,
-        dom.propQrDark,
-        dom.propQrLight,
         dom.propPhone,
         dom.propPlatform,
         dom.propIcon
@@ -1874,7 +1866,7 @@
       autoApplyFields.forEach(field => {
         if (!field) return;
         field.addEventListener('input', () => {
-          applyProperties(true);
+          applyProperties(false); // Changed from true to false to enable saveSnapshot and history tracking
           if (state.selectedElement?.type === 'list') {
             updateListRowFieldVisibility(dom.propListRowType?.value || 'text');
           }
@@ -1912,6 +1904,63 @@
         dom.btnToggleRightPanel.addEventListener('click', () => {
           state.rightPanelHidden = !state.rightPanelHidden;
           toggleRightPanel();
+        });
+      }
+
+      // Image Upload Handler
+      if (dom.btnUploadImage) {
+        dom.btnUploadImage.addEventListener('click', () => {
+          dom.propSrcFile.click();
+        });
+      }
+      if (dom.propSrcFile) {
+        dom.propSrcFile.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file && state.selectedElement) {
+            convertImageToDataUri(file, (dataUri) => {
+              dom.propSrc.value = dataUri;
+              state.selectedElement.src = dataUri;
+              updateImagePreview(dataUri);
+              renderElement(state.selectedElement, dom.canvas);
+              saveSnapshot();
+              lucide.createIcons();
+            });
+          }
+          e.target.value = '';
+        });
+      }
+
+      // Remove Image
+      if (dom.btnRemoveImage) {
+        dom.btnRemoveImage.addEventListener('click', () => {
+          if (state.selectedElement) {
+            state.selectedElement.src = createPlaceholderDataUri(state.selectedElement.width, state.selectedElement.height, 'IMG');
+            dom.propSrc.value = state.selectedElement.src;
+            updateImagePreview('');
+            renderElement(state.selectedElement, dom.canvas);
+            saveSnapshot();
+            lucide.createIcons();
+          }
+        });
+      }
+
+      // List Row Image Upload Handler
+      if (dom.btnUploadListRowImage) {
+        dom.btnUploadListRowImage.addEventListener('click', () => {
+          dom.propListRowSrcFile.click();
+        });
+      }
+      if (dom.propListRowSrcFile) {
+        dom.propListRowSrcFile.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            convertImageToDataUri(file, (dataUri) => {
+              dom.propListRowSrc.value = dataUri;
+              applyProperties(true);
+              saveSnapshot();
+            });
+          }
+          e.target.value = '';
         });
       }
     }
@@ -2012,16 +2061,13 @@
       }
       if (el.type === 'social') {
         el.platform = dom.propPlatform.value;
+        el.href = dom.propSocialHref.value.trim();
         el.icon = getSocialIcon(el.platform);
+        dom.socialHrefField.classList.toggle('hidden', el.platform === 'generic');
       }
       if (el.type === 'contact') {
         el.phone = dom.propPhone.value;
         el.icon = dom.propIcon.value;
-      }
-      if (el.type === 'qr') {
-        el.data = dom.propData.value.trim();
-        el.textColor = dom.propQrDark.value || '#000000';
-        el.backgroundColor = dom.propQrLight.value || '#ffffff';
       }
       
       // Re-render on mobile canvas
@@ -2230,7 +2276,7 @@
             user-select: none;
             transition: all 0.2s ease;
           `;
-          exitBtn.innerHTML = 'أƒâ€”';
+          exitBtn.innerHTML = '×';
           exitBtn.addEventListener('click', () => {
             state.phoneFocus = false;
             const panels = [dom.topToolbar, dom.leftPanel, dom.rightPanel, dom.subToolbar];
@@ -2265,53 +2311,160 @@
       }
     }
 
-    // ===== HISTORY: Undo/Redo =====
-    function saveSnapshot() {
-      // Remove any future history if we're not at the end
-      state.history = state.history.slice(0, state.historyIndex + 1);
+    // ===== IMAGE UPLOAD UTILITIES =====
+    function convertImageToDataUri(file, callback) {
+      if (!file) {
+        console.error('No file selected');
+        return;
+      }
+
+      if (!file.type.startsWith('image/')) {
+        alert('⚠️ الرجاء تحديد ملف صورة صحيح (JPG, PNG, GIF, WebP, إلخ)');
+        console.error('Invalid file type. Please select an image.');
+        return;
+      }
+
+      const maxFileSize = 5 * 1024 * 1024; // 5MB
+      if (file.size > maxFileSize) {
+        alert('⚠️ حجم الملف كبير جداً. الحد الأقصى هو 5 ميجابايت');
+        console.error('File size exceeds 5MB limit');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            // Image loaded successfully - apply compression for very large images
+            callback(e.target.result);
+            console.log('✓ تم تحميل الصورة بنجاح');
+          };
+          img.onerror = () => {
+            alert('⚠️ الملف ليس صورة صحيحة');
+            console.error('Invalid image file');
+          };
+          img.src = e.target.result;
+        } catch (error) {
+          alert('⚠️ حدث خطأ في معالجة الصورة');
+          console.error('Error processing image:', error);
+        }
+      };
+      reader.onerror = () => {
+        alert('⚠️ حدث خطأ في قراءة الملف');
+        console.error('Error reading file');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateImagePreview(dataUri) {
+      if (!dom.imagePreviewContainer) return;
       
-      // Save current state
-      state.history.push(JSON.parse(JSON.stringify(state.elements)));
-      state.historyIndex = state.history.length - 1;
-      
-      // Limit history to 50 snapshots
-      if (state.history.length > 50) {
-        state.history.shift();
-        state.historyIndex--;
+      if (dataUri && dataUri.startsWith('data:')) {
+        dom.imagePreviewContainer.classList.remove('hidden');
+        dom.imagePreviewImg.src = dataUri;
+      } else {
+        dom.imagePreviewContainer.classList.add('hidden');
+        dom.imagePreviewImg.src = '';
+      }
+    }
+
+    function populateImagePreview(element) {
+      if (!element || !element.src) {
+        updateImagePreview('');
+        return;
       }
       
-      updateHistoryButtons();
-      saveDesign();
+      // Show preview if src is a data URI (uploaded image)
+      if (element.src && element.src.startsWith('data:')) {
+        updateImagePreview(element.src);
+      } else {
+        updateImagePreview('');
+      }
+    }
+
+    // ===== HISTORY: Undo/Redo =====
+    function saveSnapshot() {
+      try {
+        // Prevent saving duplicate snapshots
+        if (state.history.length > 0 && state.historyIndex >= 0) {
+          const currentSnapshot = state.history[state.historyIndex];
+          const newSnapshot = JSON.parse(JSON.stringify(state.elements));
+          if (JSON.stringify(currentSnapshot) === JSON.stringify(newSnapshot)) {
+            return; // No changes, don't save
+          }
+        }
+        
+        // Remove any future history if we're not at the end
+        state.history = state.history.slice(0, state.historyIndex + 1);
+        
+        // Save current state
+        state.history.push(JSON.parse(JSON.stringify(state.elements)));
+        state.historyIndex = state.history.length - 1;
+        
+        // Limit history to 100 snapshots (increased from 50)
+        if (state.history.length > 100) {
+          state.history.shift();
+          state.historyIndex--;
+        }
+        
+        updateHistoryButtons();
+        saveDesign();
+      } catch (error) {
+        console.error('Error saving snapshot:', error);
+      }
     }
 
     function undo() {
-      if (state.historyIndex > 0) {
-        state.historyIndex--;
-        state.elements = JSON.parse(JSON.stringify(state.history[state.historyIndex]));
-        state.selectedElement = null;
-        refreshAllElements();
-        updateHistoryButtons();
+      try {
+        if (state.historyIndex > 0) {
+          state.historyIndex--;
+          state.elements = JSON.parse(JSON.stringify(state.history[state.historyIndex]));
+          state.selectedElement = null;
+          refreshAllElements();
+          updateHistoryButtons();
+          saveDesign(); // Save current state after undo
+          console.log(`⬅️ التراجع: الآن في اللقطة ${state.historyIndex + 1}/${state.history.length}`);
+        }
+      } catch (error) {
+        console.error('Error during undo:', error);
       }
     }
 
     function redo() {
-      if (state.historyIndex < state.history.length - 1) {
-        state.historyIndex++;
-        state.elements = JSON.parse(JSON.stringify(state.history[state.historyIndex]));
-        state.selectedElement = null;
-        refreshAllElements();
-        updateHistoryButtons();
+      try {
+        if (state.historyIndex < state.history.length - 1) {
+          state.historyIndex++;
+          state.elements = JSON.parse(JSON.stringify(state.history[state.historyIndex]));
+          state.selectedElement = null;
+          refreshAllElements();
+          updateHistoryButtons();
+          saveDesign(); // Save current state after redo
+          console.log(`➡️ الإعادة: الآن في اللقطة ${state.historyIndex + 1}/${state.history.length}`);
+        }
+      } catch (error) {
+        console.error('Error during redo:', error);
       }
     }
 
     function updateHistoryButtons() {
-      // BUG 6: Guard against null buttons
-      if (!dom.btnUndo || !dom.btnRedo) return;
+      // Guard against null buttons
+      if (!dom.btnUndo || !dom.btnRedo) {
+        console.warn('History buttons not found in DOM');
+        return;
+      }
       
-      dom.btnUndo.disabled = state.historyIndex <= 0;
-      dom.btnRedo.disabled = state.historyIndex >= state.history.length - 1;
-      dom.btnUndo.style.opacity = dom.btnUndo.disabled ? '0.5' : '1';
-      dom.btnRedo.style.opacity = dom.btnRedo.disabled ? '0.5' : '1';
+      const canUndo = state.historyIndex > 0;
+      const canRedo = state.historyIndex < state.history.length - 1;
+      
+      dom.btnUndo.disabled = !canUndo;
+      dom.btnRedo.disabled = !canRedo;
+      dom.btnUndo.style.opacity = canUndo ? '1' : '0.5';
+      dom.btnRedo.style.opacity = canRedo ? '1' : '0.5';
+      
+      // Add visual feedback with title tooltip
+      dom.btnUndo.title = canUndo ? `التراجع (${state.historyIndex}/${state.history.length})` : 'لا يمكن التراجع';
+      dom.btnRedo.title = canRedo ? `الإعادة (${state.historyIndex + 2}/${state.history.length})` : 'لا يمكن الإعادة';
     }
 
     function refreshAllElements() {
@@ -2327,7 +2480,7 @@
     // ===== CLEAR ALL =====
     if (dom.btnClear) {
       dom.btnClear.addEventListener('click', () => {
-        if (confirm('أ™â€،أ™â€‍ أکآھأکآ±أ™إ أکآ¯ أ™â€¦أکآ³أکآ­ أکآ¬أ™â€¦أ™إ أکآ¹ أکآ§أ™â€‍أکآ¹أ™â€ أکآ§أکآµأکآ±أکإ¸')) {
+        if (confirm('هل تريد مسح جميع العناصر؟')) {
           state.elements = [];
           dom.canvas.innerHTML = '';
           updateAddedElementsList();
@@ -2342,7 +2495,7 @@
     // ===== RESET TO DEFAULT TEMPLATE =====
     if (dom.btnResetTemplate) {
       dom.btnResetTemplate.addEventListener('click', () => {
-        if (confirm('أکآ³أ™إ أکآھأ™â€¦ أکآ§أکآ³أکآھأکآ¨أکآ¯أکآ§أ™â€‍ أکآ§أ™â€‍أکآھأکآµأ™â€¦أ™إ أ™â€¦ أکآ§أ™â€‍أکآ­أکآ§أ™â€‍أ™إ  أکآ¨أکآ§أ™â€‍أ™â€ڑأکآ§أ™â€‍أکآ¨ أکآ§أ™â€‍أکآ§أ™آپأکآھأکآ±أکآ§أکآ¶أ™إ . أ™â€،أ™â€‍ أکآھأکآ±أ™إ أکآ¯ أکآ§أ™â€‍أ™â€¦أکآھأکآ§أکآ¨أکآ¹أکآ©أکإ¸')) {
+        if (confirm('سيتم استبدال التصميم الحالي بالقالب الافتراضي. هل تريد المتابعة؟')) {
           state.elements = [];
           state.history = [];
           state.historyIndex = -1;
@@ -2359,6 +2512,27 @@
     // ===== KEYBOARD SHORTCUTS =====
     function initKeyboardShortcuts() {
       document.addEventListener('keydown', (e) => {
+        // Undo: Ctrl+Z (Windows/Linux) or Cmd+Z (Mac)
+        if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+          return;
+        }
+        
+        // Redo: Ctrl+Y (Windows/Linux) or Cmd+Y (Mac)
+        if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        
+        // Redo: Ctrl+Shift+Z (Windows/Linux) or Cmd+Shift+Z (Mac)
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'Z') {
+          e.preventDefault();
+          redo();
+          return;
+        }
+        
         // Escape to close burst first, then exit fullscreen, then deselect
         if (e.key === 'Escape') {
           const burst = document.getElementById('social-burst-overlay');
@@ -2394,14 +2568,108 @@
       });
     }
 
+    function getDesignPayload() {
+      return {
+        format: 'smart-id-design',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        state: {
+          elements: state.elements,
+          zoom: state.zoom,
+          currentMode: state.currentMode,
+          history: state.history,
+          historyIndex: state.historyIndex,
+          nextId: state.nextId
+        }
+      };
+    }
+
+    function downloadJsonFile(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function getImportedState(payload) {
+      const importedState = payload && payload.format === 'smart-id-design' && payload.version === 1
+        ? payload.state
+        : payload;
+      if (!importedState || !Array.isArray(importedState.elements)) {
+        throw new Error('صيغة ملف التصميم غير صحيحة');
+      }
+      if (importedState.elements.some(element => !element || typeof element !== 'object' || typeof element.type !== 'string')) {
+        throw new Error('يحتوي الملف على عنصر تصميم غير صالح');
+      }
+      if (importedState.history !== undefined && !Array.isArray(importedState.history)) {
+        throw new Error('سجل التعديلات غير صالح');
+      }
+      return importedState;
+    }
+
+    function applyImportedState(importedState) {
+      state.elements = JSON.parse(JSON.stringify(importedState.elements));
+      state.zoom = Number.isFinite(importedState.zoom) ? importedState.zoom : 100;
+      state.currentMode = ['design', 'preview'].includes(importedState.currentMode) ? importedState.currentMode : 'design';
+      state.history = Array.isArray(importedState.history) && importedState.history.length
+        ? JSON.parse(JSON.stringify(importedState.history))
+        : [JSON.parse(JSON.stringify(state.elements))];
+      state.historyIndex = Number.isInteger(importedState.historyIndex)
+        ? Math.min(Math.max(importedState.historyIndex, 0), state.history.length - 1)
+        : state.history.length - 1;
+      const highestId = state.elements.reduce((highest, element) => {
+        const numericId = Number(element.id);
+        return Number.isFinite(numericId) ? Math.max(highest, numericId) : highest;
+      }, 0);
+      state.nextId = Number.isInteger(importedState.nextId) && importedState.nextId > highestId
+        ? importedState.nextId
+        : highestId + 1;
+      state.selectedElement = null;
+      refreshAllElements();
+      applyZoom();
+      updateHistoryButtons();
+      saveDesign();
+    }
+
+    function initJsonTransfer() {
+      dom.btnExportJson?.addEventListener('click', () => {
+        const date = new Date().toISOString().slice(0, 10);
+        downloadJsonFile(`smart-id-design-${date}.json`, getDesignPayload());
+      });
+
+      dom.btnImportJson?.addEventListener('click', () => dom.jsonImportFile?.click());
+      dom.jsonImportFile?.addEventListener('change', async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+          const importedState = getImportedState(JSON.parse(await file.text()));
+          if (!confirm('سيتم استبدال التصميم الحالي بالملف المستورد. هل تريد المتابعة؟')) return;
+          applyImportedState(importedState);
+          showToast('تم استيراد التصميم بنجاح');
+        } catch (error) {
+          console.error('Unable to import design', error);
+          alert(`تعذر استيراد التصميم: ${error.message}`);
+        }
+      });
+    }
+
     function saveDesign() {
       try {
         const payload = {
           elements: state.elements,
           zoom: state.zoom,
-          currentMode: state.currentMode
+          currentMode: state.currentMode,
+          history: state.history,
+          historyIndex: state.historyIndex
         };
         localStorage.setItem('smart-id-design', JSON.stringify(payload));
+        console.log('✓ تم حفظ التصميم محلياً');
       } catch (error) {
         console.warn('Unable to save design', error);
       }
@@ -2412,6 +2680,7 @@
         const saved = localStorage.getItem('smart-id-design');
         if (!saved) {
           createDefaultContent();
+          saveSnapshot(); // Save initial snapshot after creating default content
           return;
         }
         const data = JSON.parse(saved);
@@ -2419,14 +2688,27 @@
           state.elements = data.elements;
           state.zoom = data.zoom || state.zoom;
           state.currentMode = data.currentMode || state.currentMode;
+          
+          // Restore history if available
+          if (Array.isArray(data.history) && data.history.length > 0) {
+            state.history = data.history;
+            state.historyIndex = typeof data.historyIndex === 'number' ? data.historyIndex : data.history.length - 1;
+            console.log(`✓ تم استرجاع السجل التاريخي: ${state.historyIndex + 1} من ${state.history.length}`);
+          } else {
+            saveSnapshot(); // Save initial snapshot if no history
+          }
+          
           refreshAllElements();
           applyZoom();
+          updateHistoryButtons();
         } else {
           createDefaultContent();
+          saveSnapshot(); // Save initial snapshot after creating default content
         }
       } catch (error) {
         console.warn('Unable to load saved design', error);
         createDefaultContent();
+        saveSnapshot(); // Save initial snapshot after creating default content
       }
     }
 
@@ -2464,9 +2746,16 @@
     });
     observer.observe(dom.canvas, { childList: true, subtree: true });
   </script>
+    <script src="../profile-widget.js"></script>
     <script src="../i18n.js"></script>
+  <script>
+    if (location.protocol !== 'file:') {
+      const authGuardScript = document.createElement('script');
+      authGuardScript.type = 'module';
+      authGuardScript.src = '../auth-guard.js';
+      document.body.appendChild(authGuardScript);
+    }
+  </script>
+<script src="../link-monitor.js"></script>
 </body>
 </html>
-
-
-
