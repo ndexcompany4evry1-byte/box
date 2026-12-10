@@ -35,10 +35,10 @@
 
   const BAD_WORDS = [
     "damn", "shit", "fuck", "bitch", "asshole", "bastard",
-    "كلب", "حمار", "غبي جدا", "احمق",
+    "كلب", "حمار", "غبي جدا", "نيك", "لعنة", "قذر", "غبي", "أحمق", "سافل", "حقير",
   ];
 
-  const reportedViolations = new WeakMap();
+  const reportedViolations = new WeakSet();
   let verificationRedirecting = false;
 
   function getAccountKey() {
@@ -58,10 +58,9 @@
     return "anonymous";
   }
 
-  function recordViolation(element, text, type) {
-    const fingerprint = normalizeText(text);
-    if (reportedViolations.get(element) === fingerprint) return;
-    reportedViolations.set(element, fingerprint);
+  function recordViolation(element, type) {
+    if (reportedViolations.has(element)) return;
+    reportedViolations.add(element);
 
     try {
       const stored = JSON.parse(localStorage.getItem("accountContentWarnings") || "{}");
@@ -182,22 +181,27 @@
 
   function clearWarning(element) {
     if (element._monitorWarningEl) element._monitorWarningEl.style.display = "none";
+    reportedViolations.delete(element);
   }
 
   function checkContent(element) {
-    const text = element.value !== undefined ? element.value : element.textContent || "";
+    const text = element instanceof HTMLSelectElement
+      ? Array.from(element.selectedOptions, (option) => `${option.value} ${option.textContent || ""}`).join(" ")
+      : element.value !== undefined
+        ? element.value
+        : element.textContent || "";
     if (!text.trim()) {
       clearWarning(element);
       return false;
     }
     if (containsSuspiciousLink(text)) {
       showWarning(element, CONFIG.messages.link);
-      recordViolation(element, text, "suspicious-link");
+      recordViolation(element, "suspicious-link");
       return true;
     }
     if (containsProfanity(text)) {
       showWarning(element, CONFIG.messages.profanity);
-      recordViolation(element, text, "profanity");
+      recordViolation(element, "profanity");
       return true;
     }
     clearWarning(element);
@@ -222,10 +226,18 @@
     "input[type='week']",
     "input[type='time']",
     "input[type='datetime-local']",
+    "select",
     "textarea",
     "[contenteditable='true']",
     "[contenteditable='']",
+    "[contenteditable='plaintext-only']",
   ].join(", ");
+
+  function handleFieldEdit(event) {
+    const element = event.target;
+    if (!(element instanceof Element) || !element.matches(CONTENT_SELECTOR) || isExcluded(element)) return;
+    checkContent(element);
+  }
 
   function handleFormSubmit(event) {
     const form = event.target;
@@ -242,6 +254,8 @@
 
   enforceHumanVerification();
   window.addEventListener("pageshow", enforceHumanVerification);
+  document.addEventListener("input", handleFieldEdit, true);
+  document.addEventListener("change", handleFieldEdit, true);
   document.addEventListener("submit", handleFormSubmit, true);
 
   window.ContentMonitor = {
