@@ -1,2 +1,7 @@
-.env*
+.env
+.env.*
+!.env.example
 .vercel
+*.pem
+*.key
+service-account*.json

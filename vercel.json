@@ -3,6 +3,7 @@
   "routes": [
     {
       "src": "/database/(.*)",
+      "dest": "/403.html",
       "status": 403
     }
   ],

@@ -466,39 +466,92 @@
     }
 
     .search-bar-wrapper {
-      width: 100%;
+      width: 52px;
       max-width: 520px;
       margin-top: 18px;
+      transition: width 0.35s ease;
+    }
+
+    .search-bar-wrapper.is-open {
+      width: 100%;
     }
 
     .search-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
-      width: 100%;
-      padding: 14px 18px;
+      gap: 0;
+      width: 52px;
+      height: 52px;
+      padding: 0 15px;
       border-radius: 999px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: width 0.35s ease, gap 0.35s ease, padding 0.35s ease,
+        border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .search-bar .material-symbols-outlined {
-      font-size: 22px;
+    .search-bar-wrapper.is-open .search-bar {
+      gap: 12px;
+      width: 100%;
+      padding: 0 18px;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--accent-primary);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .search-bar-toggle {
+      display: inline-flex;
+      flex: 0 0 22px;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
       color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .search-bar-toggle .material-symbols-outlined {
+      font-size: 22px;
     }
 
     .search-bar input {
-      flex: 1;
+      flex: 0 1 0;
+      width: 0;
+      min-width: 0;
       border: none;
       background: transparent;
       font-size: 15px;
       color: var(--text-primary);
       outline: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: flex-basis 0.35s ease, opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    .search-bar-wrapper.is-open input {
+      flex: 1 1 auto;
+      width: auto;
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .search-bar input::placeholder {
       color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .search-bar-wrapper,
+      .search-bar,
+      .search-bar input {
+        transition: none;
+      }
     }
 
     .search-results-status {
@@ -1062,6 +1115,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -1202,8 +1256,10 @@
         </div>
         <div class="search-bar-wrapper">
           <div class="search-bar">
-            <span class="material-symbols-outlined" aria-hidden="true">search</span>
-            <input id="settingsSearch" type="search" placeholder="ابحث في الإعدادات..." aria-label="بحث في الإعدادات" autocomplete="off" />
+            <button id="settingsSearchToggle" class="search-bar-toggle" type="button" aria-label="فتح البحث في الإعدادات" aria-controls="settingsSearch" aria-expanded="false">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+            <input id="settingsSearch" type="search" placeholder="ابحث في الإعدادات..." aria-label="بحث في الإعدادات" autocomplete="off" tabindex="-1" />
           </div>
           <p id="searchResultsStatus" class="search-results-status" aria-live="polite"></p>
         </div>
@@ -1695,7 +1751,7 @@
       }
       if (!notice) return;
       notice.textContent = warnings.length
-        ? `تنبيه الحساب: تم رصد ${warnings.length} مخالفة تتعلق بانتهاك سياسة الخصوصية بسبب إدخال كلمات غير لائقة.`
+        ? `تنبيه الحساب: تم رصد ${warnings.length} مخالفة لسياسة المحتوى بسبب كلمات غير لائقة أو روابط مشبوهة.`
         : '';
       notice.style.display = warnings.length ? 'block' : 'none';
     }
@@ -2021,18 +2077,31 @@
       });
 
       const searchInput = document.getElementById('settingsSearch');
-      if (searchInput) {
-        searchInput.addEventListener('input', () => filterSettings(searchInput.value));
-        searchInput.addEventListener('keydown', event => {
-          if (event.key !== 'Enter') return;
+      const searchToggle = document.getElementById('settingsSearchToggle');
+      const searchWrapper = document.querySelector('.search-bar-wrapper');
+      if (searchToggle && searchInput && searchWrapper) {
+        searchToggle.addEventListener('click', () => {
+          searchWrapper.classList.add('is-open');
+          searchToggle.setAttribute('aria-expanded', 'true');
+          searchInput.tabIndex = 0;
+          searchInput.focus();
+        });
+      }
 
-          const query = normalizeSearchText(searchInput.value);
-          const match = views.find(view => getViewTitles(view).includes(query));
-          if (query && match) {
-            searchInput.value = '';
-            showView(match.id);
-            const status = document.getElementById('searchResultsStatus');
-            if (status) status.textContent = '';
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const status = document.getElementById('searchResultsStatus');
+          if (status) status.textContent = '';
+        });
+        searchInput.addEventListener('keydown', event => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            filterSettings(searchInput.value);
+          } else if (event.key === 'Escape' && searchWrapper && searchToggle) {
+            searchWrapper.classList.remove('is-open');
+            searchToggle.setAttribute('aria-expanded', 'false');
+            searchInput.tabIndex = -1;
+            searchToggle.focus();
           }
         });
       }
@@ -2057,5 +2126,6 @@
   </script>
   <script src="link-monitor.js"></script>
   <script src="profile-widget.js"></script>
+  <script src="i18n.js"></script>
 </body>
 </html>

@@ -1,0 +1,221 @@
+:root {
+  color-scheme: light;
+  --ndex-navy: #18324b;
+  --ndex-navy-hover: #10263a;
+  --ndex-gold: #ad8b55;
+  --ndex-gold-hover: #8f7040;
+  --ndex-page: #f5f4f0;
+  --ndex-surface: #ffffff;
+  --ndex-surface-muted: #f0efe9;
+  --ndex-ink: #1d2b38;
+  --ndex-muted: #667482;
+  --ndex-line: #deddd6;
+  --ndex-brand-soft: #f2eee5;
+
+  --brand: var(--ndex-navy);
+  --brand-hover: var(--ndex-navy-hover);
+  --brand-soft: var(--ndex-brand-soft);
+  --primary: var(--ndex-navy);
+  --primary-hover: var(--ndex-navy-hover);
+  --accent: var(--ndex-gold);
+  --accent-primary: var(--ndex-navy);
+  --accent-primary-hover: var(--ndex-navy-hover);
+  --accent-soft: var(--ndex-gold);
+  --bg: var(--ndex-page);
+  --page: var(--ndex-page);
+  --bg-color: var(--ndex-page);
+  --bg-page: var(--ndex-page);
+  --bg-light: var(--ndex-page);
+  --color-background-primary: var(--ndex-page);
+  --color-background-secondary: var(--ndex-surface);
+  --color-background-tertiary: var(--ndex-surface-muted);
+  --bg-surface: var(--ndex-surface);
+  --bg-surface-elevated: var(--ndex-surface);
+  --bg-surface-hover: var(--ndex-surface-muted);
+  --bg-info-tint: var(--ndex-brand-soft);
+  --surface: var(--ndex-surface);
+  --card-bg: var(--ndex-surface);
+  --card-light: var(--ndex-surface);
+  --text: var(--ndex-ink);
+  --ink: var(--ndex-ink);
+  --text-primary: var(--ndex-ink);
+  --color-text-primary: var(--ndex-ink);
+  --text-secondary: var(--ndex-muted);
+  --text-muted: var(--ndex-muted);
+  --muted: var(--ndex-muted);
+  --color-text-secondary: var(--ndex-muted);
+  --color-text-tertiary: #87919a;
+  --line: var(--ndex-line);
+  --border-light: var(--ndex-line);
+  --border-subtle: var(--ndex-line);
+  --border-soft: var(--ndex-line);
+  --color-border-secondary: var(--ndex-line);
+  --success-color: #17613c;
+  --danger-color: #a12626;
+  --overlay-start: rgba(24, 50, 75, .9);
+  --overlay-end: rgba(173, 139, 85, .9);
+  --nfc-teal: var(--ndex-gold);
+  --shadow: 0 12px 32px rgba(24, 50, 75, .08);
+}
+
+[class~="bg-slate-100"] {
+  background-color: var(--ndex-page) !important;
+}
+
+[class~="bg-slate-50"] {
+  background-color: var(--ndex-surface-muted) !important;
+}
+
+[class~="bg-slate-900"],
+[class~="bg-slate-800"],
+[class~="bg-blue-900"],
+[class~="bg-blue-800"],
+[class~="bg-indigo-600"],
+[class~="bg-violet-600"] {
+  background-color: var(--ndex-navy) !important;
+}
+
+[class~="bg-blue-50"],
+[class~="bg-indigo-50"],
+[class~="bg-purple-50"],
+[class~="bg-sky-50"] {
+  background-color: var(--ndex-brand-soft) !important;
+}
+
+[class~="border-slate-200"],
+[class~="border-slate-300"] {
+  border-color: var(--ndex-line) !important;
+}
+
+[class~="text-slate-900"],
+[class~="text-slate-800"] {
+  color: var(--ndex-ink) !important;
+}
+
+[class~="text-slate-700"],
+[class~="text-slate-600"] {
+  color: var(--ndex-muted) !important;
+}
+
+[class*="text-teal-"] {
+  color: var(--ndex-gold-hover) !important;
+}
+
+[class*="bg-teal-500/"] {
+  background-color: rgba(173, 139, 85, .12) !important;
+}
+
+[class*="border-teal-500/"] {
+  border-color: rgba(173, 139, 85, .4) !important;
+}
+
+[class*="hover:text-teal-"]:hover {
+  color: var(--ndex-gold-hover) !important;
+}
+
+[class*="focus:border-teal-"]:focus {
+  border-color: var(--ndex-gold) !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--ndex-gold) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ndex-gold) !important;
+  box-shadow: 0 0 0 3px rgba(173, 139, 85, .16) !important;
+}
+
+.left-panel {
+  background: linear-gradient(145deg, #10263a, #1d3b55) !important;
+}
+
+.left-panel .orb-1,
+.left-panel .orb-2,
+.left-panel .orb-3 {
+  background: var(--ndex-gold) !important;
+}
+
+.logo-box {
+  background: linear-gradient(135deg, var(--ndex-gold), #d0b782) !important;
+}
+
+.search-input:focus {
+  border-color: var(--ndex-gold) !important;
+  box-shadow: 0 0 0 4px rgba(173, 139, 85, .15) !important;
+}
+
+.btn-primary,
+.primary-btn,
+.submit-btn,
+.login-btn,
+.register-btn,
+.reset-btn,
+.get-started-btn,
+.pm-btn-primary,
+.user-action-btn.primary,
+button[type="submit"],
+button[class*="bg-blue-900"],
+button[class*="bg-blue-800"],
+button[class*="bg-indigo-600"],
+button[class*="bg-violet-600"],
+a[class*="bg-blue-900"],
+a[class*="bg-indigo-600"],
+a[class*="bg-violet-600"] {
+  background: var(--ndex-navy) !important;
+  border-color: var(--ndex-navy) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.primary-btn:hover,
+.submit-btn:hover,
+.login-btn:hover,
+.register-btn:hover,
+.reset-btn:hover,
+.get-started-btn:hover,
+.pm-btn-primary:hover,
+.user-action-btn.primary:hover,
+button[type="submit"]:hover,
+button[class*="bg-blue-900"]:hover,
+button[class*="bg-indigo-600"]:hover,
+a[class*="bg-blue-900"]:hover,
+a[class*="bg-indigo-600"]:hover,
+a[class*="bg-violet-600"]:hover {
+  background: var(--ndex-navy-hover) !important;
+  border-color: var(--ndex-navy-hover) !important;
+}
+
+.login-form a,
+.register-form a {
+  color: var(--ndex-navy);
+}
+
+.user-action-btn.secondary,
+.profile-chip {
+  background: var(--ndex-brand-soft) !important;
+  border-color: var(--ndex-line) !important;
+  color: var(--ndex-ink) !important;
+}
+
+.profile-initials {
+  background: var(--ndex-gold) !important;
+  color: var(--ndex-ink) !important;
+}
+
+body[class*="bg-[#0A0A0A]"] .btn-primary {
+  background: var(--ndex-gold) !important;
+  border-color: var(--ndex-gold) !important;
+  color: var(--ndex-ink) !important;
+}
+
+#scrollProgress {
+  background: linear-gradient(90deg, var(--ndex-navy), var(--ndex-gold)) !important;
+}
+

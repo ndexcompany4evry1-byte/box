@@ -6,6 +6,7 @@
   "use strict";
 
   const CONFIG = {
+    violationThreshold: 5,
     detectLinks: true,
     detectProfanity: true,
     trustedDomains: [],
@@ -23,7 +24,6 @@
       "free-gift", "claim-reward", "wallet-connect", "account-suspended",
       "urgent-action", "password-reset-now",
     ],
-    debounceDelay: 300,
     excludeSelectors: [],
     messages: {
       link: "تم رصد رابط يبدو مشبوهاً، تأكد من صحته أو أزله.",
@@ -38,7 +38,8 @@
     "كلب", "حمار", "غبي جدا", "احمق",
   ];
 
-  const reportedProfanity = new WeakMap();
+  const reportedViolations = new WeakMap();
+  let verificationRedirecting = false;
 
   function getAccountKey() {
     const candidateKeys = ["authUser", "userData", "user", "currentUser", "sessionUser", "loggedInUser"];
@@ -57,34 +58,52 @@
     return "anonymous";
   }
 
-  function recordProfanityViolation(element, text) {
+  function recordViolation(element, text, type) {
     const fingerprint = normalizeText(text);
-    if (reportedProfanity.get(element) === fingerprint) return;
-    reportedProfanity.set(element, fingerprint);
+    if (reportedViolations.get(element) === fingerprint) return;
+    reportedViolations.set(element, fingerprint);
 
     try {
       const stored = JSON.parse(localStorage.getItem("accountContentWarnings") || "{}");
       const accountKey = getAccountKey();
       const warnings = Array.isArray(stored[accountKey]) ? stored[accountKey] : [];
-      warnings.push({ type: "profanity", createdAt: new Date().toISOString() });
+      warnings.push({ type, createdAt: new Date().toISOString() });
       stored[accountKey] = warnings.slice(-50);
       localStorage.setItem("accountContentWarnings", JSON.stringify(stored));
       window.dispatchEvent(new CustomEvent("accountcontentwarning"));
+      if (warnings.length >= CONFIG.violationThreshold) {
+        showHumanVerification();
+      }
     } catch (_) {
       // لا تمنع المراقبة عمل الحقول عند تعذر الوصول إلى التخزين المحلي.
     }
   }
 
+  function showHumanVerification() {
+    if (verificationRedirecting) return;
+    verificationRedirecting = true;
+    const currentPage = `${location.pathname}${location.search}${location.hash}`;
+    const returnUrl = encodeURIComponent(currentPage);
+    location.replace(`/verify-human.html?return=${returnUrl}`);
+  }
+
+  function enforceHumanVerification() {
+    if (location.pathname === "/verify-human.html") return;
+
+    try {
+      const stored = JSON.parse(localStorage.getItem("accountContentWarnings") || "{}");
+      const accountKey = getAccountKey();
+      const warnings = Array.isArray(stored[accountKey]) ? stored[accountKey] : [];
+      if (warnings.length >= CONFIG.violationThreshold) {
+        showHumanVerification();
+      }
+    } catch (error) {
+      console.error("Unable to enforce human verification:", error);
+    }
+  }
+
   const URL_REGEX =
     /(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9-]+\.(com|net|org|io|co|sa|ae|gov|edu|info|biz|me|app|xyz|top|click|link|gq|tk|ml|cf|ga|work|loan|win|download|review|party|icu)(\/[^\s]*)?)/gi;
-
-  function debounce(fn, delay) {
-    let timer;
-    return function (...args) {
-      clearTimeout(timer);
-      timer = setTimeout(() => fn.apply(this, args), delay);
-    };
-  }
 
   function normalizeText(text) {
     let normalized = text.toLowerCase();
@@ -173,11 +192,12 @@
     }
     if (containsSuspiciousLink(text)) {
       showWarning(element, CONFIG.messages.link);
+      recordViolation(element, text, "suspicious-link");
       return true;
     }
     if (containsProfanity(text)) {
       showWarning(element, CONFIG.messages.profanity);
-      recordProfanityViolation(element, text);
+      recordViolation(element, text, "profanity");
       return true;
     }
     clearWarning(element);
@@ -188,57 +208,43 @@
     return CONFIG.excludeSelectors.some((selector) => element.matches(selector));
   }
 
-  function attachMonitor(element) {
-    if (element._monitorAttached || isExcluded(element)) return;
-    const tag = element.tagName.toLowerCase();
-    if (tag !== "input" && tag !== "textarea" && !element.isContentEditable) return;
+  const CONTENT_SELECTOR = [
+    "input:not([type])",
+    "input[type='text']",
+    "input[type='search']",
+    "input[type='url']",
+    "input[type='email']",
+    "input[type='tel']",
+    "input[type='password']",
+    "input[type='number']",
+    "input[type='date']",
+    "input[type='month']",
+    "input[type='week']",
+    "input[type='time']",
+    "input[type='datetime-local']",
+    "textarea",
+    "[contenteditable='true']",
+    "[contenteditable='']",
+  ].join(", ");
 
-    element._monitorAttached = true;
-    element.addEventListener("input", debounce(() => checkContent(element), CONFIG.debounceDelay));
-    element.addEventListener("paste", () => setTimeout(() => checkContent(element), 50));
+  function handleFormSubmit(event) {
+    const form = event.target;
+    if (!form || form.tagName.toLowerCase() !== "form") return;
 
-    const form = element.closest("form");
-    if (form && !form._monitorAttached) {
-      form._monitorAttached = true;
-      form.addEventListener("submit", (event) => {
-        const invalidField = Array.from(form.querySelectorAll("input, textarea, [contenteditable]")).find(checkContent);
-        if (invalidField) {
-          event.preventDefault();
-          event.stopPropagation();
-          invalidField.focus();
-        }
-      });
-    }
+    const invalidField = Array.from(form.querySelectorAll(CONTENT_SELECTOR))
+      .find((element) => !isExcluded(element) && checkContent(element));
+    if (!invalidField) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    invalidField.focus();
   }
 
-  function scanAndAttach(root = document) {
-    const selector = "input, textarea, [contenteditable]";
-    if (root.matches && root.matches(selector)) attachMonitor(root);
-    root.querySelectorAll(selector).forEach(attachMonitor);
-  }
-
-  function observeDynamicContent() {
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => mutation.addedNodes.forEach((addedElement) => {
-        if (addedElement.nodeType === 1) scanAndAttach(addedElement);
-      }));
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  }
-
-  function init() {
-    scanAndAttach();
-    observeDynamicContent();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
-  } else {
-    init();
-  }
+  enforceHumanVerification();
+  window.addEventListener("pageshow", enforceHumanVerification);
+  document.addEventListener("submit", handleFormSubmit, true);
 
   window.ContentMonitor = {
     config: CONFIG,
-    rescan: scanAndAttach,
   };
 })();
