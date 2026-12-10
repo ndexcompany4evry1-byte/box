@@ -8,6 +8,7 @@
   <style>
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       display: flex;
       justify-content: center;
@@ -19,6 +20,7 @@
     main {
       width: min(100%, 948px);
       min-height: 100vh;
+      min-height: 100dvh;
       padding: 48px 24px;
       box-sizing: border-box;
       display: flex;
@@ -75,7 +77,6 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     @media (max-width: 700px) {
       main {
-        min-height: 100vh;
         text-align: center;
       }
       .brand {
@@ -138,6 +139,8 @@
         }
       }
 
+      // Note: Clearing localStorage only updates client-side UI state;
+      // authoritative verification status should be enforced on the server.
       function clearCurrentAccountWarnings() {
         const keys = ['authUser', 'userData', 'user', 'currentUser', 'sessionUser', 'loggedInUser'];
         let accountKey = 'anonymous';
@@ -155,12 +158,21 @@
           }
         }
 
-        const warnings = JSON.parse(localStorage.getItem('accountContentWarnings') || '{}');
-        if (!warnings || typeof warnings !== 'object' || Array.isArray(warnings)) {
-          throw new Error('Invalid account warning data');
+        try {
+          const parsedWarnings = JSON.parse(localStorage.getItem('accountContentWarnings') || '{}');
+          const warnings = parsedWarnings && typeof parsedWarnings === 'object' && !Array.isArray(parsedWarnings)
+            ? parsedWarnings
+            : {};
+          warnings[accountKey] = [];
+          localStorage.setItem('accountContentWarnings', JSON.stringify(warnings));
+        } catch (error) {
+          console.warn('Unable to reset accountContentWarnings in localStorage', error);
+          try {
+            localStorage.setItem('accountContentWarnings', JSON.stringify({ [accountKey]: [] }));
+          } catch {
+            // Ignore storage quota / privacy mode errors after successful server verification
+          }
         }
-        warnings[accountKey] = [];
-        localStorage.setItem('accountContentWarnings', JSON.stringify(warnings));
       }
 
       async function verifyToken(token) {
@@ -179,7 +191,7 @@
           location.replace(safeReturnUrl);
         } catch (error) {
           console.error('Human verification failed', error);
-          setStatus('تعذر إكمال التحقق. تأكد من إعداد reCAPTCHA ثم حاول مرة أخرى.', false);
+          setStatus('تعذر إكمال التحقق. يرجى المحاولة مرة أخرى.', false);
           if (window.grecaptcha) window.grecaptcha.reset();
         }
       }
@@ -198,24 +210,31 @@
           }
 
           window.onRecaptchaReady = () => {
-            window.grecaptcha.render('captcha', {
-              sitekey: config.siteKey,
-              callback: verifyToken,
-              'expired-callback': () => { setStatus('انتهت صلاحية التحقق. حاول مرة أخرى.', false); },
-              'error-callback': () => { setStatus('تعذر تحميل التحقق. تحقق من اتصالك وحاول مجددًا.', false); },
-            });
-            setStatus('', false);
+            try {
+              window.grecaptcha.render('captcha', {
+                sitekey: config.siteKey,
+                theme: 'dark',
+                size: window.innerWidth < 360 ? 'compact' : 'normal',
+                callback: verifyToken,
+                'expired-callback': () => { setStatus('انتهت صلاحية التحقق. حاول مرة أخرى.', false); },
+                'error-callback': () => { setStatus('تعذر تحميل التحقق. تحقق من اتصالك وحاول مجدداً.', false); },
+              });
+              setStatus('', false);
+            } catch (error) {
+              console.error('Unable to render reCAPTCHA widget', error);
+              setStatus('تعذر عرض التحقق حالياً. يرجى تحديث الصفحة والمحاولة مجدداً.', false);
+            }
           };
 
           const script = document.createElement('script');
           script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaReady&render=explicit&hl=ar';
           script.async = true;
           script.defer = true;
-          script.onerror = () => { setStatus('تعذر تحميل التحقق. تحقق من اتصالك وحاول مجددًا.', false); };
+          script.onerror = () => { setStatus('تعذر تحميل التحقق. تحقق من اتصالك وحاول مجدداً.', false); };
           document.head.appendChild(script);
         } catch (error) {
           console.error('Unable to initialize human verification', error);
-          setStatus('تعذر تحميل التحقق. تأكد من إعداد مفاتيح reCAPTCHA.', false);
+          setStatus('تعذر تحميل التحقق حالياً. يرجى تحديث الصفحة والمحاولة مجدداً.', false);
         }
       }
 
