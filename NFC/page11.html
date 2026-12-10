@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج إعداد بطاقة الأعمال الطبية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    .font-card {
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+    }
+
+    .card-dark-bg {
+      background: linear-gradient(135deg, #1b2028 0%, #262d37 60%, #151920 100%);
+    }
+
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+  <link rel="stylesheet" href="../theme.css">
+</head>
+<body class="min-h-screen bg-slate-100 py-6 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="mb-6">
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">إعداد بطاقة الأعمال الطبية</h1>
+      <p class="text-sm text-slate-600 mt-1">أدخل بيانات الطبيب أو المركز، ومعلومات التواصل، والخدمات الثلاث لمعاينة البطاقة على الوجهين.</p>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Form Section -->
+      <section class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <form id="card-form" class="space-y-4" novalidate>
+          <!-- Card Color Theme -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-sm font-semibold text-slate-800">لون تصميم البطاقة:</span>
+            <div class="flex items-center gap-2" role="group" aria-label="لون البطاقة">
+              <button type="button" data-theme="blue" class="theme-btn flex items-center gap-2 px-3.5 py-1.5 rounded-lg border-2 border-slate-900 bg-white text-xs font-semibold text-slate-900 shadow-sm transition">
+                <span class="w-4 h-4 rounded-full bg-sky-500 inline-block"></span>
+                <span>أزرق</span>
+              </button>
+              <button type="button" data-theme="red" class="theme-btn flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                <span class="w-4 h-4 rounded-full bg-red-600 inline-block"></span>
+                <span>أحمر</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Doctor / Person Name & Center -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-name" class="text-sm font-semibold text-slate-800">
+                  الاسم <span class="text-rose-500">*</span>
+                </label>
+                <span id="count-name" class="text-xs font-medium text-slate-500">0 / 4 كلمات</span>
+              </div>
+              <input
+                type="text"
+                id="input-name"
+                data-max-words="4"
+                placeholder="اسم الطبيب أو الشخص"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                required
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-specialty" class="text-sm font-semibold text-slate-800">
+                  المركز أو التخصص <span class="text-rose-500">*</span>
+                </label>
+                <span id="count-specialty" class="text-xs font-medium text-slate-500">0 / 4 كلمات</span>
+              </div>
+              <input
+                type="text"
+                id="input-specialty"
+                data-max-words="4"
+                placeholder="التخصص أو اسم المركز"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Brand & Slogan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-brand" class="text-sm font-semibold text-slate-800">
+                  العلامة التجارية <span class="text-rose-500">*</span>
+                </label>
+                <span id="count-brand" class="text-xs font-medium text-slate-500">0 / 3 كلمات</span>
+              </div>
+              <input
+                type="text"
+                id="input-brand"
+                data-max-words="3"
+                placeholder="اسم العلامة التجارية"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+                required
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-slogan" class="text-sm font-semibold text-slate-800">
+                  الشعار النصي
+                </label>
+                <span id="count-slogan" class="text-xs font-medium text-slate-500">0 / 5 كلمات</span>
+              </div>
+              <input
+                type="text"
+                id="input-slogan"
+                data-max-words="5"
+                placeholder="شعار قصير اختياري"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
+              />
+            </div>
+          </div>
+
+          <!-- All Card Images & Icons Customization -->
+          <div class="pt-2 border-t border-slate-100 space-y-3">
+            <p class="text-sm font-semibold text-slate-800">تخصيص الصور والأيقونات (يمكن تغييرها جميعًا)</p>
+
+            <!-- Logo & Front Background -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Brand Logo -->
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+                  <svg id="form-logo-default-svg" viewBox="0 0 40 24" class="w-6 h-4" fill="none">
+                    <path d="M11 5C6.5 5 3 8.1 3 12s3.5 7 8 7c3.5 0 6-2.5 9-7 3-4.5 5.5-7 9-7 4.5 0 8 3.1 8 7s-3.5 7-8 7c-3.5 0-6-2.5-9-7" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+                  </svg>
+                  <img id="form-logo-img" src="" alt="شعار" class="hidden w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-semibold text-slate-800 truncate">صورة الشعار</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <input type="file" id="input-logo-file" accept="image/*" class="hidden" />
+                    <button type="button" id="btn-upload-logo" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition">تغيير</button>
+                    <button type="button" id="btn-reset-logo" class="hidden px-2 py-1 text-[11px] font-semibold rounded-md bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition">افتراضي</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Front Upper Background Image -->
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+                  <svg id="form-bg-default-svg" class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                    <circle cx="20" cy="10" r="2"/>
+                  </svg>
+                  <img id="form-bg-img" src="" alt="خلفية" class="hidden w-full h-full object-cover" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-semibold text-slate-800 truncate">صورة الخلفية العلوية</div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <input type="file" id="input-bg-file" accept="image/*" class="hidden" />
+                    <button type="button" id="btn-upload-bg" class="px-2.5 py-1 text-[11px] font-semibold rounded-md bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition">تغيير</button>
+                    <button type="button" id="btn-reset-bg" class="hidden px-2 py-1 text-[11px] font-semibold rounded-md bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition">افتراضي</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 Circular Icons (3 Contact + 3 Services) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">أيقونة الهاتف</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="file" id="input-icon-phone-file" accept="image/*" class="hidden" />
+                  <button type="button" id="btn-upload-icon-phone" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">تغيير</button>
+                  <button type="button" id="btn-reset-icon-phone" class="hidden px-1.5 py-1 text-[11px] font-semibold rounded bg-white border border-rose-200 text-rose-600">✕</button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">أيقونة البريد</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="file" id="input-icon-email-file" accept="image/*" class="hidden" />
+                  <button type="button" id="btn-upload-icon-email" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">تغيير</button>
+                  <button type="button" id="btn-reset-icon-email" class="hidden px-1.5 py-1 text-[11px] font-semibold rounded bg-white border border-rose-200 text-rose-600">✕</button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">أيقونة الموقع</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="file" id="input-icon-addr-file" accept="image/*" class="hidden" />
+                  <button type="button" id="btn-upload-icon-addr" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">تغيير</button>
+                  <button type="button" id="btn-reset-icon-addr" class="hidden px-1.5 py-1 text-[11px] font-semibold rounded bg-white border border-rose-200 text-rose-600">✕</button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">أيقونة الخدمة 1</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="file" id="input-icon-srv1-file" accept="image/*" class="hidden" />
+                  <button type="button" id="btn-upload-icon-srv1" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">تغيير</button>
+                  <button type="button" id="btn-reset-icon-srv1" class="hidden px-1.5 py-1 text-[11px] font-semibold rounded bg-white border border-rose-200 text-rose-600">✕</button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">أيقونة الخدمة 2</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="file" id="input-icon-srv2-file" accept="image/*" class="hidden" />
+                  <button type="button" id="btn-upload-icon-srv2" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">تغيير</button>
+                  <button type="button" id="btn-reset-icon-srv2" class="hidden px-1.5 py-1 text-[11px] font-semibold rounded bg-white border border-rose-200 text-rose-600">✕</button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">أيقونة الخدمة 3</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="file" id="input-icon-srv3-file" accept="image/*" class="hidden" />
+                  <button type="button" id="btn-upload-icon-srv3" class="px-2 py-1 text-[11px] font-semibold rounded bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">تغيير</button>
+                  <button type="button" id="btn-reset-icon-srv3" class="hidden px-1.5 py-1 text-[11px] font-semibold rounded bg-white border border-rose-200 text-rose-600">✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Details (3 Columns on Front) -->
+          <div class="pt-2 border-t border-slate-100 space-y-3">
+            <p class="text-sm font-semibold text-slate-800">بيانات التواصل (الوجه الأمامي)</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-phone1" class="block text-xs font-semibold text-slate-700 mb-1">رقم الهاتف 1</label>
+                <input type="tel" id="input-phone1" dir="ltr" placeholder="+000 000 0000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <label for="input-phone2" class="block text-xs font-semibold text-slate-700 mb-1">رقم الهاتف 2 (اختياري)</label>
+                <input type="tel" id="input-phone2" dir="ltr" placeholder="+000 000 0000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-website" class="block text-xs font-semibold text-slate-700 mb-1">الموقع الإلكتروني</label>
+                <input type="text" id="input-website" dir="ltr" placeholder="website.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <label for="input-email" class="block text-xs font-semibold text-slate-700 mb-1">البريد الإلكتروني</label>
+                <input type="email" id="input-email" dir="ltr" placeholder="name@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-left focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="input-address" class="text-xs font-semibold text-slate-700">العنوان</label>
+                <span id="count-address" class="text-xs font-medium text-slate-500">0 / 6 كلمات</span>
+              </div>
+              <input type="text" id="input-address" data-max-words="6" placeholder="الشارع، المدينة، الرمز البريدي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            </div>
+          </div>
+
+          <!-- Services (3 Rows on Back) -->
+          <div class="pt-2 border-t border-slate-100 space-y-3">
+            <p class="text-sm font-semibold text-slate-800">الخدمات (الوجه الخلفي)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="input-srv1" class="text-xs font-semibold text-slate-700">الخدمة 1</label>
+                  <span id="count-srv1" class="text-[11px] font-medium text-slate-500">0 / 3</span>
+                </div>
+                <input type="text" id="input-srv1" data-max-words="3" placeholder="الخدمة الأولى" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="input-srv2" class="text-xs font-semibold text-slate-700">الخدمة 2</label>
+                  <span id="count-srv2" class="text-[11px] font-medium text-slate-500">0 / 3</span>
+                </div>
+                <input type="text" id="input-srv2" data-max-words="3" placeholder="الخدمة الثانية" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="input-srv3" class="text-xs font-semibold text-slate-700">الخدمة 3</label>
+                  <span id="count-srv3" class="text-[11px] font-medium text-slate-500">0 / 3</span>
+                </div>
+                <input type="text" id="input-srv3" data-max-words="3" placeholder="الخدمة الثالثة" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Error -->
+          <div id="form-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs sm:text-sm text-rose-700 font-medium"></div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2"
+            >
+              <span>حفظ ومعاينة الملخص</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Live Preview Section -->
+      <section class="lg:col-span-6 space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">المعاينة الحية للبطاقة</h2>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1">
+              <button type="button" id="btn-show-front" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
+                الوجه الأمامي
+              </button>
+              <button type="button" id="btn-show-back" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+                الوجه الخلفي
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div class="perspective-1000 w-full max-w-md mx-auto">
+            <div id="card-3d" class="card-inner relative w-full aspect-[1.62/1]">
+              <!-- Front Face -->
+              <div class="card-face card-dark-bg absolute inset-0 rounded-2xl overflow-hidden text-white flex flex-col font-card" dir="ltr">
+                <!-- Upper Half -->
+                <div class="flex-1 px-5 pt-4 pb-3 flex items-center justify-between relative">
+                  <!-- Upper Background Image / Watermark -->
+                  <img id="preview-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />
+                  <svg id="preview-bg-default" class="w-24 h-24 absolute left-1/2 -translate-x-1/2 top-1 text-white/[0.06] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" stroke-linecap="round"/>
+                    <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" stroke-linecap="round"/>
+                    <circle cx="20" cy="10" r="2"/>
+                  </svg>
+
+                  <!-- Left: Name & Center -->
+                  <div class="text-left z-10 max-w-[48%]">
+                    <div id="preview-name" class="text-sm sm:text-base font-bold text-slate-400 leading-tight truncate">Name</div>
+                    <div id="preview-specialty" class="text-[11px] text-slate-400 mt-0.5 truncate">Medical Center</div>
+                  </div>
+
+                  <!-- Right: Logo & Brand -->
+                  <div class="flex items-center gap-2 z-10 max-w-[48%]">
+                    <div class="w-8 h-6 flex items-center justify-center shrink-0 overflow-hidden rounded">
+                      <svg id="preview-logo-default" viewBox="0 0 40 24" class="w-8 h-5" fill="none">
+                        <path id="preview-logo-path" d="M11 5C6.5 5 3 8.1 3 12s3.5 7 8 7c3.5 0 6-2.5 9-7 3-4.5 5.5-7 9-7 4.5 0 8 3.1 8 7s-3.5 7-8 7c-3.5 0-6-2.5-9-7" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+                      </svg>
+                      <img id="preview-logo-img" src="" alt="Logo" class="hidden w-full h-full object-contain" />
+                    </div>
+                    <div class="text-left min-w-0">
+                      <div id="preview-brand" class="text-xs sm:text-sm font-bold tracking-wide uppercase text-slate-400 leading-tight truncate">BRAND</div>
+                      <div id="preview-slogan" class="text-[9px] tracking-wider uppercase text-slate-400 truncate hidden"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Lower Half (3 Accent Columns with icons protruding on top edge) -->
+                <div id="front-bottom-bar" class="h-[44%] grid grid-cols-3 text-white text-center relative z-10 overflow-visible">
+                  <!-- Col 1: Phone -->
+                  <div class="flex flex-col items-center justify-center px-2 pt-5 pb-2 bg-[#0ea5e9] theme-col-1 relative overflow-visible">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 bg-[#0ea5e9] theme-col-1 overflow-hidden">
+                      <svg id="preview-icon-phone-default" class="w-4 h-4 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="7" y="2" width="10" height="20" rx="2"/>
+                        <path d="M12 18h.01"/>
+                      </svg>
+                      <img id="preview-icon-phone-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                    </div>
+                    <div id="preview-phone1" class="text-[9px] sm:text-[10px] leading-tight truncate w-full opacity-95">—</div>
+                    <div id="preview-phone2" class="text-[9px] sm:text-[10px] leading-tight truncate w-full opacity-85 mt-0.5"></div>
+                  </div>
+
+                  <!-- Col 2: Web & Email -->
+                  <div class="flex flex-col items-center justify-center px-2 pt-5 pb-2 bg-[#0284c7] theme-col-2 relative overflow-visible">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 bg-[#0284c7] theme-col-2 overflow-hidden">
+                      <svg id="preview-icon-email-default" class="w-4 h-4 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                      </svg>
+                      <img id="preview-icon-email-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                    </div>
+                    <div id="preview-website" class="text-[9px] sm:text-[10px] leading-tight truncate w-full opacity-95">—</div>
+                    <div id="preview-email" class="text-[9px] sm:text-[10px] leading-tight truncate w-full opacity-85 mt-0.5"></div>
+                  </div>
+
+                  <!-- Col 3: Address -->
+                  <div class="flex flex-col items-center justify-center px-2 pt-5 pb-2 bg-[#0369a1] theme-col-3 relative overflow-visible">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 bg-[#0369a1] theme-col-3 overflow-hidden">
+                      <svg id="preview-icon-addr-default" class="w-4 h-4 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      <img id="preview-icon-addr-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                    </div>
+                    <div id="preview-address" class="text-[9px] sm:text-[10px] leading-tight line-clamp-2 w-full opacity-95">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="card-face card-face-back card-dark-bg absolute inset-0 rounded-2xl overflow-hidden text-white flex font-card" dir="ltr">
+                <!-- Left Dark Half: Logo + Brand + Slogan -->
+                <div class="w-[54%] flex flex-col items-center justify-center p-4 text-center">
+                  <div class="w-12 h-9 flex items-center justify-center mb-2 overflow-hidden rounded">
+                    <svg id="preview-back-logo-default" viewBox="0 0 40 24" class="w-11 h-7" fill="none">
+                      <path id="preview-back-logo-path" d="M11 5C6.5 5 3 8.1 3 12s3.5 7 8 7c3.5 0 6-2.5 9-7 3-4.5 5.5-7 9-7 4.5 0 8 3.1 8 7s-3.5 7-8 7c-3.5 0-6-2.5-9-7" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                    <img id="preview-back-logo-img" src="" alt="Logo" class="hidden w-full h-full object-contain" />
+                  </div>
+                  <div id="preview-back-brand" class="text-sm sm:text-base font-bold tracking-wider uppercase text-slate-400">BRAND</div>
+                  <div id="preview-back-slogan" class="text-[9px] tracking-widest uppercase text-slate-400 mt-0.5 hidden"></div>
+                </div>
+
+                <!-- Right Colored Column: 3 Stacked Services -->
+                <div class="w-[46%] grid grid-rows-3 text-white">
+                  <!-- Service 1 -->
+                  <div class="flex items-center gap-2 px-3 bg-[#0369a1] theme-col-3 relative">
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center -ml-5 shrink-0 bg-[#0369a1] theme-col-3 border border-white/25 shadow overflow-hidden">
+                      <svg id="preview-icon-srv1-default" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                        <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                        <circle cx="20" cy="10" r="2"/>
+                      </svg>
+                      <img id="preview-icon-srv1-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                    </div>
+                    <div id="preview-srv1" class="text-[10px] font-semibold uppercase tracking-wide leading-tight line-clamp-2">SERVICE 1</div>
+                  </div>
+
+                  <!-- Service 2 -->
+                  <div class="flex items-center gap-2 px-3 bg-[#0284c7] theme-col-2 relative">
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center -ml-5 shrink-0 bg-[#0284c7] theme-col-2 border border-white/25 shadow overflow-hidden">
+                      <svg id="preview-icon-srv2-default" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 10H6M8 8v4"/>
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14"/>
+                        <circle cx="7" cy="18" r="2"/>
+                        <circle cx="17" cy="18" r="2"/>
+                      </svg>
+                      <img id="preview-icon-srv2-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                    </div>
+                    <div id="preview-srv2" class="text-[10px] font-semibold uppercase tracking-wide leading-tight line-clamp-2">SERVICE 2</div>
+                  </div>
+
+                  <!-- Service 3 -->
+                  <div class="flex items-center gap-2 px-3 bg-[#0ea5e9] theme-col-1 relative">
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center -ml-5 shrink-0 bg-[#0ea5e9] theme-col-1 border border-white/25 shadow overflow-hidden">
+                      <svg id="preview-icon-srv3-default" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12h6M12 9v6"/>
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                      </svg>
+                      <img id="preview-icon-srv3-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                    </div>
+                    <div id="preview-srv3" class="text-[10px] font-semibold uppercase tracking-wide leading-tight line-clamp-2">SERVICE 3</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <button type="button" id="btn-flip" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>اقلب البطاقة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved Summary Card -->
+        <div id="summary-panel" class="hidden bg-white rounded-2xl shadow-sm border border-emerald-200 p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">تم حفظ معلومات البطاقة</h3>
+            </div>
+            <button type="button" id="btn-copy-json" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+              نسخ البيانات (JSON)
+            </button>
+          </div>
+          <dl id="summary-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-slate-50 rounded-xl p-4 border border-slate-100"></dl>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'medical_card_form_v1';
+
+    const THEMES = {
+      blue: { c1: '#0ea5e9', c2: '#0284c7', c3: '#0369a1', label: 'أزرق' },
+      red: { c1: '#ef4444', c2: '#dc2626', c3: '#b91c1c', label: 'أحمر' }
+    };
+
+    const el = {
+      form: document.getElementById('card-form'),
+      name: document.getElementById('input-name'),
+      specialty: document.getElementById('input-specialty'),
+      brand: document.getElementById('input-brand'),
+      slogan: document.getElementById('input-slogan'),
+      phone1: document.getElementById('input-phone1'),
+      phone2: document.getElementById('input-phone2'),
+      website: document.getElementById('input-website'),
+      email: document.getElementById('input-email'),
+      address: document.getElementById('input-address'),
+      srv1: document.getElementById('input-srv1'),
+      srv2: document.getElementById('input-srv2'),
+      srv3: document.getElementById('input-srv3'),
+      formError: document.getElementById('form-error'),
+
+      countName: document.getElementById('count-name'),
+      countSpecialty: document.getElementById('count-specialty'),
+      countBrand: document.getElementById('count-brand'),
+      countSlogan: document.getElementById('count-slogan'),
+      countAddress: document.getElementById('count-address'),
+      countSrv1: document.getElementById('count-srv1'),
+      countSrv2: document.getElementById('count-srv2'),
+      countSrv3: document.getElementById('count-srv3'),
+
+      logoFile: document.getElementById('input-logo-file'),
+      btnUploadLogo: document.getElementById('btn-upload-logo'),
+      btnResetLogo: document.getElementById('btn-reset-logo'),
+      formLogoDefaultSvg: document.getElementById('form-logo-default-svg'),
+      formLogoImg: document.getElementById('form-logo-img'),
+
+      previewName: document.getElementById('preview-name'),
+      previewSpecialty: document.getElementById('preview-specialty'),
+      previewBrand: document.getElementById('preview-brand'),
+      previewSlogan: document.getElementById('preview-slogan'),
+      previewPhone1: document.getElementById('preview-phone1'),
+      previewPhone2: document.getElementById('preview-phone2'),
+      previewWebsite: document.getElementById('preview-website'),
+      previewEmail: document.getElementById('preview-email'),
+      previewAddress: document.getElementById('preview-address'),
+
+      previewBackBrand: document.getElementById('preview-back-brand'),
+      previewBackSlogan: document.getElementById('preview-back-slogan'),
+      previewSrv1: document.getElementById('preview-srv1'),
+      previewSrv2: document.getElementById('preview-srv2'),
+      previewSrv3: document.getElementById('preview-srv3'),
+
+      previewLogoDefault: document.getElementById('preview-logo-default'),
+      previewLogoPath: document.getElementById('preview-logo-path'),
+      previewLogoImg: document.getElementById('preview-logo-img'),
+      previewBackLogoDefault: document.getElementById('preview-back-logo-default'),
+      previewBackLogoPath: document.getElementById('preview-back-logo-path'),
+      previewBackLogoImg: document.getElementById('preview-back-logo-img'),
+
+      card3d: document.getElementById('card-3d'),
+      btnFront: document.getElementById('btn-show-front'),
+      btnBack: document.getElementById('btn-show-back'),
+      btnFlip: document.getElementById('btn-flip'),
+
+      summaryPanel: document.getElementById('summary-panel'),
+      summaryList: document.getElementById('summary-list'),
+      btnCopyJson: document.getElementById('btn-copy-json'),
+      toast: document.getElementById('toast')
+    };
+
+    let isFlipped = false;
+    let toastTimer = null;
+    let currentTheme = 'blue';
+    let customLogoDataUrl = '';
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.remove('opacity-0');
+      el.toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove('opacity-100');
+        el.toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      return trimmed ? trimmed.split(/\s+/).length : 0;
+    }
+
+    function enforceWordLimit(inputEl, counterEl, shortLabel = false) {
+      const maxWords = parseInt(inputEl.dataset.maxWords, 10) || 10;
+      const raw = inputEl.value;
+      const words = raw.trim() ? raw.trim().split(/\s+/) : [];
+
+      if (words.length > maxWords) {
+        inputEl.value = words.slice(0, maxWords).join(' ');
+        showToast(`الحد الأقصى لهذا الحقل هو ${maxWords} كلمات`);
+      }
+
+      const currentCount = countWords(inputEl.value);
+      counterEl.textContent = shortLabel ? `${currentCount} / ${maxWords}` : `${currentCount} / ${maxWords} كلمات`;
+      counterEl.classList.remove('text-slate-500', 'text-amber-600', 'text-rose-600');
+      if (currentCount >= maxWords) {
+        counterEl.classList.add('text-rose-600');
+      } else if (currentCount >= maxWords - 1) {
+        counterEl.classList.add('text-amber-600');
+      } else {
+        counterEl.classList.add('text-slate-500');
+      }
+    }
+
+    const wordLimitedPairs = [
+      [el.name, el.countName, false],
+      [el.specialty, el.countSpecialty, false],
+      [el.brand, el.countBrand, false],
+      [el.slogan, el.countSlogan, false],
+      [el.address, el.countAddress, false],
+      [el.srv1, el.countSrv1, true],
+      [el.srv2, el.countSrv2, true],
+      [el.srv3, el.countSrv3, true]
+    ];
+
+    function updateAllWordCounters() {
+      wordLimitedPairs.forEach(([inp, cnt, shortLbl]) => enforceWordLimit(inp, cnt, shortLbl));
+    }
+
+    function applyTheme(themeKey) {
+      currentTheme = THEMES[themeKey] ? themeKey : 'blue';
+      const t = THEMES[currentTheme];
+
+      document.querySelectorAll('.theme-col-1').forEach(node => { node.style.backgroundColor = t.c1; });
+      document.querySelectorAll('.theme-col-2').forEach(node => { node.style.backgroundColor = t.c2; });
+      document.querySelectorAll('.theme-col-3').forEach(node => { node.style.backgroundColor = t.c3; });
+      el.previewLogoPath.setAttribute('stroke', t.c1);
+      el.previewBackLogoPath.setAttribute('stroke', t.c1);
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.dataset.theme === currentTheme;
+        btn.classList.toggle('border-2', active);
+        btn.classList.toggle('border-slate-900', active);
+        btn.classList.toggle('text-slate-900', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-slate-300', !active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+    }
+
+    function updateLogoUI() {
+      const hasCustom = Boolean(customLogoDataUrl);
+      el.formLogoDefaultSvg.classList.toggle('hidden', hasCustom);
+      el.formLogoImg.classList.toggle('hidden', !hasCustom);
+      el.btnResetLogo.classList.toggle('hidden', !hasCustom);
+
+      el.previewLogoDefault.classList.toggle('hidden', hasCustom);
+      el.previewLogoImg.classList.toggle('hidden', !hasCustom);
+      el.previewBackLogoDefault.classList.toggle('hidden', hasCustom);
+      el.previewBackLogoImg.classList.toggle('hidden', !hasCustom);
+
+      if (hasCustom) {
+        el.formLogoImg.src = customLogoDataUrl;
+        el.previewLogoImg.src = customLogoDataUrl;
+        el.previewBackLogoImg.src = customLogoDataUrl;
+      } else {
+        el.formLogoImg.removeAttribute('src');
+        el.previewLogoImg.removeAttribute('src');
+        el.previewBackLogoImg.removeAttribute('src');
+      }
+    }
+
+    function getState() {
+      return {
+        theme: currentTheme,
+        name: el.name.value.trim(),
+        specialty: el.specialty.value.trim(),
+        brand: el.brand.value.trim(),
+        slogan: el.slogan.value.trim(),
+        phone1: el.phone1.value.trim(),
+        phone2: el.phone2.value.trim(),
+        website: el.website.value.trim(),
+        email: el.email.value.trim(),
+        address: el.address.value.trim(),
+        srv1: el.srv1.value.trim(),
+        srv2: el.srv2.value.trim(),
+        srv3: el.srv3.value.trim(),
+        logoDataUrl: customLogoDataUrl
+      };
+    }
+
+    function setState(data) {
+      el.name.value = data.name || '';
+      el.specialty.value = data.specialty || '';
+      el.brand.value = data.brand || '';
+      el.slogan.value = data.slogan || '';
+      el.phone1.value = data.phone1 || '';
+      el.phone2.value = data.phone2 || '';
+      el.website.value = data.website || '';
+      el.email.value = data.email || '';
+      el.address.value = data.address || '';
+      el.srv1.value = data.srv1 || '';
+      el.srv2.value = data.srv2 || '';
+      el.srv3.value = data.srv3 || '';
+      customLogoDataUrl = data.logoDataUrl || '';
+      applyTheme(data.theme || 'blue');
+      updateLogoUI();
+      updateAllWordCounters();
+      updatePreview();
+    }
+
+    function saveToStorage(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function updatePreview() {
+      const s = getState();
+
+      el.previewName.textContent = s.name || 'Name';
+      el.previewName.classList.toggle('text-white', Boolean(s.name));
+      el.previewName.classList.toggle('text-slate-400', !s.name);
+
+      el.previewSpecialty.textContent = s.specialty || 'Medical Center';
+      el.previewSpecialty.classList.toggle('text-slate-300', Boolean(s.specialty));
+      el.previewSpecialty.classList.toggle('text-slate-400', !s.specialty);
+
+      el.previewBrand.textContent = s.brand || 'BRAND';
+      el.previewBrand.classList.toggle('text-white', Boolean(s.brand));
+      el.previewBrand.classList.toggle('text-slate-400', !s.brand);
+
+      el.previewBackBrand.textContent = s.brand || 'BRAND';
+      el.previewBackBrand.classList.toggle('text-white', Boolean(s.brand));
+      el.previewBackBrand.classList.toggle('text-slate-400', !s.brand);
+
+      el.previewSlogan.textContent = s.slogan || '';
+      el.previewSlogan.classList.toggle('hidden', !s.slogan);
+      el.previewBackSlogan.textContent = s.slogan || '';
+      el.previewBackSlogan.classList.toggle('hidden', !s.slogan);
+
+      el.previewPhone1.textContent = s.phone1 || '—';
+      el.previewPhone2.textContent = s.phone2 || '';
+      el.previewWebsite.textContent = s.website || '—';
+      el.previewEmail.textContent = s.email || '';
+      el.previewAddress.textContent = s.address || '—';
+
+      el.previewSrv1.textContent = s.srv1 || 'SERVICE 1';
+      el.previewSrv2.textContent = s.srv2 || 'SERVICE 2';
+      el.previewSrv3.textContent = s.srv3 || 'SERVICE 3';
+
+      saveToStorage(s);
+    }
+
+    function setCardSide(back) {
+      isFlipped = back;
+      el.card3d.classList.toggle('is-flipped', isFlipped);
+      if (isFlipped) {
+        el.btnBack.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        el.btnBack.classList.remove('text-slate-600');
+        el.btnFront.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        el.btnFront.classList.add('text-slate-600');
+      } else {
+        el.btnFront.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        el.btnFront.classList.remove('text-slate-600');
+        el.btnBack.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        el.btnBack.classList.add('text-slate-600');
+      }
+    }
+
+    function renderSummary(s) {
+      const items = [
+        { label: 'لون التصميم', value: THEMES[s.theme].label },
+        { label: 'الاسم', value: s.name },
+        { label: 'المركز / التخصص', value: s.specialty },
+        { label: 'العلامة التجارية', value: s.brand },
+        { label: 'الشعار النصي', value: s.slogan || '—' },
+        { label: 'الهاتف', value: [s.phone1, s.phone2].filter(Boolean).join(' | ') || '—' },
+        { label: 'الموقع والبريد', value: [s.website, s.email].filter(Boolean).join(' | ') || '—' },
+        { label: 'العنوان', value: s.address || '—' },
+        { label: 'الخدمات', value: [s.srv1, s.srv2, s.srv3].filter(Boolean).join(' • ') || '—' }
+      ];
+
+      el.summaryList.innerHTML = items.map(item => `
+        <div class="bg-white rounded-lg p-2.5 border border-slate-200/70">
+          <dt class="text-[11px] font-semibold text-slate-500">${item.label}</dt>
+          <dd class="text-slate-900 font-medium mt-0.5 break-all">${String(item.value).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</dd>
+        </div>
+      `).join('');
+      el.summaryPanel.classList.remove('hidden');
+    }
+
+    // Event Listeners
+    wordLimitedPairs.forEach(([inputEl, counterEl, shortLbl]) => {
+      inputEl.addEventListener('input', () => {
+        el.formError.classList.add('hidden');
+        enforceWordLimit(inputEl, counterEl, shortLbl);
+        updatePreview();
+      });
+    });
+
+    [el.phone1, el.phone2, el.website, el.email].forEach(inputEl => {
+      inputEl.addEventListener('input', () => {
+        el.formError.classList.add('hidden');
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.theme);
+        saveToStorage(getState());
+      });
+    });
+
+    el.btnUploadLogo.addEventListener('click', () => el.logoFile.click());
+
+    el.logoFile.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('يرجى اختيار ملف صورة صالح');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        customLogoDataUrl = reader.result;
+        updateLogoUI();
+        updatePreview();
+        showToast('تم تحديث صورة الشعار');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    el.btnResetLogo.addEventListener('click', () => {
+      customLogoDataUrl = '';
+      el.logoFile.value = '';
+      updateLogoUI();
+      updatePreview();
+      showToast('تمت استعادة الشعار الافتراضي');
+    });
+
+    el.btnFront.addEventListener('click', () => setCardSide(false));
+    el.btnBack.addEventListener('click', () => setCardSide(true));
+    el.btnFlip.addEventListener('click', () => setCardSide(!isFlipped));
+
+    el.form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = getState();
+      if (!s.name || !s.specialty || !s.brand) {
+        el.formError.textContent = 'يرجى تعبئة الحقول الإلزامية: الاسم، المركز أو التخصص، والعلامة التجارية.';
+        el.formError.classList.remove('hidden');
+        return;
+      }
+      el.formError.classList.add('hidden');
+      renderSummary(s);
+      showToast('تم حفظ معلومات البطاقة بنجاح');
+    });
+
+    el.btnCopyJson.addEventListener('click', () => {
+      const jsonText = JSON.stringify(getState(), null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonText).then(() => {
+          showToast('تم نسخ البيانات بصيغة JSON');
+        }).catch(() => fallbackCopy(jsonText));
+      } else {
+        fallbackCopy(jsonText);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ البيانات بصيغة JSON');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+      document.body.removeChild(ta);
+    }
+
+    const customImages = {
+      bg: '',
+      phone: '',
+      email: '',
+      addr: '',
+      srv1: '',
+      srv2: '',
+      srv3: ''
+    };
+
+    const imageSlotConfigs = [
+      {
+        key: 'bg',
+        fileId: 'input-bg-file',
+        uploadId: 'btn-upload-bg',
+        resetId: 'btn-reset-bg',
+        targets: [
+          { def: 'form-bg-default-svg', img: 'form-bg-img' },
+          { def: 'preview-bg-default', img: 'preview-bg-img' }
+        ]
+      },
+      {
+        key: 'phone',
+        fileId: 'input-icon-phone-file',
+        uploadId: 'btn-upload-icon-phone',
+        resetId: 'btn-reset-icon-phone',
+        targets: [{ def: 'preview-icon-phone-default', img: 'preview-icon-phone-img' }]
+      },
+      {
+        key: 'email',
+        fileId: 'input-icon-email-file',
+        uploadId: 'btn-upload-icon-email',
+        resetId: 'btn-reset-icon-email',
+        targets: [{ def: 'preview-icon-email-default', img: 'preview-icon-email-img' }]
+      },
+      {
+        key: 'addr',
+        fileId: 'input-icon-addr-file',
+        uploadId: 'btn-upload-icon-addr',
+        resetId: 'btn-reset-icon-addr',
+        targets: [{ def: 'preview-icon-addr-default', img: 'preview-icon-addr-img' }]
+      },
+      {
+        key: 'srv1',
+        fileId: 'input-icon-srv1-file',
+        uploadId: 'btn-upload-icon-srv1',
+        resetId: 'btn-reset-icon-srv1',
+        targets: [{ def: 'preview-icon-srv1-default', img: 'preview-icon-srv1-img' }]
+      },
+      {
+        key: 'srv2',
+        fileId: 'input-icon-srv2-file',
+        uploadId: 'btn-upload-icon-srv2',
+        resetId: 'btn-reset-icon-srv2',
+        targets: [{ def: 'preview-icon-srv2-default', img: 'preview-icon-srv2-img' }]
+      },
+      {
+        key: 'srv3',
+        fileId: 'input-icon-srv3-file',
+        uploadId: 'btn-upload-icon-srv3',
+        resetId: 'btn-reset-icon-srv3',
+        targets: [{ def: 'preview-icon-srv3-default', img: 'preview-icon-srv3-img' }]
+      }
+    ];
+
+    function syncImageSlotUI(cfg) {
+      const dataUrl = customImages[cfg.key];
+      const hasCustom = Boolean(dataUrl);
+      document.getElementById(cfg.resetId).classList.toggle('hidden', !hasCustom);
+      cfg.targets.forEach(t => {
+        const defEl = document.getElementById(t.def);
+        const imgEl = document.getElementById(t.img);
+        defEl.classList.toggle('hidden', hasCustom);
+        imgEl.classList.toggle('hidden', !hasCustom);
+        if (hasCustom) {
+          imgEl.src = dataUrl;
+        } else {
+          imgEl.removeAttribute('src');
+        }
+      });
+    }
+
+    imageSlotConfigs.forEach(cfg => {
+      const fileInput = document.getElementById(cfg.fileId);
+      const uploadBtn = document.getElementById(cfg.uploadId);
+      const resetBtn = document.getElementById(cfg.resetId);
+
+      uploadBtn.addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('يرجى اختيار ملف صورة صالح');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          customImages[cfg.key] = reader.result;
+          syncImageSlotUI(cfg);
+          try {
+            localStorage.setItem(STORAGE_KEY + '_imgs', JSON.stringify(customImages));
+          } catch (err) {}
+          showToast('تم تحديث الصورة بنجاح');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        customImages[cfg.key] = '';
+        fileInput.value = '';
+        syncImageSlotUI(cfg);
+        try {
+          localStorage.setItem(STORAGE_KEY + '_imgs', JSON.stringify(customImages));
+        } catch (err) {}
+        showToast('تمت استعادة الصورة الافتراضية');
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = loadFromStorage();
+      setState(saved || { theme: 'blue' });
+      try {
+        const savedImgs = JSON.parse(localStorage.getItem(STORAGE_KEY + '_imgs') || '{}');
+        Object.keys(customImages).forEach(k => {
+          if (savedImgs[k]) customImages[k] = savedImgs[k];
+        });
+      } catch (e) {}
+      imageSlotConfigs.forEach(syncImageSlotUI);
+    });
+  </script>
+  <script src="../link-monitor.js"></script>
+  <script src="../i18n.js"></script>
+</body>
+</html>
